@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "graphify": {
+      "source": "graphify-labs/graphify",
+      "commit": "5d962d2da8a9d8f50d632aaa8686d63dcf2450ff",
+      "sourceType": "github",
+      "skillPath": "skills/graphify/SKILL.md",
+      "computedHash": "e502e7d18e2d38a541ff93d21f7d5803224c8223fdcde10a51abc76e86b265ff"
+    }
+  }
+}
