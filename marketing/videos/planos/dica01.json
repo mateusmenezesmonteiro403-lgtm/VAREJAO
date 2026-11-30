@@ -1,29 +1,37 @@
 {
   "fonte": "marketing/videos/fontes/dica01-v1-canva.mp4",
   "saida": "marketing/videos/prontos/dica01-motor-usado.mp4",
-  "manter": [[0, 3.0417], [4.70, 15.083]],
+  "manter": [
+    [0, 3.0417],
+    [7.25, 9.85],
+    {"a": 4.75, "b": 7.20, "lento": 1.25, "recorte": [0, 400, 432, 768], "audio_de": [11.75, 15.0]},
+    [9.95, 11.6667],
+    [11.6667, 15.083]
+  ],
   "cartao_final_seg": 2.2,
   "legenda_y": 1150,
   "legendas": [
     {"ini": 0.00, "fim": 1.70, "texto": "Vai comprar motor usado?"},
     {"ini": 1.85, "fim": 3.04, "texto": "Não cai nessa!", "destaque": true},
-    {"ini": 3.10, "fim": 3.90, "texto": "Primeiro:"},
-    {"ini": 3.95, "fim": 5.55, "texto": "Pede pra ver ele funcionando"},
-    {"ini": 5.70, "fim": 6.80, "texto": "Confere a numeração"},
-    {"ini": 6.80, "fim": 8.10, "texto": "E exige nota!", "destaque": true},
-    {"ini": 8.40, "fim": 10.00, "texto": "Varejão Peças Usadas", "destaque": true}
+    {"ini": 3.19, "fim": 4.27, "texto": "Confere a numeração"},
+    {"ini": 4.27, "fim": 5.60, "texto": "E exige nota!", "destaque": true},
+    {"ini": 5.70, "fim": 7.10, "texto": "E vê a procedência da loja!", "tam": 108, "y": 1050},
+    {"ini": 7.15, "fim": 8.70, "texto": "No Varejão é tudo com nota e procedência!", "destaque": true, "tam": 100, "y": 1000},
+    {"ini": 8.87, "fim": 10.40, "texto": "Varejão Peças Usadas", "destaque": true}
   ],
-  "chamada": {"ini": 10.05, "fim": 13.42},
+  "chamada": {"ini": 10.45, "fim": 13.84},
   "sfx": [
     {"t": 0.00, "som": "impacto", "vol": 0.55},
     {"t": 1.85, "som": "alerta", "vol": 0.22},
     {"t": 2.95, "som": "whoosh", "vol": 0.45},
-    {"t": 3.95, "som": "pop", "vol": 0.25},
-    {"t": 5.50, "som": "whoosh", "vol": 0.40},
-    {"t": 6.80, "som": "pop", "vol": 0.25},
-    {"t": 9.95, "som": "whoosh", "vol": 0.45},
-    {"t": 10.05, "som": "ding", "vol": 0.40},
-    {"t": 13.30, "som": "whoosh", "vol": 0.45},
-    {"t": 13.55, "som": "impacto", "vol": 0.40}
+    {"t": 3.19, "som": "pop", "vol": 0.25},
+    {"t": 4.27, "som": "pop", "vol": 0.25},
+    {"t": 5.55, "som": "whoosh", "vol": 0.45},
+    {"t": 5.70, "som": "pop", "vol": 0.30},
+    {"t": 7.15, "som": "ding", "vol": 0.35},
+    {"t": 8.62, "som": "whoosh", "vol": 0.40},
+    {"t": 10.45, "som": "ding", "vol": 0.40},
+    {"t": 13.75, "som": "whoosh", "vol": 0.45},
+    {"t": 13.95, "som": "impacto", "vol": 0.40}
   ]
 }

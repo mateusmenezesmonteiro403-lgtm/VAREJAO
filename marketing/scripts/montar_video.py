@@ -130,12 +130,28 @@ def main():
 
     # 1. trechos mantidos, normalizados para 1080x1920 30fps
     partes = []
-    for i, (a, b) in enumerate(plano['manter']):
+    for i, seg in enumerate(plano['manter']):
+        # seg: [a, b]  ou  {"a", "b", "recorte": [x, y, w, h], "lento": 1.25, "audio_de": [a2, b2]}
+        if isinstance(seg, list):
+            seg = {'a': seg[0], 'b': seg[1]}
+        a, b = seg['a'], seg['b']
+        lento = seg.get('lento', 1.0)
+        dur = (b - a) * lento
         p = os.path.join(tmp, f'parte{i}.mp4')
-        run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', fonte_video,
-             '-vf', f'scale=-2:{H},crop={W}:{H},fps={FPS},setsar=1',
-             '-af', 'aresample=48000', '-ac', '2',
-             '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '18', '-c:a', 'aac', p])
+        vf = []
+        if 'recorte' in seg:
+            x, y, w, h = seg['recorte']
+            vf.append(f'crop={w}:{h}:{x}:{y}')
+        vf += [f'scale=-2:{H}:flags=lanczos', f'crop={W}:{H}', f'setpts={lento}*PTS', f'fps={FPS}', 'setsar=1']
+        if 'recorte' in seg:
+            vf.append('unsharp=5:5:0.8')
+        cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(a), '-to', str(b), '-i', fonte_video]
+        if 'audio_de' in seg:
+            a2, b2 = seg['audio_de']
+            cmd += ['-ss', str(a2), '-to', str(b2), '-i', fonte_video, '-map', '0:v', '-map', '1:a']
+        cmd += ['-vf', ','.join(vf), '-af', f'aresample=48000,apad,atrim=0:{dur:.3f}', '-ac', '2', '-t', f'{dur:.3f}',
+                '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '18', '-c:a', 'aac', p]
+        run(cmd)
         partes.append(p)
     cartao = cartao_final(cfg, tmp, plano['cartao_final_seg'])
     partes.append(cartao)
@@ -150,9 +166,9 @@ def main():
     k = 1
     for j, lg in enumerate(plano['legendas']):
         png = os.path.join(tmp, f'leg{j}.png')
-        legenda_png(lg['texto'], lg.get('destaque', False), png)
+        legenda_png(lg['texto'], lg.get('destaque', False), png, lg.get('tam', 96))
         entradas += ['-i', png]
-        y = plano.get('legenda_y', 1180)
+        y = lg.get('y', plano.get('legenda_y', 1180))
         # entra com leve subida (0,12 s)
         filtros.append(f"{rot}[{k}:v]overlay=x=0:y='{y}+if(lt(t-{lg['ini']},0.12),(0.12-(t-{lg['ini']}))*300,0)'"
                        f":enable='between(t,{lg['ini']},{lg['fim']})'[v{k}]")
