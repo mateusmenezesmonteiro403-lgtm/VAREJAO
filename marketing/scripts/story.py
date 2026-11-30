@@ -35,7 +35,7 @@ CHAMADAS = [
     ('Peça boa não precisa ser cara.', 'Vem conferir nosso estoque.'),
     ('Carro parado é prejuízo!', 'A peça que você precisa pode estar aqui.'),
     ('Sextou com o carro em dia!', 'Garanta sua peça antes do fim de semana.'),
-    ('Sábado é dia de mexer no carro!', 'Estamos abertos. Corre pra cá!'),
+    ('Sábado é dia de mexer no carro!', 'Hoje abrimos até meio-dia. Corre pra cá!'),
     ('Bom domingo!', 'Peça de confiança é aqui.'),
 ]
 

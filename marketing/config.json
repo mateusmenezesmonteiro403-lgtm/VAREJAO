@@ -5,12 +5,25 @@
   "endereco": "R. Frei Jorge, 50 - Barroca",
   "slogan": "Preço baixo, peça de confiança!",
   "especialidades": "Motores | Câmbios | Latarias",
-  "whatsapp": "",
+  "whatsapp": "(38) 99956-9604",
   "fuso_horario": "America/Sao_Paulo",
-  "dias_abertos": ["seg", "ter", "qua", "qui", "sex", "sab"],
+  "dias_abertos": [
+    "seg",
+    "ter",
+    "qua",
+    "qui",
+    "sex",
+    "sab"
+  ],
   "horarios_postagem": {
     "story": "07:30",
     "video_1": "12:00",
     "video_2": "19:00"
+  },
+  "whatsapp_link": "https://wa.me/5538999569604",
+  "horario_funcionamento": {
+    "seg-sex": "horário comercial (confirmar)",
+    "sab": "até 12h",
+    "dom": "fechado"
   }
 }
