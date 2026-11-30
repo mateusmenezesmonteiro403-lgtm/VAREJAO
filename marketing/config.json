@@ -1,0 +1,16 @@
+{
+  "empresa": "Varejão Peças Usadas",
+  "instagram": "varejao_pecas_usadas",
+  "instagram_account_id": "17841451361143076",
+  "endereco": "R. Frei Jorge, 50 - Barroca",
+  "slogan": "Preço baixo, peça de confiança!",
+  "especialidades": "Motores | Câmbios | Latarias",
+  "whatsapp": "",
+  "fuso_horario": "America/Sao_Paulo",
+  "dias_abertos": ["seg", "ter", "qua", "qui", "sex", "sab"],
+  "horarios_postagem": {
+    "story": "07:30",
+    "video_1": "12:00",
+    "video_2": "19:00"
+  }
+}
