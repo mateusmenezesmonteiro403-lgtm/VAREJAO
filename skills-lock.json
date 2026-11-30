@@ -14,6 +14,13 @@
       "sourceType": "github",
       "skillPath": "skills/event-social-media/SKILL.md",
       "computedHash": "ef60994cf577d775c4c8a34b51795420ff1e3c766cc0ef9480baa542e0cffa8a"
+    },
+    "scenario-audio": {
+      "source": "scenario-labs/skills",
+      "commit": "0a105d211a153584e697583b1f33d3562bcd6ab9",
+      "sourceType": "github",
+      "skillPath": "skills/scenario-audio/SKILL.md",
+      "computedHash": "17d1b3b1fc9ddf56e9e077874fde3c510c378b990594b84f282c53e9ec14a2da"
     }
   }
 }
