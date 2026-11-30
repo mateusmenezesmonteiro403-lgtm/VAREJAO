@@ -30,10 +30,10 @@ NOME_DIA = ['SEGUNDA', 'TERÇA', 'QUARTA', 'QUINTA', 'SEXTA', 'SÁBADO', 'DOMING
 
 # Uma chamada diferente para cada dia da semana (segunda = 0).
 CHAMADAS = [
-    ('Semana nova, carro rodando!', 'Precisa de peça? A gente tem.'),
-    ('Motor, câmbio ou lataria?', 'Chama a gente antes de comprar nova.'),
-    ('Peça boa não precisa ser cara.', 'Vem conferir o estoque hoje.'),
-    ('Carro parado é prejuízo!', 'Resolve hoje com a gente.'),
+    ('Semana nova, carro rodando!', 'Precisando de peça? Fala com a gente.'),
+    ('Motor, câmbio ou lataria?', 'Peça usada com qualidade e preço baixo.'),
+    ('Peça boa não precisa ser cara.', 'Vem conferir nosso estoque.'),
+    ('Carro parado é prejuízo!', 'A peça que você precisa pode estar aqui.'),
     ('Sextou com o carro em dia!', 'Garanta sua peça antes do fim de semana.'),
     ('Sábado é dia de mexer no carro!', 'Estamos abertos. Corre pra cá!'),
     ('Bom domingo!', 'Peça de confiança é aqui.'),
