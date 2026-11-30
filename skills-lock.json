@@ -15,6 +15,13 @@
       "skillPath": "skills/content-audit/SKILL.md",
       "computedHash": "fe3c981ee77a70f5ce6a20a26512e56e8693022c54ca9a409c3c42cda44e9184"
     },
+    "copywriting-hooks": {
+      "source": "samber/cc-skills",
+      "commit": "50a33836b20f690c668af557bd9ef9d07a8c7ef2",
+      "sourceType": "github",
+      "skillPath": "skills/copywriting-hooks/SKILL.md",
+      "computedHash": "f8f495ed55b33191c7756f75ea70f29fdb23e0e0afa2a4d9c120c8904e710c84"
+    },
     "event-social-media": {
       "source": "samber/dev-event-organizer-skills",
       "commit": "981f116c50094bda074eb1aae45856f696bd67b1",
