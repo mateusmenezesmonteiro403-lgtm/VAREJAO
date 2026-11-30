@@ -8,6 +8,13 @@
       "skillPath": "SKILL.md",
       "computedHash": "1abc6af121896aa7e0886a44a1d6b747323f64abdb94ac5a16e883c1ed7e931a"
     },
+    "content-audit": {
+      "source": "social-media-skills/skills",
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "sourceType": "github",
+      "skillPath": "skills/content-audit/SKILL.md",
+      "computedHash": "fe3c981ee77a70f5ce6a20a26512e56e8693022c54ca9a409c3c42cda44e9184"
+    },
     "event-social-media": {
       "source": "samber/dev-event-organizer-skills",
       "commit": "981f116c50094bda074eb1aae45856f696bd67b1",
