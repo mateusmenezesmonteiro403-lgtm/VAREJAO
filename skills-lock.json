@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "event-social-media": {
+      "source": "samber/dev-event-organizer-skills",
+      "commit": "981f116c50094bda074eb1aae45856f696bd67b1",
+      "sourceType": "github",
+      "skillPath": "skills/event-social-media/SKILL.md",
+      "computedHash": "ef60994cf577d775c4c8a34b51795420ff1e3c766cc0ef9480baa542e0cffa8a"
+    }
+  }
+}
