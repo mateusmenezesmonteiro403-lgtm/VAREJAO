@@ -1,0 +1,16 @@
+{
+  "setupComplete": true,
+  "setupDate": "2026-11-05",
+  "brand": "Your Brand",
+  "projects_dir": "~/cartoon-ads",
+  "language": "English",
+  "whisper_model": "small.en",
+  "default_format": "B",
+  "tools": {
+    "voice": "ElevenLabs",
+    "music": "ElevenLabs",
+    "stills": "<connected image tool> / <model, e.g. Nano Banana>",
+    "clips_premium": "<connected video tool> / Kling 3.0",
+    "clips_budget": "<connected video tool> / <cheaper start-frame model>"
+  }
+}

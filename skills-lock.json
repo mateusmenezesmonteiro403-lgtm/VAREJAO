@@ -1,6 +1,13 @@
 {
   "version": 2,
   "skills": {
+    "cartoon-ad-studio": {
+      "source": "tenfoldmarc/cartoon-ad-studio-skill",
+      "commit": "91f9c2b27792d38ae467dea9f481aed7d11cb60a",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "1abc6af121896aa7e0886a44a1d6b747323f64abdb94ac5a16e883c1ed7e931a"
+    },
     "event-social-media": {
       "source": "samber/dev-event-organizer-skills",
       "commit": "981f116c50094bda074eb1aae45856f696bd67b1",
