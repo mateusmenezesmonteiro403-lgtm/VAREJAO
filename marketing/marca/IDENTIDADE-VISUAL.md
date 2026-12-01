@@ -19,14 +19,13 @@ Leia este arquivo ANTES de criar qualquer arte. Ele resume o que o dono aprovou 
 **O amarelo é a cara da marca**: ele deve dominar a composição (≥ 50% da área), com preto para contraste.
 
 ## Logo
-- A logo **NÃO é redonda**: é o carro + "VAREJÃO" + faixa preta "PEÇAS USADAS". O amarelo é só o fundo.
-  (O círculo amarelo do perfil do Instagram é apenas a moldura do avatar.)
-- Arquivos:
-  - `marketing/marca/logo-livre.png` — **padrão**: elementos da logo com fundo transparente, para aplicar direto
-    sobre o amarelo da arte (o fundo é fluido, do jeito que a composição pedir).
-  - `marketing/marca/logo-livre-contorno.png` — com halo amarelo, para aplicar sobre foto ou fundo escuro.
-  - `marketing/marca/logo.png` (círculo) — só para avatar/ícone. **Não usar como "selo redondo" nas artes.**
-- É a **protagonista**: grande e com destaque (~45–60% da largura da peça), nunca pequena num canto.
+- A logo é o carro + "VAREJÃO" + faixa preta "PEÇAS USADAS", **sempre sobre fundo amarelo** (`#FCD106`).
+  **Nunca com fundo transparente** (correção do dono, 01/12).
+- O fundo amarelo **não precisa ser redondo**: pode ter a forma que a composição pedir (faixa, placa, recorte
+  orgânico, área amarela da própria arte). O círculo é só o avatar do Instagram — não usar como "selo" grudado.
+- Arquivos: `marketing/marca/logo-original.jpg` (fonte), `marketing/marca/logo.png` (círculo, avatar).
+  `logo-livre*.png` (transparentes) **não devem ser usados soltos sobre foto**; só sobre área amarela da arte.
+- É a **protagonista**: grande e com destaque, nunca pequena num canto.
 - Nunca redesenhar, distorcer, recolorir, cortar ou mudar letras. Sempre o arquivo original (nunca recriado por IA).
 
 ## Fotografia
