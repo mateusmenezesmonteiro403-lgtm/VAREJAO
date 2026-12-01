@@ -1,0 +1,30 @@
+{
+  "fonte": "marketing/videos/fontes/dica02-luz-do-oleo-canva.mp4",
+  "saida": "marketing/videos/prontos/dica02-luz-do-oleo.mp4",
+  "manter": [[0, 15.083]],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "apresentacao": {"ini": 0.2, "fim": 2.9, "titulo": "ZÉ PISTÃO", "subtitulo": "o novo assistente virtual do Varejão", "y": 250},
+  "legendas": [
+    {"ini": 0.00, "fim": 1.06, "texto": "Acendeu essa luz?"},
+    {"ini": 1.06, "fim": 2.80, "texto": "Para o carro agora!", "destaque": true},
+    {"ini": 3.12, "fim": 4.90, "texto": "Luz do óleo é falta de pressão"},
+    {"ini": 5.04, "fim": 6.65, "texto": "Rodar assim funde o motor!", "destaque": true},
+    {"ini": 6.94, "fim": 9.30, "texto": "Desliga e confere o nível do óleo"},
+    {"ini": 10.02, "fim": 11.55, "texto": "Motor fundiu?"},
+    {"ini": 11.65, "fim": 12.70, "texto": "Vem pro Varejão!", "destaque": true}
+  ],
+  "chamada": {"ini": 12.80, "fim": 15.08},
+  "sfx": [
+    {"t": 0.00, "som": "impacto", "vol": 0.55},
+    {"t": 0.20, "som": "whoosh", "vol": 0.35},
+    {"t": 1.06, "som": "alerta", "vol": 0.22},
+    {"t": 2.95, "som": "whoosh", "vol": 0.45},
+    {"t": 5.04, "som": "pop", "vol": 0.25},
+    {"t": 6.65, "som": "whoosh", "vol": 0.40},
+    {"t": 9.90, "som": "whoosh", "vol": 0.40},
+    {"t": 12.80, "som": "ding", "vol": 0.40},
+    {"t": 15.00, "som": "whoosh", "vol": 0.45},
+    {"t": 15.20, "som": "impacto", "vol": 0.40}
+  ]
+}

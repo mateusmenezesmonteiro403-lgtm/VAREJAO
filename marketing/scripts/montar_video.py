@@ -84,6 +84,22 @@ def chamada_png(cfg, caminho):
     img.save(caminho)
 
 
+def plaquinha_png(titulo, subtitulo, caminho):
+    """Plaquinha de apresentação (nome do personagem + função)."""
+    f1 = fonte('InterDisplay-BlackItalic.otf', 92)
+    f2 = fonte('Inter-Bold.otf', 46)
+    img = Image.new('RGBA', (W, 260), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    w1, w2 = d.textlength(titulo, font=f1), d.textlength(subtitulo, font=f2)
+    larg = int(max(w1, w2) + 100)
+    x0 = (W - larg) // 2
+    d.rounded_rectangle((x0, 0, x0 + larg, 120), radius=26, fill=AMARELO)
+    d.text(((W - w1) / 2, 6), titulo, font=f1, fill=PRETO)
+    d.rounded_rectangle((x0 + 30, 110, x0 + larg - 30, 190), radius=20, fill=PRETO)
+    d.text(((W - w2) / 2, 124), subtitulo, font=f2, fill=(255, 255, 255))
+    img.save(caminho)
+
+
 def cartao_final(cfg, pasta, dur):
     """Cartão final animado (logo entra com 'pulo'), gerado quadro a quadro."""
     logo = Image.open(os.path.join(BASE, 'marca', 'logo.png')).convert('RGBA')
@@ -172,6 +188,15 @@ def main():
         # entra com leve subida (0,12 s)
         filtros.append(f"{rot}[{k}:v]overlay=x=0:y='{y}+if(lt(t-{lg['ini']},0.12),(0.12-(t-{lg['ini']}))*300,0)'"
                        f":enable='between(t,{lg['ini']},{lg['fim']})'[v{k}]")
+        rot = f'[v{k}]'
+        k += 1
+    if 'apresentacao' in plano:
+        ap = plano['apresentacao']
+        png = os.path.join(tmp, 'plaquinha.png')
+        plaquinha_png(ap['titulo'], ap['subtitulo'], png)
+        entradas += ['-i', png]
+        filtros.append(f"{rot}[{k}:v]overlay=x='if(lt(t-{ap['ini']},0.3),-{W}+(t-{ap['ini']})/0.3*{W},0)':y={ap.get('y', 260)}"
+                       f":enable='between(t,{ap['ini']},{ap['fim']})'[v{k}]")
         rot = f'[v{k}]'
         k += 1
     ch = plano['chamada']
