@@ -92,40 +92,45 @@ def cabeca(m):
 
 
 # ---------------------------------------------------------------- efeitos
-def texto_gigante(txt, sub, ang, larg_max=1040):
-    """Palavra gigante com extrusão 3D; 'ang' gira no eixo Y (0 = de frente)."""
-    tam = 230
-    f = fonte(F_GIG, tam)
+def texto_gigante(txt, sub, ang, desfoque=0.0, rodape=None, larg_max=1000):
+    """Palavra de impacto no estilo da referência: fonte principal grossa e alta (Anton) +
+    palavra cursiva (Great Vibes) sobreposta com contorno escuro; gira no eixo Y e surge do desfoque."""
+    tam = 300
+    f = fonte('Anton-Regular.ttf', tam)
     d0 = ImageDraw.Draw(Image.new('RGB', (1, 1)))
-    while d0.textlength(txt, font=f) > larg_max and tam > 80:
+    while d0.textlength(txt, font=f) > larg_max and tam > 90:
         tam -= 10
-        f = fonte(F_GIG, tam)
-    tw = int(d0.textlength(txt, font=f)) + 60
-    off = 110 if sub else 0
-    alt = tam + 60 + off
+        f = fonte('Anton-Regular.ttf', tam)
+    tw = max(int(d0.textlength(txt, font=f)) + 80, 600)
+    topo = 120 if sub else 20
+    alt = topo + int(tam * 1.25) + (110 if rodape else 20)
     img = Image.new('RGBA', (tw, alt), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    y = off + tam // 2 + 20
-    for prof in range(22, 0, -2):
-        d.text((tw / 2, y + prof), txt, font=f, fill=(130, 100, 0, 255), anchor='mm')
-    d.text((tw / 2, y), txt, font=f, fill=AMARELO, anchor='mm', stroke_width=5, stroke_fill=PRETO)
+    yc = topo + tam * 0.62
+    sombra = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sombra).text((tw / 2 + 6, yc + 10), txt, font=f, fill=(0, 0, 0, 170), anchor='mm')
+    img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(10)))
+    d.text((tw / 2, yc), txt, font=f, fill=(255, 236, 170), anchor='mm')
     if sub:
-        fsz = 62
-        fs = fonte('InterDisplay-Black.otf', fsz)
-        while d.textlength(sub, font=fs) + 50 > tw - 20 and fsz > 30:
-            fsz -= 4
-            fs = fonte('InterDisplay-Black.otf', fsz)
-        sw = d.textlength(sub, font=fs) + 50
-        d.rounded_rectangle(((tw - sw) / 2, 8, (tw + sw) / 2, 98), radius=20, fill=PRETO + (240,))
-        d.text((tw / 2, 53), sub, font=fs, fill=BRANCO, anchor='mm')
+        fs_t = 150
+        fs = fonte('GreatVibes-Regular.ttf', fs_t)
+        while d.textlength(sub, font=fs) > tw * 0.9 and fs_t > 60:
+            fs_t -= 8
+            fs = fonte('GreatVibes-Regular.ttf', fs_t)
+        d.text((tw / 2, topo + 25), sub, font=fs, fill=AMARELO, anchor='mm', stroke_width=7,
+               stroke_fill=(30, 26, 20))
+    if rodape:
+        fr_ = fonte('Anton-Regular.ttf', 66)
+        d.text((tw / 2, alt - 60), rodape, font=fr_, fill=BRANCO, anchor='mm', stroke_width=5,
+               stroke_fill=(20, 20, 20))
+    if desfoque > 0.3:
+        img = img.filter(ImageFilter.GaussianBlur(desfoque))
     c = math.cos(ang)
     if abs(c) < 0.03:
         return None
-    nw = max(2, int(tw * abs(c)))
-    img = img.resize((nw, alt), Image.BICUBIC)
+    img = img.resize((max(2, int(tw * abs(c))), alt), Image.BICUBIC)
     if c < 0:
         img = img.transpose(Image.FLIP_LEFT_RIGHT)
-    # leve perspectiva durante o giro
     return inclinar(img, math.sin(ang) * 0.9)
 
 
@@ -247,23 +252,10 @@ def main():
             yb_cab, xc_cab, topo_cab = cabeca(m)
 
             fundo = fr
-            if imp and imp['blur']:
+            if imp and not imp['blur']:  # desfoca só o fundo (a pessoa continua nítida)
                 a = ease_out((t - imp['ini']) / 0.2)
-                bl = fr.filter(ImageFilter.GaussianBlur(14))
-                bl = Image.eval(bl, lambda v: int(v * 0.62))
-                fundo = Image.blend(fr, bl, a)
+                fundo = Image.blend(fr, fr.filter(ImageFilter.GaussianBlur(12)), a)
             fundo = fundo.convert('RGBA')
-
-            # camada de trás: texto gigante girando 360° / hologramas
-            if imp:
-                dt = t - imp['ini']
-                ang = (1 - ease_out(dt / 0.55)) * 2 * math.pi + math.sin(dt * 2.2) * 0.12
-                g = texto_gigante(imp['txt'], imp['sub'], ang)
-                if g is not None:
-                    esc = 0.55 + 0.45 * ease_back(dt / 0.35)
-                    yy = topo_cab + 40 - g.height * esc / 2
-                    yy = min(max(yy, 230 + g.height * esc / 2), 1000)
-                    colar(fundo, g, W / 2, yy, esc)
             if s['id'] in ('s06', 's07'):
                 colar(fundo, holograma('motor', t - T['s06']['ini'], 440), 860, 760)
                 colar(fundo, holograma('engrenagem', t - T['s06']['ini'] + 1, 300, AMARELO), 210, 820)
@@ -271,16 +263,27 @@ def main():
                 colar(fundo, holograma('escudo', t, 400), 220, 560)
             if s['id'] == 's05':
                 colar(fundo, holograma('estrela', t, 380, AMARELO), 860, 700)
-            # pessoa na frente de tudo que é "de fundo"
+            # pessoa na frente do fundo e dos hologramas
             fundo.paste(pessoa, (0, 0), m)
             fr = fundo
+            if imp and imp['blur']:  # impacto forte: desfoca a imagem inteira e escurece
+                a = ease_out((t - imp['ini']) / 0.2)
+                bl = fr.convert('RGB').filter(ImageFilter.GaussianBlur(20))
+                bl = Image.eval(bl, lambda v: int(v * 0.7))
+                fr = Image.blend(fr.convert('RGB'), bl, a).convert('RGBA')
 
             # camada da frente (sempre abaixo da cabeça)
             y_leg = int(min(max(1260, yb_cab + 260), 1500))
             if not imp:
                 legenda(fr, s['palavras'], t, y_leg)
-            elif imp['rodape'] and t - imp['ini'] > 0.3:
-                colar(fr, painel(imp['rodape']), W / 2, y_leg, 0.9 * ease_back((t - imp['ini'] - 0.3) / 0.25))
+            else:  # palavra de impacto na altura da barriga, girando e surgindo do desfoque
+                dt = t - imp['ini']
+                ang = (1 - ease_out(dt / 0.45)) * 2 * math.pi + math.sin(dt * 2.2) * 0.1
+                g = texto_gigante(imp['txt'], imp['sub'], ang, 14 * (1 - ease_out(dt / 0.3)), imp['rodape'])
+                if g is not None:
+                    esc = 0.7 + 0.3 * ease_back(dt / 0.35)
+                    yy = 1080 if imp['blur'] else min(max(yb_cab + 420, 1150), 1380)
+                    colar(fr, g, W / 2, yy, esc)
             if s['id'] == 's03':
                 dt = t - s['ini'] - 0.25
                 if dt > 0:
