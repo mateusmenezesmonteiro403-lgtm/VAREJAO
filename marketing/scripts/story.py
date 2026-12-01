@@ -35,7 +35,7 @@ CHAMADAS = [
     ('Peça boa não precisa ser cara.', 'Vem conferir nosso estoque.'),
     ('Carro parado é prejuízo!', 'A peça que você precisa pode estar aqui.'),
     ('Sextou com o carro em dia!', 'Garanta sua peça antes do fim de semana.'),
-    ('Sábado é dia de mexer no carro!', 'Hoje abrimos até meio-dia. Corre pra cá!'),
+    ('Feliz fim de semana a todos!', 'Hoje abrimos até meio-dia. Corre pra cá!'),
     ('Bom domingo!', 'Peça de confiança é aqui.'),
 ]
 
@@ -163,6 +163,8 @@ def main():
     promos = json.load(open(os.path.join(BASE, 'promocoes.json'), encoding='utf-8'))['promocoes']
     ativa = next((p for p in promos
                   if dt.date.fromisoformat(p['inicio']) <= data <= dt.date.fromisoformat(p['fim'])), None)
+    if data.weekday() == 5:  # sábado: só o "feliz fim de semana" (pedido do dono)
+        ativa = None
     img = promocao(cfg, data, ativa) if ativa else bom_dia(cfg, data)
     saida = a.saida or os.path.join(BASE, 'stories', f'story-{data.isoformat()}.jpg')
     img.convert('RGB').save(saida, 'JPEG', quality=90, optimize=True)
