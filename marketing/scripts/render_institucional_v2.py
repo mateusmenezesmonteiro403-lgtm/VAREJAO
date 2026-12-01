@@ -28,20 +28,20 @@ F_LEG = fonte('InterDisplay-Black.otf', 70)
 F_GIG = 'InterDisplay-BlackItalic.otf'
 
 # palavras de impacto: (segmento, palavra-gatilho, texto grande, subtítulo, desfocar fundo)
-IMPACTOS = [
-    ('s01', 'maior', 'O MAIOR DESMANCHE', 'DO NOROESTE MINEIRO', True),
-    ('s04', '5', '5 ANOS', 'NO MERCADO', True),
-    ('s08', 'qualidade', 'QUALIDADE', None, False),
-    ('s09', 'eficiência', 'EFICIÊNCIA', None, False),
-    ('s10', 'preço', 'PREÇO JUSTO', None, True),
-    ('s11', 'confiança', 'CONFIANÇA', None, False),
-    ('s14', 'peça', 'A PEÇA CERTA', None, False),
-    ('s17', 'Detran', 'DETRAN', 'EMPRESA CREDENCIADA', True),
-    ('s19', 'nota', 'NOTA FISCAL', 'DOS MOTORES', True),
-    ('s20', 'transparência', 'TRANSPARÊNCIA', None, False),
-    ('s21', 'legalizadas', 'LEGALIZADAS', 'PEÇAS 100%', True),
-    ('s22', 'economizar', 'ECONOMIZAR?', 'QUER', True),
-    ('s23', 'Vem', 'VAREJÃO!', 'VEM PRO', True),
+IMPACTOS = [  # (segmento, gatilho, palavra gigante, texto pequeno em cima, desfoca, tarja embaixo do rosto)
+    ('s01', 'maior', 'DESMANCHE', 'O MAIOR', True, 'DO NOROESTE MINEIRO'),
+    ('s04', '5', '5 ANOS', 'HÁ', True, 'NO MERCADO'),
+    ('s08', 'qualidade', 'QUALIDADE', None, False, None),
+    ('s09', 'eficiência', 'EFICIÊNCIA', None, False, None),
+    ('s10', 'preço', 'PREÇO JUSTO', None, True, None),
+    ('s11', 'confiança', 'CONFIANÇA', None, False, None),
+    ('s14', 'peça', 'PEÇA CERTA', 'A', False, None),
+    ('s17', 'Detran', 'DETRAN', 'CREDENCIADA NO', True, None),
+    ('s19', 'nota', 'NOTA FISCAL', 'COM', True, 'DOS MOTORES'),
+    ('s20', 'transparência', 'TRANSPARÊNCIA', None, False, None),
+    ('s21', 'legalizadas', 'LEGALIZADAS', 'PEÇAS', True, None),
+    ('s22', 'economizar', 'ECONOMIZAR?', 'QUER', True, None),
+    ('s23', 'Vem', 'VAREJÃO!', 'VEM PRO', True, None),
 ]
 
 
@@ -199,11 +199,11 @@ def main():
 
     # momentos de impacto com tempo da palavra-gatilho
     imps = []
-    for sid, gat, txt, sub, blur in IMPACTOS:
+    for sid, gat, txt, sub, blur, rodape in IMPACTOS:
         s = T[sid]
         w = next((p for p in s['palavras'] if p['w'].strip(',.?!').lower() == gat.lower()), None)
         ini = (w['s'] if w else s['ini']) - 0.04
-        imps.append(dict(sid=sid, ini=max(ini, s['ini']), fim=s['fim'], txt=txt, sub=sub, blur=blur))
+        imps.append(dict(sid=sid, ini=max(ini, s['ini']), fim=s['fim'], txt=txt, sub=sub, blur=blur, rodape=rodape))
     # junta impactos de segmentos colados (ex.: s22+s23 ficam em sequência)
     trocas = [s['ini'] for s in segs[1:] if s['src'] != segs[s['k'] - 1]['src']]
 
@@ -279,6 +279,8 @@ def main():
             y_leg = int(min(max(1260, yb_cab + 260), 1500))
             if not imp:
                 legenda(fr, s['palavras'], t, y_leg)
+            elif imp['rodape'] and t - imp['ini'] > 0.3:
+                colar(fr, painel(imp['rodape']), W / 2, y_leg, 0.9 * ease_back((t - imp['ini'] - 0.3) / 0.25))
             if s['id'] == 's03':
                 dt = t - s['ini'] - 0.25
                 if dt > 0:
