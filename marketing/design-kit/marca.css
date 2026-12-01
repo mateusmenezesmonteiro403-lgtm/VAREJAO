@@ -1,0 +1,47 @@
+/* Kit de marca Varejão: tokens e efeitos (NÃO é um layout pronto). Ver marketing/marca/IDENTIDADE-VISUAL.md */
+@font-face { font-family: "Anton"; src: url("../fontes/Anton-Regular.ttf"); }
+@font-face { font-family: "InterDisplay"; font-weight: 900; src: url("../fontes/InterDisplay-Black.otf"); }
+@font-face { font-family: "InterDisplay"; font-weight: 900; font-style: italic; src: url("../fontes/InterDisplay-BlackItalic.otf"); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("../fontes/Inter-Bold.otf"); }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("../fontes/Inter-ExtraBold.otf"); }
+
+:root {
+  --amarelo: #FCD106; --amarelo-claro: #FFEC5A; --amarelo-queimado: #E6A000;
+  --preto: #111111; --branco: #FFFFFF; --verde-wpp: #25D366;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; background: var(--amarelo); }
+.peca { position: relative; width: var(--w); height: var(--h); overflow: hidden; font-family: "InterDisplay", sans-serif; }
+
+/* Texto 3D da marca: degradê com brilho + contorno preto + extrusão lisa + sombra projetada.
+   Uso: <div class="t3d" data-t="30%">30%</div>  (data-t igual ao texto; o texto do elemento só reserva o espaço) */
+.t3d {
+  position: relative; display: inline-block; isolation: isolate; color: transparent; white-space: nowrap;
+  font-family: "InterDisplay"; font-weight: 900; font-style: italic; text-transform: uppercase; line-height: .9;
+  --t3d-grad: linear-gradient(180deg, #FFF8B5 0%, var(--amarelo-claro) 16%, var(--amarelo) 50%, var(--amarelo-queimado) 100%);
+}
+.t3d::before, .t3d::after { content: attr(data-t); position: absolute; left: 0; top: 0; white-space: nowrap; }
+.t3d::before { /* profundidade */
+  z-index: -1; color: #111; -webkit-text-stroke: .04em #111;
+  text-shadow: 0.007em 0.007em 0 #111, 0.014em 0.014em 0 #111, 0.021em 0.021em 0 #111, 0.028em 0.028em 0 #111, 0.035em 0.035em 0 #111, 0.042em 0.042em 0 #111, 0.049em 0.049em 0 #111, 0.056em 0.056em 0 #111, 0.063em 0.063em 0 #111, 0.070em 0.070em 0 #111, 0.077em 0.077em 0 #111, 0.084em 0.084em 0 #111, 0.091em 0.091em 0 #111, 0.098em 0.098em 0 #111, 0 .16em .22em rgba(0,0,0,.45);
+}
+.t3d::after { /* face com degradê e contorno */
+  z-index: 1; background: var(--t3d-grad); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; -webkit-text-stroke: .04em var(--preto); paint-order: stroke fill;
+}
+.t3d.branco { --t3d-grad: linear-gradient(180deg, #fff 0%, #f2f2f2 55%, #c4c4c4 100%); }
+.anton { font-family: "Anton"; text-transform: uppercase; letter-spacing: .01em; line-height: 1; }
+
+/* Pincelada preta (use como fundo de faixas). Borda irregular via máscara SVG. */
+.pincel {
+  background: var(--preto);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201000%20200%22%20preserveAspectRatio%3D%22none%22%3E%20%3Cpath%20d%3D%22M18%2038%20C120%2018%20260%2030%20380%2022%20C520%2012%20660%2026%20800%2016%20C880%2012%20950%2020%20992%2030%20L986%2060%20C995%2080%20978%2098%20990%20120%20C982%20140%20996%20160%20984%20176%20C860%20186%20720%20176%20580%20184%20C430%20192%20280%20180%20140%20188%20C90%20190%2040%20184%2010%20172%20C20%20150%204%20128%2014%20104%20C6%2084%2020%2062%2018%2038%20Z%20M0%2070%20L-30%2064%20L2%2082%20Z%20M1000%20100%20L1040%2092%20L998%20116%20Z%20M980%20150%20L1030%20160%20L984%20168%20Z%22%20fill%3D%22%23000%22/%3E%20%3C/svg%3E%20") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201000%20200%22%20preserveAspectRatio%3D%22none%22%3E%20%3Cpath%20d%3D%22M18%2038%20C120%2018%20260%2030%20380%2022%20C520%2012%20660%2026%20800%2016%20C880%2012%20950%2020%20992%2030%20L986%2060%20C995%2080%20978%2098%20990%20120%20C982%20140%20996%20160%20984%20176%20C860%20186%20720%20176%20580%20184%20C430%20192%20280%20180%20140%20188%20C90%20190%2040%20184%2010%20172%20C20%20150%204%20128%2014%20104%20C6%2084%2020%2062%2018%2038%20Z%20M0%2070%20L-30%2064%20L2%2082%20Z%20M1000%20100%20L1040%2092%20L998%20116%20Z%20M980%20150%20L1030%20160%20L984%20168%20Z%22%20fill%3D%22%23000%22/%3E%20%3C/svg%3E%20") center / 100% 100% no-repeat;
+}
+/* Xadrez de corrida (do uniforme) */
+.xadrez { background: conic-gradient(var(--preto) 25%, var(--amarelo) 0 50%, var(--preto) 0 75%, var(--amarelo) 0) 0 0 / 48px 48px; }
+/* Textura de granulação sutil para tirar o aspecto "chapado" */
+.grao::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08; mix-blend-mode: multiply;
+  background-image: url("grao.png"); }
+/* Logo protagonista: aro preto + sombra */
+.logo-hero { border-radius: 50%; box-shadow: 0 0 0 .035em var(--preto), 0 .06em .12em rgba(0,0,0,.45); }
+.sombra-suave { filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
