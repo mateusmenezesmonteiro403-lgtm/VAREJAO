@@ -28,20 +28,21 @@ F_LEG = fonte('InterDisplay-Black.otf', 70)
 F_GIG = 'InterDisplay-BlackItalic.otf'
 
 # palavras de impacto: (segmento, palavra-gatilho, texto grande, subtítulo, desfocar fundo)
-IMPACTOS = [  # (segmento, gatilho, palavra gigante, texto pequeno em cima, desfoca, tarja embaixo do rosto)
-    ('s01', 'maior', 'DESMANCHE', 'O MAIOR', True, 'DO NOROESTE MINEIRO'),
-    ('s04', '5', '5 ANOS', 'HÁ', True, 'NO MERCADO'),
-    ('s08', 'qualidade', 'QUALIDADE', None, False, None),
-    ('s09', 'eficiência', 'EFICIÊNCIA', None, False, None),
-    ('s10', 'preço', 'PREÇO JUSTO', None, True, None),
-    ('s11', 'confiança', 'CONFIANÇA', None, False, None),
-    ('s14', 'peça', 'PEÇA CERTA', 'A', False, None),
-    ('s17', 'Detran', 'DETRAN', 'CREDENCIADA NO', True, None),
-    ('s19', 'nota', 'NOTA FISCAL', 'COM', True, 'DOS MOTORES'),
-    ('s20', 'transparência', 'TRANSPARÊNCIA', None, False, None),
-    ('s21', 'legalizadas', 'LEGALIZADAS', 'PEÇAS', True, None),
-    ('s22', 'economizar', 'ECONOMIZAR?', 'QUER', True, None),
-    ('s23', 'Vem', 'VAREJÃO!', 'VEM PRO', True, None),
+IMPACTOS = [  # (seg, gatilho, palavra grande, texto em cima, desfoque, tarja embaixo, som)
+    # desfoque: 'tela' = imagem inteira desfocada; 'fundo' = só o fundo/laterais, a pessoa fica nítida
+    ('s01', 'maior', 'DESMANCHE', 'O MAIOR', 'tela', 'DO NOROESTE MINEIRO', 'boom'),
+    ('s04', '5', '5 ANOS', 'HÁ', 'fundo', 'NO MERCADO', 'tique'),
+    ('s08', 'qualidade', 'QUALIDADE', None, 'fundo', None, 'brilho'),
+    ('s09', 'eficiência', 'EFICIÊNCIA', None, 'fundo', None, 'clique'),
+    ('s10', 'preço', 'PREÇO JUSTO', None, 'tela', None, 'caixa'),
+    ('s11', 'confiança', 'CONFIANÇA', None, 'fundo', None, 'brilho'),
+    ('s14', 'peça', 'PEÇA CERTA', 'A', 'fundo', None, 'clique'),
+    ('s17', 'Detran', 'DETRAN', 'CREDENCIADA NO', 'tela', None, 'carimbo'),
+    ('s19', 'nota', 'NOTA FISCAL', 'COM', 'fundo', 'DOS MOTORES', 'obturador'),
+    ('s20', 'transparência', 'TRANSPARÊNCIA', None, 'fundo', None, 'brilho'),
+    ('s21', 'legalizadas', 'LEGALIZADAS', 'PEÇAS', 'tela', None, 'carimbo'),
+    ('s22', 'economizar', 'ECONOMIZAR?', 'QUER', 'fundo', None, 'caixa'),
+    ('s23', 'Vem', 'VAREJÃO!', 'VEM PRO', 'tela', None, 'boom'),
 ]
 
 
@@ -112,13 +113,13 @@ def texto_gigante(txt, sub, ang, desfoque=0.0, rodape=None, larg_max=1000):
     img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(10)))
     d.text((tw / 2, yc), txt, font=f, fill=(255, 236, 170), anchor='mm')
     if sub:
-        fs_t = 150
-        fs = fonte('GreatVibes-Regular.ttf', fs_t)
-        while d.textlength(sub, font=fs) > tw * 0.9 and fs_t > 60:
-            fs_t -= 8
-            fs = fonte('GreatVibes-Regular.ttf', fs_t)
-        d.text((tw / 2, topo + 25), sub, font=fs, fill=AMARELO, anchor='mm', stroke_width=7,
-               stroke_fill=(30, 26, 20))
+        fs_t = 92
+        fs = fonte('InterDisplay-Black.otf', fs_t)
+        while d.textlength(sub, font=fs) > tw * 0.9 and fs_t > 44:
+            fs_t -= 6
+            fs = fonte('InterDisplay-Black.otf', fs_t)
+        d.text((tw / 2, topo - 10), sub.upper(), font=fs, fill=AMARELO, anchor='mm', stroke_width=8,
+               stroke_fill=(20, 20, 20))
     if rodape:
         fr_ = fonte('Anton-Regular.ttf', 66)
         d.text((tw / 2, alt - 60), rodape, font=fr_, fill=BRANCO, anchor='mm', stroke_width=5,
@@ -204,11 +205,12 @@ def main():
 
     # momentos de impacto com tempo da palavra-gatilho
     imps = []
-    for sid, gat, txt, sub, blur, rodape in IMPACTOS:
+    for sid, gat, txt, sub, modo, rodape, som in IMPACTOS:
         s = T[sid]
         w = next((p for p in s['palavras'] if p['w'].strip(',.?!').lower() == gat.lower()), None)
         ini = (w['s'] if w else s['ini']) - 0.04
-        imps.append(dict(sid=sid, ini=max(ini, s['ini']), fim=s['fim'], txt=txt, sub=sub, blur=blur, rodape=rodape))
+        imps.append(dict(sid=sid, ini=max(ini, s['ini']), fim=s['fim'], txt=txt, sub=sub, blur=(modo == 'tela'),
+                         rodape=rodape, som=som))
     # junta impactos de segmentos colados (ex.: s22+s23 ficam em sequência)
     trocas = [s['ini'] for s in segs[1:] if s['src'] != segs[s['k'] - 1]['src']]
 
@@ -219,8 +221,14 @@ def main():
     passo = 2 if preview else 1
     nq = int(total * FPS)
     m_suave = None
-    for q in range(0, nq, passo):
+    so = [float(a.split('=')[1]) for a in sys.argv if a.startswith('--quadro=')]
+    faixa = [int(x * FPS) for x in so] if so else range(0, nq, passo)
+    if so:
+        passo = 1
+    for q in faixa:
         t = q / FPS
+        if so:  # o enquadramento suaviza a máscara com o quadro anterior; aqui não há anterior
+            m_suave = None
         if t >= dur_fala:
             fr = cartao_final(cfg, logo, t - dur_fala).convert('RGB')
         else:
@@ -304,10 +312,15 @@ def main():
                     fr = Image.blend(fr, Image.new('RGB', (W, H), (255, 255, 255)), 0.5 * (1 - d / 0.1))
         if preview:
             fr = fr.resize((W // 2, H // 2), Image.BILINEAR)
+        if so:
+            fr.save(os.path.join(trab, f'quadro_{t:.2f}.png'))
+            continue
         fr.save(os.path.join(pasta, f'{q // passo:05d}.jpg'), quality=93)
         if q % 150 == 0:
             print(f'quadro {q}/{nq}', flush=True)
 
+    if so:
+        return
     audio = montar_audio(trab, segs, dur_fala, total, trocas, imps, rnn)
     nome = 'preview2.mp4' if preview else 'final2.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS / passo), '-i',
@@ -357,12 +370,20 @@ def montar_audio(trab, segs, dur_fala, total, trocas, imps, rnn):
     sfx = os.path.join(tmp, 'sfx')
     subprocess.run([sys.executable, os.path.join(BASE, 'scripts', 'sfx.py'), sfx], check=True,
                    stdout=subprocess.DEVNULL)
-    ev = [('impacto', 0.0, 0.5)] + [('whoosh', tt - 0.2, 0.5) for tt in trocas]
-    for im in imps:
-        ev.append(('whoosh', im['ini'] - 0.05, 0.35))
-        ev.append(('impacto' if im['blur'] else 'pop', im['ini'] + 0.45, 0.35 if im['blur'] else 0.25))
+    trans = ['whoosh', 'glitch', 'swoosh_reverso', 'whoosh']
+    ev = [('boom', 0.0, 0.45), ('riser', max(0, imps[0]['ini'] - 0.85), 0.3)]
+    ev += [(trans[j % len(trans)], tt - 0.2, 0.45) for j, tt in enumerate(trocas)]
+    for j, im in enumerate(imps):
+        ev.append(('swoosh_reverso' if j % 2 else 'whoosh', im['ini'] - 0.08, 0.3))
+        vol = {'boom': 0.45, 'caixa': 0.4, 'carimbo': 0.55, 'brilho': 0.35, 'clique': 0.45, 'tique': 0.4,
+               'obturador': 0.45}.get(im['som'], 0.4)
+        ev.append((im['som'], im['ini'] + 0.3, vol))
+        if im['som'] == 'tique':  # contagem 1..5
+            ev += [('tique', im['ini'] + 0.3 + 0.12 * k, 0.3) for k in range(1, 5)]
     T = {s['id']: s['ini'] for s in segs}
-    ev += [('pop', T['s03'] + 0.25, 0.3), ('whoosh', dur_fala - 0.1, 0.45), ('ding', dur_fala + 0.3, 0.4)]
+    ev += [('pop', T['s03'] + 0.25, 0.3), ('clique', T['s05'] + 0.4, 0.3), ('brilho', T['s06'] + 0.3, 0.25),
+           ('riser', dur_fala - 0.9, 0.25), ('whoosh', dur_fala - 0.1, 0.45), ('boom', dur_fala + 0.05, 0.4),
+           ('ding', dur_fala + 0.5, 0.35)]
     ent = ['-i', voz, '-i', musica]
     fil = ['[1:a]volume=0.13,lowpass=f=9000[mus]', '[0:a]aformat=channel_layouts=stereo,asplit=2[v1][vsc]',
            '[mus][vsc]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=300[musd]']
