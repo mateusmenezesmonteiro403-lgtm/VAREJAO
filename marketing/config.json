@@ -26,5 +26,8 @@
     "sab": "até 12h",
     "dom": "fechado"
   },
-  "envio": "Enviamos para todo o Brasil"
+  "envio": "Enviamos para todo o Brasil",
+  "teaser_dias": [
+    "2026-12-01"
+  ]
 }

@@ -113,6 +113,8 @@ def bom_dia(cfg, data):
     texto_centro(d, y + 22, 'JÁ ESTAMOS ABERTOS', f_ab, PRETO, W - 220)
     y += 130 + 70
     l1, l2 = CHAMADAS[data.weekday()]
+    if data.isoformat() in cfg.get('teaser_dias', []):  # véspera de lançamento: suspense
+        l1, l2 = 'VEM NOVIDADE POR AÍ!', 'Acompanhe o perfil @' + cfg['instagram']
     y = texto_centro(d, y, l1, fonte('InterDisplay-Black.otf', 62), BRANCO) + 24
     y = texto_centro(d, y, l2, fonte('Inter-Bold.otf', 48), (210, 210, 210)) + 40
     texto_centro(d, y, NOME_DIA[data.weekday()] + ' · ' + data.strftime('%d/%m'), fonte('Inter-Bold.otf', 38), AMARELO)
