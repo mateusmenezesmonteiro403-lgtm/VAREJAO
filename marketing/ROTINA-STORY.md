@@ -15,7 +15,8 @@ O dono do Varejão autorizou que o Story seja postado sem aprovação prévia.
    `https://raw.githubusercontent.com/mateusmenezesmonteiro403-lgtm/VAREJAO/claude/event-social-media-skill-47iwpa/marketing/stories/story-AAAA-MM-DD.jpg`
 6. Poste com o Windsor.ai: `execute_action`, connector `instagram`, account `17841451361143076`,
    action `create_story`, params `{"image_url": "<URL do passo 5>"}`.
-7. Termine com uma linha: data, modo, e o resultado do Windsor (id da mídia ou erro).
+7. **Confirme que saiu**: o Windsor deve devolver um Media id. Se der erro ou a sessão cair, avise o dono na hora.
+8. Termine com uma linha: data, modo, e o resultado do Windsor (id da mídia ou erro).
 
 ## Regras
 - Poste no máximo **um** Story por dia. Antes de postar, se já existir commit "Story <data de hoje>" e o

@@ -1,26 +1,102 @@
 {
   "fonte": "marketing/videos/fontes/apresentacao-canva.mp4",
   "saida": "marketing/videos/prontos/apresentacao-ze-pistao.mp4",
-  "manter": [[0, 15.083]],
+  "manter": [
+    [
+      0,
+      15.083
+    ]
+  ],
   "cartao_final_seg": 2.2,
   "legenda_y": 1150,
-  "apresentacao": {"ini": 1.40, "fim": 5.35, "titulo": "ZÉ PISTÃO", "subtitulo": "o novo assistente virtual do Varejão", "y": 1180},
+  "apresentacao": {
+    "ini": 1.45,
+    "fim": 5.35,
+    "titulo": "ZÉ PISTÃO",
+    "subtitulo": "O NOVO ASSISTENTE VIRTUAL DO VAREJÃO",
+    "y": 1180
+  },
   "legendas": [
-    {"ini": 0.00, "fim": 1.25, "texto": "Fala, galera!", "destaque": true},
-    {"ini": 5.58, "fim": 7.40, "texto": "Toda semana eu trago dica"},
-    {"ini": 7.40, "fim": 9.40, "texto": "Pra você não cair em cilada com o seu carro!", "destaque": true},
-    {"ini": 10.16, "fim": 11.95, "texto": "Segue aí pra não perder!", "destaque": true}
+    {
+      "ini": 0.0,
+      "fim": 1.4,
+      "texto": "O VAREJÃO CONTRATOU UM ASSISTENTE VIRTUAL!",
+      "destaque": true,
+      "tam": 92,
+      "y": 1120
+    },
+    {
+      "ini": 5.58,
+      "fim": 7.4,
+      "texto": "Toda semana eu trago dica"
+    },
+    {
+      "ini": 7.4,
+      "fim": 9.4,
+      "texto": "Pra você não cair em cilada com o seu carro!",
+      "destaque": true
+    },
+    {
+      "ini": 10.16,
+      "fim": 11.95,
+      "texto": "Segue aí pra não perder!",
+      "destaque": true
+    }
   ],
-  "chamada": {"ini": 12.05, "fim": 15.08},
+  "chamada": {
+    "ini": 12.05,
+    "fim": 15.08
+  },
   "sfx": [
-    {"t": 0.00, "som": "impacto", "vol": 0.45},
-    {"t": 1.25, "som": "whoosh", "vol": 0.40},
-    {"t": 1.45, "som": "ding", "vol": 0.30},
-    {"t": 5.42, "som": "whoosh", "vol": 0.40},
-    {"t": 7.40, "som": "pop", "vol": 0.25},
-    {"t": 10.08, "som": "whoosh", "vol": 0.40},
-    {"t": 12.05, "som": "ding", "vol": 0.40},
-    {"t": 15.00, "som": "whoosh", "vol": 0.45},
-    {"t": 15.20, "som": "impacto", "vol": 0.40}
+    {
+      "t": 0.0,
+      "som": "impacto",
+      "vol": 0.6
+    },
+    {
+      "t": 0.0,
+      "som": "whoosh",
+      "vol": 0.4
+    },
+    {
+      "t": 1.25,
+      "som": "whoosh",
+      "vol": 0.4
+    },
+    {
+      "t": 1.45,
+      "som": "ding",
+      "vol": 0.3
+    },
+    {
+      "t": 5.42,
+      "som": "whoosh",
+      "vol": 0.4
+    },
+    {
+      "t": 7.4,
+      "som": "pop",
+      "vol": 0.25
+    },
+    {
+      "t": 10.08,
+      "som": "whoosh",
+      "vol": 0.4
+    },
+    {
+      "t": 12.05,
+      "som": "ding",
+      "vol": 0.4
+    },
+    {
+      "t": 15.0,
+      "som": "whoosh",
+      "vol": 0.45
+    },
+    {
+      "t": 15.2,
+      "som": "impacto",
+      "vol": 0.4
+    }
   ]
 }
