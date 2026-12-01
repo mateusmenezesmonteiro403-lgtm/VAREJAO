@@ -8,3 +8,5 @@
 2. Story de bom dia: todo dia de segunda a sábado às ~7h30 (ROTINA-STORY.md). Domingo a loja fecha.
 3. Reel do Zé Pistão: 19h, com autorização do dono para postar sozinho.
 4. Nunca apagar posts, comentários ou mensagens sem autorização do dono.
+5. Toda legenda de post termina com: WhatsApp (38) 99956-9604, endereço (R. Frei Jorge, 50 - Barroca)
+   e **"📦 Enviamos para todo o Brasil"**.
