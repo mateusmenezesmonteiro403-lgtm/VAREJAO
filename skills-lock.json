@@ -36,6 +36,13 @@
       "skillPath": "skills/event-social-media/SKILL.md",
       "computedHash": "ef60994cf577d775c4c8a34b51795420ff1e3c766cc0ef9480baa542e0cffa8a"
     },
+    "marketing-design": {
+      "source": "vanducng/skills",
+      "commit": "259d4912090c2ec7886be5dcb060c63f4ce4d4c1",
+      "sourceType": "github",
+      "skillPath": "skills/marketing-design/SKILL.md",
+      "computedHash": "e77891a971d27c7c85ab206c5d1b17067f9b93ea043334ed394735956307a347"
+    },
     "scenario-audio": {
       "source": "scenario-labs/skills",
       "commit": "0a105d211a153584e697583b1f33d3562bcd6ab9",
