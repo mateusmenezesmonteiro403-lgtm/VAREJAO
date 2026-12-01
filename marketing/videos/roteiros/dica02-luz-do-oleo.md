@@ -25,3 +25,8 @@ Se o motor já foi, o Varejão tem motor usado com nota e procedência. 🔧
 Chama no WhatsApp (38) 99956-9604 ou vem pra cá!
 📍 R. Frei Jorge, 50 - Barroca
 #pecasusadas #motorusado #luzdooleo #dicasautomotivas #mecanica #carros #noroestemineiro #varejaopecasusadas
+
+## Correções do dono (30/11, noite) — refazer antes de postar
+- A luz do óleo tem que aparecer **no painel** (na v1 apareceu na porta).
+- Fala: trocar "Luz do óleo é falta de pressão" por **"Luz do óleo acesa? Pode ser falta de óleo!"**.
+- A v1 (marketing/videos/prontos/dica02-luz-do-oleo.mp4) **não deve ser postada**.
