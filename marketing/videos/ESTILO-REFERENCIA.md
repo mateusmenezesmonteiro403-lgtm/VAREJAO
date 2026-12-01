@@ -23,9 +23,16 @@ Fonte: `marketing/videos/referencias/ref-onetoeditor.mp4` (abertura 0–8 s, tal
    `organic-light-leak-overlay`), **granulação de filme** (`grain-overlay`).
 8. **Sons**: cada entrada de texto/objeto tem um som (whoosh na palavra gigante, pop no objeto, riser antes do título).
 
+## Regras do dono (01/12)
+- **TODO texto em CAIXA ALTA (maiúsculas)**, inclusive a legenda pequena ao lado do rosto (a referência usa
+  minúsculas; no Varejão é sempre maiúscula).
+- O editor decide, momento a momento, o melhor recurso: palavra gigante ATRÁS da pessoa, desfoque total com a
+  palavra NA FRENTE, ou só a legenda — alternando para o vídeo não ficar repetitivo. Usar os efeitos
+  equivalentes do HyperFrames.
+
 ## Aplicação no Varejão
 - Palavras gigantes atrás do Claudenir: "DESMANCHE", "5 ANOS", "DETRAN", "30%", "VAREJÃO".
-- Legenda fina ao lado do rosto com pontinho amarelo (#FCD106) em vez de branco.
+- Legenda fina ao lado do rosto, EM MAIÚSCULAS, com pontinho amarelo (#FCD106) em vez de branco.
 - Objetos 3D realistas na puxada de foco: motor, caixa de marcha, porta/lataria, nota fiscal, escudo Detran
   (imagens geradas por IA realista, recortadas, girando com halo amarelo).
 - Cartão de título: logo do Varejão SOBRE FUNDO AMARELO (forma livre, não círculo) + "O maior desmanche do
