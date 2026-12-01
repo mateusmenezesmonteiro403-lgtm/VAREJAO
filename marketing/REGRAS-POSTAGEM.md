@@ -1,0 +1,10 @@
+# Regras de postagem do @varejao_pecas_usadas (definidas pelo dono)
+
+1. **Tudo que for postado no feed/Reels também vai para o Story**, logo depois da postagem.
+   - Vídeo: `create_story` com o mesmo `video_url` (Story aceita vídeo de 3 a 60 s, até 100 MB).
+     Se o vídeo passar de 60 s, poste no Story só os primeiros 59 s (corte com ffmpeg, commit, URL nova).
+   - Imagem: `create_story` com a imagem em 9:16 (gere uma versão 1080x1920 se a original não for vertical).
+   - Story não leva legenda: a chamada e o WhatsApp já estão no próprio vídeo/arte.
+2. Story de bom dia: todo dia de segunda a sábado às ~7h30 (ROTINA-STORY.md). Domingo a loja fecha.
+3. Reel do Zé Pistão: 19h, com autorização do dono para postar sozinho.
+4. Nunca apagar posts, comentários ou mensagens sem autorização do dono.
