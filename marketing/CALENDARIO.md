@@ -1,7 +1,7 @@
 # Calendário de conteúdo — Varejão Peças Usadas
 
 Regras do dono:
-- Segunda a sexta: 1 vídeo do Zé Pistão às 19h (Reel + Story). Sábado: só o Story "Feliz fim de semana". Domingo: nada.
+- Segunda a sexta: 1 vídeo do Zé Pistão às 18h (Reel + Story). Sábado: só o Story "Feliz fim de semana". Domingo: nada.
 - Story de bom dia todo dia útil às 7h30 (automático). Durante a promoção, o Story de dia útil mostra a promoção.
 - Promoção 30% OFF em toda a loja (até 01/01/2027): lembrar no feed **no mínimo a cada 3 dias**
   (além do Story diário). Toda legenda do período termina com a chamada da promoção.
@@ -10,7 +10,7 @@ Regras do dono:
 
 ## Semana 01/12 a 07/12/2026
 
-| Dia | 7h30 Story | 12h | 19h (Reel + Story) | Lembra promo no feed? |
+| Dia | 7h30 Story | 12h | 18h (Reel + Story) | Lembra promo no feed? |
 |---|---|---|---|---|
 | Ter 01/12 | Promoção (auto) | Lançamento da promoção: carrossel 30% (quando aprovado) | Zé: apresentação | Sim (lançamento) |
 | Qua 02/12 | Promoção (auto) | Vídeo institucional do Claudenir em HD (quando chegar) | Zé: luz do óleo (corrigido) | Legenda |

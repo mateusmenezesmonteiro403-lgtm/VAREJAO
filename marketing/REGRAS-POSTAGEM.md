@@ -6,7 +6,7 @@
    - Imagem: `create_story` com a imagem em 9:16 (gere uma versão 1080x1920 se a original não for vertical).
    - Story não leva legenda: a chamada e o WhatsApp já estão no próprio vídeo/arte.
 2. Story de bom dia: todo dia de segunda a sábado às ~7h30 (ROTINA-STORY.md). Domingo a loja fecha.
-3. Reel do Zé Pistão: 19h, com autorização do dono para postar sozinho.
+3. Reel do Zé Pistão: 18h, com autorização do dono para postar sozinho.
 4. Nunca apagar posts, comentários ou mensagens sem autorização do dono.
 5. Toda legenda de post termina com: WhatsApp (38) 99956-9604, endereço (R. Frei Jorge, 50 - Barroca)
    e **"📦 Enviamos para todo o Brasil"**.
