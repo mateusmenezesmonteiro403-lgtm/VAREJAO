@@ -13,3 +13,7 @@
 
 - Exceção (02/12): o vídeo institucional do Claudenir vai **só no Reel**, sem Story automático. O dono reposta no
   Story à noite por conta própria (quem vê no Story nem sempre assiste o vídeo inteiro quando aparece no feed).
+
+- **Facebook (02/12):** tudo que for postado no Instagram também vai para a Página do Facebook do Varejão
+  (mesmo vídeo/arte e mesma legenda; Story também). Conector `facebook_organic` do Windsor — aguardando o dono conectar
+  a Página. Enquanto não estiver conectado, postar só no Instagram e lembrar o dono.
