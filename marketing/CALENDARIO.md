@@ -8,19 +8,16 @@ Regras do dono:
 - Ideias novas do dono entram na fila: se um dia ficar cheio, empurrar para o próximo dia útil livre.
 - Vídeos do Claudenir (gravados por ele) entram às 12h quando chegarem.
 
-## Semana 01/12 a 07/12/2026
+## Semana 01/12 a 07/12/2026 (atualizado 02/12)
 
-| Dia | 7h30 Story | 12h | 18h (Reel + Story) | Lembra promo no feed? |
-|---|---|---|---|---|
-| Ter 01/12 | Promoção (auto) | Lançamento da promoção: carrossel 30% (quando aprovado) | Zé: apresentação | Sim (lançamento) |
-| Qua 02/12 | Promoção (auto) | Vídeo institucional do Claudenir em HD (quando chegar) | Zé: luz do óleo (corrigido) | Legenda |
-| Qui 03/12 | Promoção (auto) | Vídeo promo do Claudenir mostrando as peças (quando chegar) | Zé: câmbio pedindo socorro | Legenda |
-| Sex 04/12 | Promoção (auto) | — | Zé: lembrete da promoção 30% | **Sim** |
-| Sáb 05/12 | Feliz fim de semana (auto) | — | — | — |
-| Dom 06/12 | — | — | — | — |
-| Seg 07/12 | Promoção (auto) | — | Zé: lataria usada | **Sim** (legenda + chamada) |
+Promoção 30% **PAUSADA** até o dono liberar o lançamento. Stories seguem com bom dia + suspense ("novidade chegando").
 
-## Fila de ideias
-- Zé: "Mandamos peça pro Brasil inteiro" (envio)
-- Zé: como saber se o motor é de procedência (nota/numeração) — já coberto na dica 01
-- Claudenir: tour pelo estoque
+| Dia | 7h30 Story | 12h | 18h (Reel + Story) |
+|---|---|---|---|
+| Ter 01/12 | Bom dia + "vem novidade por aí" ✅ | — | Zé: apresentação ✅ (19h) |
+| Qua 02/12 | Bom dia + "em breve: novidade chegando" ✅ | — | Zé: câmbio pedindo socorro (aprovado) |
+| Qui 03/12 | Bom dia (definir) | Vídeo do Claudenir (quando a irmã gravar) | Zé: a definir (luz do óleo corrigido ou lataria) |
+| Sex 04/12 | Bom dia | — | Zé: a definir |
+| Sáb 05/12 | Feliz fim de semana (auto) | — | — |
+| Dom 06/12 | — | — | — |
+| Seg 07/12 | Bom dia | — | Zé: a definir |
