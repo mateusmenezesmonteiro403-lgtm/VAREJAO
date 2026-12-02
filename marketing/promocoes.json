@@ -2,10 +2,11 @@
   "_como_usar": "Cada promoção tem inicio e fim (AAAA-MM-DD). Nos dias dentro do período, o Story das 7h30 destaca a promoção em vez do bom-dia normal. Se houver mais de uma no mesmo dia, vale a primeira da lista.",
   "promocoes": [
     {
-      "inicio": "2026-12-02",
+      "inicio": "2099-01-01",
       "fim": "2027-01-01",
       "titulo": "30% OFF em toda a loja",
       "detalhe": "À vista ou parcelado. Siga @varejao_pecas_usadas e comprove no balcão ou no WhatsApp."
     }
-  ]
+  ],
+  "_pausada": "Promoção 30% PAUSADA até o dono liberar o lançamento (trocar inicio pela data do lançamento)."
 }
