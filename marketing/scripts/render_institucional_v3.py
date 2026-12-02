@@ -487,11 +487,13 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
             pal_evt = set()
             for e in evento_ativo(c, t, ('atras',)):
                 pal_evt |= e.get('pal', set())
+            pal_evt |= {'proprietário'} if evento_ativo(c, t, ('placa',)) else set()
             if limpa not in pal_evt and not limpa.startswith('claude'):
                 grupo = [p]
                 if len(limpa) <= 3 and j + 1 < len(c['palavras']):
                     prox = c['palavras'][j + 1]
-                    if prox['w'].strip(',.?!').lower() not in pal_evt:
+                    pl_ = prox['w'].strip(',.?!').lower()
+                    if pl_ not in pal_evt and not pl_.startswith('claude'):
                         grupo.append(prox)
                 elif j > 0 and len(c['palavras'][j - 1]['w'].strip(',.?!')) <= 3 and \
                         c['palavras'][j - 1]['e'] + 0.12 > t - 0.3:
