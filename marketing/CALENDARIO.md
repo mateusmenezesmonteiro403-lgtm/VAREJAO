@@ -15,7 +15,7 @@ Promoção 30% **PAUSADA** até o dono liberar o lançamento. Stories seguem com
 | Dia | 7h30 Story | 12h | 18h (Reel + Story) |
 |---|---|---|---|
 | Ter 01/12 | Bom dia + "vem novidade por aí" ✅ | — | Zé: apresentação ✅ (19h) |
-| Qua 02/12 | Bom dia + "em breve: novidade chegando" ✅ | — | Zé: câmbio pedindo socorro (aprovado) |
+| Qua 02/12 | Bom dia + "em breve: novidade chegando" ✅ | Vídeo do Claudenir HD ✅ (12h05, só Reel, fixar) | Zé: câmbio pedindo socorro (aprovado) |
 | Qui 03/12 | Bom dia (definir) | Vídeo do Claudenir (quando a irmã gravar) | Zé: a definir (luz do óleo corrigido ou lataria) |
 | Sex 04/12 | Bom dia | — | Zé: a definir |
 | Sáb 05/12 | Feliz fim de semana (auto) | — | — |
