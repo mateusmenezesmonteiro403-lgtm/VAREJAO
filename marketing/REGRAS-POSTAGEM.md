@@ -10,3 +10,6 @@
 4. Nunca apagar posts, comentários ou mensagens sem autorização do dono.
 5. Toda legenda de post termina com: WhatsApp (38) 99956-9604, endereço (R. Frei Jorge, 50 - Barroca)
    e **"📦 Enviamos para todo o Brasil"**.
+
+- Exceção (02/12): o vídeo institucional do Claudenir vai **só no Reel**, sem Story automático. O dono reposta no
+  Story à noite por conta própria (quem vê no Story nem sempre assiste o vídeo inteiro quando aparece no feed).
