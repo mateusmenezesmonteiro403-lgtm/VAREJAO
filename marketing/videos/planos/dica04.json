@@ -1,0 +1,32 @@
+{
+  "fonte": "marketing/videos/fontes/dica04-luz-do-oleo-canva.mp4",
+  "saida": "marketing/videos/prontos/dica04-luz-do-oleo.mp4",
+  "manter": [[0, 15.083]],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.00, "fim": 2.30, "texto": "ACENDEU ESSA LUZ? NÃO IGNORA!", "destaque": true, "tam": 92, "y": 1030},
+    {"ini": 2.50, "fim": 3.60, "texto": "LUZ DO ÓLEO ACESA?"},
+    {"ini": 3.65, "fim": 5.45, "texto": "PODE SER FALTA DE ÓLEO!", "destaque": true},
+    {"ini": 5.60, "fim": 7.40, "texto": "RODAR ASSIM FUNDE O MOTOR", "destaque": true},
+    {"ini": 7.60, "fim": 8.50, "texto": "DESLIGA O CARRO"},
+    {"ini": 8.50, "fim": 10.00, "texto": "E CONFERE O NÍVEL DO ÓLEO", "destaque": true},
+    {"ini": 10.15, "fim": 11.70, "texto": "MOTOR FUNDIU?"},
+    {"ini": 11.85, "fim": 13.40, "texto": "VEM PRO VAREJÃO!", "destaque": true},
+    {"ini": 13.40, "fim": 15.08, "texto": "SALVA E MANDA PRA QUEM PRECISA!", "tam": 78, "y": 250}
+  ],
+  "chamada": {"ini": 13.40, "fim": 15.08},
+  "sfx": [
+    {"t": 0.00, "som": "alerta", "vol": 0.35},
+    {"t": 0.00, "som": "impacto", "vol": 0.5},
+    {"t": 2.45, "som": "whoosh", "vol": 0.4},
+    {"t": 5.60, "som": "boom", "vol": 0.3},
+    {"t": 7.55, "som": "swoosh_reverso", "vol": 0.35},
+    {"t": 8.55, "som": "clique", "vol": 0.3},
+    {"t": 10.10, "som": "whoosh", "vol": 0.35},
+    {"t": 11.85, "som": "brilho", "vol": 0.3},
+    {"t": 13.40, "som": "ding", "vol": 0.4},
+    {"t": 15.00, "som": "whoosh", "vol": 0.45},
+    {"t": 15.20, "som": "impacto", "vol": 0.4}
+  ]
+}
