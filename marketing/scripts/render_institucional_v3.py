@@ -76,6 +76,26 @@ TROCA_TEXTO = {'MINAS': 'DE MINAS', 'USADA': 'USADAS'}
 DESTAQUE = {'VAREJÃO', 'PEÇAS', 'USADAS', 'USADA', 'MAIOR', 'NOROESTE', 'MINAS', 'TRANSPARÊNCIAS', 'DETRAN',
             'ECONOMIZAR', 'MERCADO'}
 CARTAO = 3.6
+CARTAO_LINHAS = ['O MAIOR DESMANCHE', 'DO NOROESTE MINEIRO']
+SAIDA = 'institucional-hd.mp4'
+CARTAO_RODAPE = 'ENVIAMOS PARA TODO O BRASIL'
+
+
+def aplicar_plano(plano):
+    """Permite que outro vídeo use este renderizador: o plano pode trazer enq, eventos, destaque,
+    troca_texto, cartao_linhas e saida; o que não vier mantém os valores do institucional."""
+    global ENQ, EVENTOS, TROCA_TEXTO, DESTAQUE, CARTAO_LINHAS, CARTAO_RODAPE, SAIDA
+    if 'enq' in plano:
+        ENQ = plano['enq']
+    if 'eventos' in plano:
+        EVENTOS = {k: [dict(e, pal=set(e.get('pal', []))) for e in v] for k, v in plano['eventos'].items()}
+    if 'destaque' in plano:
+        DESTAQUE = set(plano['destaque'])
+    if 'troca_texto' in plano:
+        TROCA_TEXTO = plano['troca_texto']
+    CARTAO_LINHAS = plano.get('cartao_linhas', CARTAO_LINHAS)
+    CARTAO_RODAPE = plano.get('cartao_rodape', CARTAO_RODAPE)
+    SAIDA = plano.get('saida', SAIDA)
 
 
 # ---------------------------------------------------------------- utilidades
@@ -305,7 +325,8 @@ def montar_linha(plano, palavras):
             if s >= c['fim'] - 0.05:
                 continue
             ws.append(dict(w=p['w'], s=s - c['ini'] + t, e=min(p['e'], c['fim']) - c['ini'] + t))
-        evs = [dict(e, ini=max(e['ini'], c['ini']) - c['ini'] + t, fim=min(e['fim'], c['fim']) - c['ini'] + t)
+        evs = [dict(e, ini=e['ini'] - c['ini'] + t,  # ini antes do corte = animação já adiantada no 1º quadro
+                     fim=min(e['fim'], c['fim']) - c['ini'] + t)
                for e in EVENTOS.get(c['id'], [])]
         clipes.append(dict(c, t0=t, t1=t + n / FPS, n=n, palavras=ws, eventos=evs))
         t += n / FPS
@@ -541,8 +562,7 @@ def cartao_final(cfg, logo, dt):
     lg = logo.resize((lw, int(lw * logo.height / logo.width)), Image.LANCZOS)
     fr.alpha_composite(lg, ((W - lg.width) // 2, 420 + (494 - lg.height) // 2))
     itens = [
-        (1010, texto_simples('O MAIOR DESMANCHE', F_ANTON, 92, PRETO, sombra=False)),
-        (1110, texto_simples('DO NOROESTE MINEIRO', F_ANTON, 92, PRETO, sombra=False)),
+        (1010 + 100 * k, texto_simples(t, F_ANTON, 92, PRETO, sombra=False)) for k, t in enumerate(CARTAO_LINHAS)
     ]
     for k, (y, el) in enumerate(itens):
         a = ease_out((dt - 0.3 - 0.1 * k) / 0.25)
@@ -558,8 +578,7 @@ def cartao_final(cfg, logo, dt):
                 anchor='mm')
         dp.text((510, 66), cfg['whatsapp'], font=F(F_BLACK, 66), fill=BRANCO + (255,), anchor='mm')
         colar(fr, pil, W / 2, 1270, escala=max(a, 0.01))
-    for k, (y, txt, tam) in enumerate([(1400, cfg['endereco'].upper(), 38),
-                                       (1470, 'ENVIAMOS PARA TODO O BRASIL', 46)]):
+    for k, (y, txt, tam) in enumerate([(1400, cfg['endereco'].upper(), 38), (1470, CARTAO_RODAPE, 46)]):
         a = ease_out((dt - 0.85 - 0.1 * k) / 0.25)
         colar(fr, texto_simples(txt, F_BLACK, tam, PRETO, sombra=False), W / 2, y, alpha=a)
     return fr.convert('RGB')
@@ -631,6 +650,7 @@ def main():
     global CTX, TRAB
     plano_p, TRAB, rnn = sys.argv[1:4]
     plano = json.load(open(plano_p, encoding='utf-8'))
+    aplicar_plano(plano)
     cfg = json.load(open(os.path.join(BASE, 'config.json'), encoding='utf-8'))
     palavras = json.load(open(os.path.join(TRAB, 'words.json'), encoding='utf-8'))
     CTX = (plano, cfg, palavras)
@@ -657,7 +677,7 @@ def main():
         audio = None
     else:
         audio = montar_audio(plano, clipes, dur, total, rnn)
-    final = os.path.join(TRAB, 'institucional-hd.mp4')
+    final = os.path.join(TRAB, SAIDA)
     cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', os.path.join(saida, '%05d.jpg')]
     if audio:
         cmd += ['-i', audio]

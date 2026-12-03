@@ -1,0 +1,226 @@
+{
+ "_obs": "Vídeo pré-promoção do Claudenir (gravação 4K de 03/12). Mesmo renderizador do institucional (render_institucional_v3.py). fonte = .mov local (não versionado).",
+ "saida": "pre-promocao-claudenir.mp4",
+ "clipes": [
+  {
+   "id": "IMG_3838",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive/IMG_3838.mov",
+   "ini": 0.8,
+   "fim": 2.85
+  },
+  {
+   "id": "IMG_3839",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive/IMG_3839.mov",
+   "ini": 0.85,
+   "fim": 5.4
+  },
+  {
+   "id": "IMG_3843",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive/IMG_3843.mov",
+   "ini": 1.55,
+   "fim": 6.45
+  },
+  {
+   "id": "IMG_3847",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive/IMG_3847.mov",
+   "ini": 0.75,
+   "fim": 5.95
+  },
+  {
+   "id": "IMG_3849",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive/IMG_3849.mov",
+   "ini": 0.65,
+   "fim": 7.7
+  },
+  {
+   "id": "IMG_3852",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive/IMG_3852.mov",
+   "ini": 1.15,
+   "fim": 5.6
+  }
+ ],
+ "enq": {
+  "IMG_3838": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  },
+  "IMG_3839": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  },
+  "IMG_3843": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  },
+  "IMG_3847": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  },
+  "IMG_3849": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  },
+  "IMG_3852": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  }
+ },
+ "eventos": {
+  "IMG_3838": [
+   {
+    "tipo": "atras",
+    "ini": 0.25,
+    "fim": 2.85,
+    "txt": "NOVIDADE",
+    "topo": "VEM AÍ",
+    "rodape": "SEMANA QUE VEM",
+    "pal": [],
+    "som": "boom"
+   }
+  ],
+  "IMG_3839": [
+   {
+    "tipo": "placa",
+    "ini": 1.0,
+    "fim": 2.7,
+    "txt": "CLAUDENIR",
+    "sub": "PROPRIETÁRIO",
+    "som": "pop"
+   },
+   {
+    "tipo": "atras",
+    "ini": 2.75,
+    "fim": 5.4,
+    "txt": "SEMANA",
+    "topo": "FICA DE OLHO NA",
+    "rodape": "QUE VEM",
+    "pal": [
+     "fica",
+     "de",
+     "olho",
+     "na",
+     "semana",
+     "que",
+     "vem"
+    ],
+    "som": "whoosh"
+   }
+  ],
+  "IMG_3843": [
+   {
+    "tipo": "frente",
+    "ini": 1.6,
+    "fim": 3.1,
+    "txt": "SEG. A SÁB.",
+    "topo": "DE",
+    "som": "tique"
+   },
+   {
+    "tipo": "atras",
+    "ini": 4.2,
+    "fim": 5.55,
+    "txt": "GIGANTE",
+    "topo": "NOVIDADE",
+    "pal": [
+     "uma",
+     "novidade",
+     "gigante"
+    ],
+    "som": "boom"
+   }
+  ],
+  "IMG_3847": [
+   {
+    "tipo": "atras",
+    "ini": 0.84,
+    "fim": 2.15,
+    "txt": "APROVEITAR",
+    "topo": "PRA",
+    "pal": [
+     "para",
+     "aproveitar"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "frente",
+    "ini": 4.7,
+    "fim": 5.95,
+    "txt": "SIGA O PERFIL",
+    "som": "clique"
+   }
+  ],
+  "IMG_3849": [
+   {
+    "tipo": "atras",
+    "ini": 1.4,
+    "fim": 2.8,
+    "txt": "SURPRESA!",
+    "topo": "É",
+    "pal": [
+     "eu",
+     "não",
+     "vou",
+     "contar",
+     "agora",
+     "não"
+    ],
+    "som": "swoosh_reverso",
+    "lado": -1
+   },
+   {
+    "tipo": "frente",
+    "ini": 5.45,
+    "fim": 7.7,
+    "txt": "NOTIFICAÇÕES",
+    "topo": "ATIVA AS",
+    "som": "carimbo",
+    "carimbo": true
+   }
+  ],
+  "IMG_3852": [
+   {
+    "tipo": "frente",
+    "ini": 2.3,
+    "fim": 4.5,
+    "txt": "VAREJÃO",
+    "topo": "NOVIDADE NO",
+    "rodape": "PEÇAS USADAS",
+    "som": "boom"
+   }
+  ]
+ },
+ "destaque": [
+  "VAREJÃO",
+  "NOVIDADE",
+  "GIGANTE",
+  "SÁBADO",
+  "PERFIL",
+  "NOTIFICAÇÕES",
+  "SEMANA"
+ ],
+ "troca_texto": {},
+ "cartao_linhas": [
+  "SEMANA QUE VEM",
+  "TEM NOVIDADE!"
+ ],
+ "cartao_rodape": "SALVA, SEGUE E ATIVA AS NOTIFICAÇÕES"
+}

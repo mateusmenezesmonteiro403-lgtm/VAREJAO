@@ -17,7 +17,7 @@ import sys
 def main():
     pasta, destino = sys.argv[1], sys.argv[2]
     os.makedirs(destino, exist_ok=True)
-    lista = subprocess.run(['gdown', pasta, '--json'], capture_output=True, text=True, cwd='/tmp')
+    lista = subprocess.run(['gdown', pasta, '--json', '--no-cookies'], capture_output=True, text=True, cwd='/tmp')
     itens = json.loads(lista.stdout)
     for it in itens:
         fid = re.search(r'id=([\w-]+)', it['url']).group(1)
