@@ -424,13 +424,16 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
             el = li.filter(ImageFilter.GaussianBlur(blur)) if blur > 0.5 else li
             colar(fundo, el, W / 2 + ent + deriva, yc + (k - 1) * passo - (1 - ease_out(dt / 0.42)) * 120 * lado,
                   alpha=a_out * (0.55 + 0.45 * a_in) if k != 1 else a_out)
+    fundo.paste(pessoa, (0, 0), m)
+    if atras:
+        # topo e rodapé NA FRENTE da pessoa (atrás dela ficavam escondidos) e dentro da área segura
         if e.get('topo'):
             tp = texto_simples(e['topo'], F_BLACK, 78, BRANCO, contorno=0)
-            colar(fundo, tp, W / 2, yc - passo * 1.55, alpha=a_in * a_out)
+            colar(fundo, tp, W / 2, max(yc - passo * 1.55, 200), alpha=a_in * a_out)
         if e.get('rodape'):
-            rp = texto_simples(e['rodape'], F_BLACK, 70, AMARELO, contorno=3)
-            colar(fundo, rp, W / 2, min(yc + passo * 1.6, 1560), alpha=ease_out((dt - 0.25) / 0.25) * a_out)
-    fundo.paste(pessoa, (0, 0), m)
+            rp = texto_simples(e['rodape'], F_BLACK, 88, AMARELO, contorno=4)
+            colar(fundo, rp, W / 2, min(max(yc + passo * 1.6, queixo + 420), 1500),
+                  alpha=ease_out((dt - 0.25) / 0.25) * a_out)
     fr = fundo
 
     # ------------- puxada de foco / palavra na frente
@@ -498,7 +501,9 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
         if e['som'] == 'tique':  # contador 1..5 discreto
             pass
 
-    # ------------- legenda pequena
+    # ------------- legenda pequena (não aparece junto com rodapé de palavra gigante: ficariam sobrepostos)
+    if any(e.get('rodape') for e in evento_ativo(c, t, ('atras',))):
+        legenda_ok = False
     if legenda_ok:
         ativos = [p for p in c['palavras'] if p['s'] - 0.02 <= t < p['e'] + 0.12]
         if ativos:
@@ -541,8 +546,15 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
         colar(fr, pl, x, y)
 
     # selinho da logo (sobre amarelo) a partir do 2º clipe
+    # (some enquanto há palavra gigante atrás, para não ficar por cima dela)
     if c['t0'] > 0.1:
-        fr.alpha_composite(logo_chip, (40, 200))
+        vis = 1.0
+        for e in evento_ativo(c, t, ('atras',)):
+            vis = min(vis, 1 - ease_out((t - e['ini']) / 0.15) * ease_out((e['fim'] - t) / 0.15))
+        if vis > 0.02:
+            ch = logo_chip.copy()
+            ch.putalpha(ch.getchannel('A').point(lambda v: int(v * vis)))
+            fr.alpha_composite(ch, (40, 200))
     return fr.convert('RGB'), m
 
 
