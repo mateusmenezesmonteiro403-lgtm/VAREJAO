@@ -1,4 +1,4 @@
-"""Monta o fundo panorâmico do carrossel (3240x1350): fundo de estúdio contínuo, corda e Zé Pistão."""
+"""Monta o fundo panorâmico do carrossel (3240x1350): estúdio contínuo, corda reta, Zé Pistão e o presente amarelo."""
 import math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -7,25 +7,32 @@ W, H = 3240, 1350
 lona = Image.open('fontes/lona_raw.png').convert('RGB')
 f = 0.72
 lona = lona.resize((int(lona.width * f), int(lona.height * f)), Image.LANCZOS).crop((0, 45, 1080, 45 + H))
-pano = Image.new('RGB', (W, H))
-pano.paste(lona, (2160, 0))
 # fundo dos slides 1-2: cada linha com a cor da borda esquerda da lona (estúdio contínuo) + leve variação
 arr = np.asarray(lona).astype(np.float32)
 borda = arr[:, 0:30].mean(1)  # (H,3)
-xs = np.linspace(0, 1, 2160)[None, :, None]
-luz = 1.0 + 0.10 * np.exp(-((np.linspace(0, 2160, 2160) - 700) / 900) ** 2)[None, :, None]  # luz suave atrás do Zé
+xx = np.linspace(0, W, W)
+luz = (1.0 + 0.10 * np.exp(-((xx - 700) / 900) ** 2) + 0.14 * np.exp(-((xx - 2850) / 650) ** 2))[None, :, None]  # luz atrás do Zé e do presente
 fundo = np.clip(borda[:, None, :] * luz, 0, 255).astype(np.uint8)
-pano.paste(Image.fromarray(fundo), (0, 0))
+pano = Image.fromarray(fundo)
 pano = pano.convert('RGBA')
 
-# corda: de (915,551) larg 50 até (2160,823) larg 14, levemente curva
-p0, p1 = np.array([915.0, 551.0]), np.array([2166.0, 823.0])
-ctrl = (p0 + p1) / 2 + np.array([0, 18])
+from scipy import ndimage
+pres = Image.open('fontes/presente.png').convert('RGBA')
+fp = 0.6
+pres = pres.resize((int(pres.width * fp), int(pres.height * fp)), Image.LANCZOS)
+al = np.asarray(pres.getchannel('A')) > 128
+al = ndimage.binary_closing(al, iterations=8)
+pres.putalpha(Image.fromarray(np.maximum(np.asarray(pres.getchannel('A')), (al * 255).astype(np.uint8))))
+PX, PY = W - pres.width, int(551 - 940 * fp)
+NO_X = PX + int(170 * fp)
+# corda reta e horizontal: das mãos do Zé (915,551) até o nó do presente
+p0, p1 = np.array([905.0, 551.0]), np.array([NO_X + 8.0, 551.0])
+ctrl = (p0 + p1) / 2
 def ponto(t):
     return (1 - t) ** 2 * p0 + 2 * (1 - t) * t * ctrl + t ** 2 * p1
 N = 900
 pts = [ponto(t) for t in np.linspace(0, 1, N)]
-larg = np.linspace(50, 14, N)
+larg = np.linspace(48, 25, N)
 corda = Image.new('RGBA', (W, H), (0, 0, 0, 0))
 d = ImageDraw.Draw(corda)
 # sombra no chão (difusa)
@@ -74,6 +81,12 @@ sh.putalpha(Image.fromarray(np.minimum(np.asarray(sh.getchannel('A')), np.asarra
 corda.alpha_composite(sh.filter(ImageFilter.GaussianBlur(2)))
 corda.putalpha(mask)
 pano.alpha_composite(corda.filter(ImageFilter.GaussianBlur(0.6)))
+
+# presente com sombra no chão
+sp = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+ImageDraw.Draw(sp).ellipse((PX + 40, PY + 1700 * fp, W + 60, PY + 1830 * fp), fill=(0, 0, 0, 110))
+pano.alpha_composite(sp.filter(ImageFilter.GaussianBlur(26)))
+pano.alpha_composite(pres, (PX, PY))
 
 ze = Image.open('fontes/ze_ok.png').convert('RGBA')
 fz = 1180 / ze.height
