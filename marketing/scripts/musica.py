@@ -66,7 +66,8 @@ def trilha(dur):
     def put(x, t):
         i = int(t * SR)
         j = min(n, i + len(x))
-        mix[i:j] += x[:j - i]
+        if j > i:
+            mix[i:j] += x[:j - i]
 
     acordes = [(57, [69, 72, 76]), (53, [69, 72, 77]), (48, [67, 72, 76]), (55, [67, 71, 74])]  # Am F C G
     k, c, h, ho = kick(), clap(), hat(), hat(True)
