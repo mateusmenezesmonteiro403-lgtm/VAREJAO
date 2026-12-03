@@ -115,7 +115,9 @@ def bom_dia(cfg, data):
     l1, l2 = CHAMADAS[data.weekday()]
     if data.isoformat() in cfg.get('teaser_dias', []):  # véspera de lançamento: suspense
         teasers = [('VEM NOVIDADE POR AÍ!', 'Acompanhe o perfil @' + cfg['instagram']),
-                   ('EM BREVE: NOVIDADE CHEGANDO!', 'Guarde essa e fique de olho no perfil')]
+                   ('EM BREVE: NOVIDADE CHEGANDO!', 'Guarde essa e fique de olho no perfil'),
+                   ('VEM NOVIDADE GIGANTE AÍ!', 'Siga o perfil pra não perder'),
+                   ('SEMANA QUE VEM TEM NOVIDADE!', 'Ative as notificações do perfil')]
         l1, l2 = teasers[cfg['teaser_dias'].index(data.isoformat()) % len(teasers)]
     y = texto_centro(d, y, l1, fonte('InterDisplay-Black.otf', 62), BRANCO) + 24
     y = texto_centro(d, y, l2, fonte('Inter-Bold.otf', 48), (210, 210, 210)) + 40
