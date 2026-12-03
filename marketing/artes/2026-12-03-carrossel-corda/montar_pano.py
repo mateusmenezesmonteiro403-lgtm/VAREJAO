@@ -17,14 +17,14 @@ pano = Image.fromarray(fundo)
 pano = pano.convert('RGBA')
 
 from scipy import ndimage
-pres = Image.open('fontes/presente.png').convert('RGBA')
-fp = 0.6
+pres = Image.open('fontes/tampa.png').convert('RGBA')
+fp = 0.48
 pres = pres.resize((int(pres.width * fp), int(pres.height * fp)), Image.LANCZOS)
 al = np.asarray(pres.getchannel('A')) > 128
 al = ndimage.binary_closing(al, iterations=8)
 pres.putalpha(Image.fromarray(np.maximum(np.asarray(pres.getchannel('A')), (al * 255).astype(np.uint8))))
-PX, PY = W - pres.width, int(551 - 940 * fp)
-NO_X = PX + int(170 * fp)
+PX, PY = 3200 - int(1689 * fp), int(551 - 770 * fp)  # corda da tampa (y=770 no original) na altura das mãos do Zé
+NO_X = PX + int(268 * fp)
 # corda reta e horizontal: das mãos do Zé (915,551) até o nó do presente
 p0, p1 = np.array([905.0, 551.0]), np.array([NO_X + 8.0, 551.0])
 ctrl = (p0 + p1) / 2
@@ -32,7 +32,7 @@ def ponto(t):
     return (1 - t) ** 2 * p0 + 2 * (1 - t) * t * ctrl + t ** 2 * p1
 N = 900
 pts = [ponto(t) for t in np.linspace(0, 1, N)]
-larg = np.linspace(48, 25, N)
+larg = np.linspace(48, 31, N)
 corda = Image.new('RGBA', (W, H), (0, 0, 0, 0))
 d = ImageDraw.Draw(corda)
 # sombra no chão (difusa)
@@ -84,9 +84,25 @@ pano.alpha_composite(corda.filter(ImageFilter.GaussianBlur(0.6)))
 
 # presente com sombra no chão
 sp = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-ImageDraw.Draw(sp).ellipse((PX + 40, PY + 1700 * fp, W + 60, PY + 1830 * fp), fill=(0, 0, 0, 110))
+ImageDraw.Draw(sp).ellipse((PX + 560 * fp, PY + 1760 * fp, PX + 1760 * fp, PY + 1900 * fp), fill=(0, 0, 0, 120))
 pano.alpha_composite(sp.filter(ImageFilter.GaussianBlur(26)))
+# brilho dourado saindo da caixa aberta (halo atrás + raios por cima)
+cx, cy = PX + 1175 * fp, PY + 1036 * fp
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+r = np.hypot(xx - cx, (yy - cy) * 1.3)
+halo = np.clip(1 - r / 520, 0, 1) ** 2
+glow = np.zeros((H, W, 4), np.uint8)
+glow[..., 0], glow[..., 1], glow[..., 2] = 255, 236, 140
+glow[..., 3] = (halo * 200).astype(np.uint8)
+pano.alpha_composite(Image.fromarray(glow))
 pano.alpha_composite(pres, (PX, PY))
+ang = np.degrees(np.arctan2(cx - xx, cy - yy))  # 0 = para cima
+raios = (np.cos(np.radians(ang) * 9) * 0.5 + 0.5) ** 6 * (np.abs(ang) < 55)
+raios *= np.clip(1 - np.hypot(xx - cx, yy - cy) / 700, 0, 1) * (yy < cy)
+rl = np.zeros((H, W, 4), np.uint8)
+rl[..., 0], rl[..., 1], rl[..., 2] = 255, 245, 190
+rl[..., 3] = (raios * 150).astype(np.uint8)
+pano.alpha_composite(Image.fromarray(rl).filter(ImageFilter.GaussianBlur(6)))
 
 ze = Image.open('fontes/ze_ok.png').convert('RGBA')
 fz = 1180 / ze.height
