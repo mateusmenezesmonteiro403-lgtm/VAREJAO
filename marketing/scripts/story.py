@@ -45,6 +45,7 @@ def fonte(nome, tam):
 
 
 def texto_centro(d, y, txt, f, cor, largura_max=W - 120):
+    txt = txt.upper()  # regra da marca: todo texto em caixa alta
     # reduz a fonte até caber na largura
     tam = f.size
     while d.textlength(txt, font=f) > largura_max and tam > 20:
