@@ -76,10 +76,10 @@ def chamada_png(cfg, caminho):
     t = 'VEM PRO VAREJÃO!'
     d.text(((W - d.textlength(t, font=f1)) / 2, 40), t, font=f1, fill=AMARELO)
     f2 = fonte('InterDisplay-Black.otf', 64)
-    t = 'WhatsApp ' + cfg['whatsapp']
+    t = 'WHATSAPP ' + cfg['whatsapp']
     d.text(((W - d.textlength(t, font=f2)) / 2, 180), t, font=f2, fill=(255, 255, 255))
     f3 = fonte('Inter-Bold.otf', 46)
-    t = cfg['endereco']
+    t = cfg['endereco'].upper()
     d.text(((W - d.textlength(t, font=f3)) / 2, 275), t, font=f3, fill=(220, 220, 220))
     img.save(caminho)
 
@@ -126,8 +126,8 @@ def cartao_final(cfg, pasta, dur):
         img.alpha_composite(lg, ((W - tam) // 2, 330 + (620 - tam) // 2))
         if t > 0.3:
             for y, txt, f, cor in [(1050, 'VEM PRO VAREJÃO!', f1, AMARELO),
-                                   (1230, 'WhatsApp ' + cfg['whatsapp'], f2, (255, 255, 255)),
-                                   (1340, cfg['endereco'], f3, (210, 210, 210)),
+                                   (1230, 'WHATSAPP ' + cfg['whatsapp'], f2, (255, 255, 255)),
+                                   (1340, cfg['endereco'].upper(), f3, (210, 210, 210)),
                                    (1420, cfg['especialidades'].upper(), f3, AMARELO)]:
                 d.text(((W - d.textlength(txt, font=f)) / 2, y), txt, font=f, fill=cor)
         img.convert('RGB').save(os.path.join(pasta, 'cartao', f'{i:04d}.png'))

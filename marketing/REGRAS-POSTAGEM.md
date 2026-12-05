@@ -18,3 +18,5 @@
   (mesmo vídeo/arte e mesma legenda; Story também). Conector `facebook_organic` do Windsor — aguardando o dono conectar
   a Página. Enquanto não estiver conectado, postar só no Instagram e lembrar o dono.
 - Carrossel da corda (03/12): só no feed, sem Story (pedido do usuário). Carrosséis: confirmar com o usuário se vão pro Story.
+- Sábado: vídeo do Zé Pistão desejando feliz fim de semana, sempre com uma pergunta simples pra comentar (pedido do dono, 05/12). Plano: videos/planos/fdsNN.json.
+- Toda legenda leva uma pergunta pra comentar (os primeiros comentários vieram assim, 03/12).
