@@ -1,30 +1,121 @@
 {
   "fonte": "marketing/videos/fontes/fds01-primeiro-carro-canva.mp4",
   "saida": "marketing/videos/prontos/fds01-primeiro-carro.mp4",
-  "manter": [[0, 15.083]],
+  "manter": [
+    [
+      0,
+      15.083
+    ]
+  ],
   "cartao_final_seg": 2.2,
   "legenda_y": 1150,
   "legendas": [
-    {"ini": 0.00, "fim": 1.40, "texto": "SABADOU, GALERA!", "destaque": true, "tam": 96, "y": 1030},
-    {"ini": 1.40, "fim": 3.20, "texto": "FELIZ FIM DE SEMANA!", "destaque": true, "tam": 92, "y": 1030},
-    {"ini": 3.25, "fim": 4.45, "texto": "AGORA ME CONTA..."},
-    {"ini": 4.45, "fim": 6.40, "texto": "QUAL FOI SEU PRIMEIRO CARRO?", "destaque": true},
-    {"ini": 6.40, "fim": 8.00, "texto": "COMENTA AÍ EMBAIXO!", "destaque": true},
-    {"ini": 8.05, "fim": 9.90, "texto": "EU LEIO TODOS!"},
-    {"ini": 9.95, "fim": 12.40, "texto": "SEGUNDA TEM NOVIDADE NO VAREJÃO!", "destaque": true},
-    {"ini": 12.40, "fim": 15.08, "texto": "COMENTA SEU 1º CARRO E SALVA!", "tam": 78, "y": 250}
+    {
+      "ini": 0.0,
+      "fim": 1.4,
+      "texto": "SABADOU, GALERA!",
+      "destaque": true,
+      "tam": 96,
+      "y": 1030
+    },
+    {
+      "ini": 1.4,
+      "fim": 3.2,
+      "texto": "FELIZ FIM DE SEMANA!",
+      "destaque": true,
+      "tam": 92,
+      "y": 1030
+    },
+    {
+      "ini": 3.1,
+      "fim": 4.45,
+      "texto": "AGORA ME CONTA..."
+    },
+    {
+      "ini": 4.35,
+      "fim": 6.3,
+      "texto": "QUAL FOI SEU PRIMEIRO CARRO?",
+      "destaque": true
+    },
+    {
+      "ini": 6.3,
+      "fim": 7.8,
+      "texto": "COMENTA AÍ EMBAIXO!",
+      "destaque": true
+    },
+    {
+      "ini": 7.8,
+      "fim": 9.5,
+      "texto": "EU LEIO TODOS!"
+    },
+    {
+      "ini": 9.5,
+      "fim": 12.4,
+      "texto": "SEGUNDA TEM NOVIDADE NO VAREJÃO!",
+      "destaque": true
+    },
+    {
+      "ini": 12.4,
+      "fim": 15.08,
+      "texto": "COMENTA SEU 1º CARRO E SALVA!",
+      "tam": 78,
+      "y": 250
+    }
   ],
-  "chamada": {"ini": 12.40, "fim": 15.08},
+  "chamada": {
+    "ini": 12.4,
+    "fim": 15.08
+  },
   "sfx": [
-    {"t": 0.00, "som": "impacto", "vol": 0.45},
-    {"t": 1.40, "som": "pop", "vol": 0.3},
-    {"t": 3.25, "som": "whoosh", "vol": 0.35},
-    {"t": 4.45, "som": "tique", "vol": 0.3},
-    {"t": 6.40, "som": "pop", "vol": 0.35},
-    {"t": 8.05, "som": "clique", "vol": 0.3},
-    {"t": 9.95, "som": "brilho", "vol": 0.35},
-    {"t": 12.40, "som": "ding", "vol": 0.4},
-    {"t": 15.00, "som": "whoosh", "vol": 0.45},
-    {"t": 15.20, "som": "impacto", "vol": 0.4}
+    {
+      "t": 0.0,
+      "som": "impacto",
+      "vol": 0.45
+    },
+    {
+      "t": 1.4,
+      "som": "pop",
+      "vol": 0.3
+    },
+    {
+      "t": 3.1,
+      "som": "whoosh",
+      "vol": 0.35
+    },
+    {
+      "t": 4.35,
+      "som": "tique",
+      "vol": 0.3
+    },
+    {
+      "t": 6.3,
+      "som": "pop",
+      "vol": 0.35
+    },
+    {
+      "t": 7.8,
+      "som": "clique",
+      "vol": 0.3
+    },
+    {
+      "t": 9.5,
+      "som": "brilho",
+      "vol": 0.35
+    },
+    {
+      "t": 12.4,
+      "som": "ding",
+      "vol": 0.4
+    },
+    {
+      "t": 15.0,
+      "som": "whoosh",
+      "vol": 0.45
+    },
+    {
+      "t": 15.2,
+      "som": "impacto",
+      "vol": 0.4
+    }
   ]
 }

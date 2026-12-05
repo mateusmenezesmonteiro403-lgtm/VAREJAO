@@ -20,3 +20,4 @@
 - Carrossel da corda (03/12): só no feed, sem Story (pedido do usuário). Carrosséis: confirmar com o usuário se vão pro Story.
 - Sábado: vídeo do Zé Pistão desejando feliz fim de semana, sempre com uma pergunta simples pra comentar (pedido do dono, 05/12). Plano: videos/planos/fdsNN.json.
 - Toda legenda leva uma pergunta pra comentar (os primeiros comentários vieram assim, 03/12).
+- Zé Pistão nos vídeos do Canva: reforçar SEMPRE no pedido 'desenho 3D (cartoon), olhos grandes, NÃO realista' e 'boné PRETO com aba AMARELA e logo'. Sem isso ele sai realista e com boné amarelo (o dono reparou em 05/12).
