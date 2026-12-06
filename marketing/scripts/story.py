@@ -124,8 +124,9 @@ def bom_dia(cfg, data):
             l1, l2 = cfg['teaser_textos'][data.isoformat()]
             y -= 40
             d.rounded_rectangle((60, y, W - 60, y + 240), radius=30, fill=(200, 20, 20))
-            texto_centro(d, y + 12, 'HOJE ÀS 18H', fonte('Anton-Regular.ttf', 120), BRANCO)
-            texto_centro(d, y + 160, l1.replace('HOJE ÀS 18H ', ''), fonte('InterDisplay-Black.otf', 60), AMARELO, W - 160)
+            topo_txt, resto = l1.split(' ACABA', 1) if ' ACABA' in l1 else (l1, '')
+            texto_centro(d, y + 12, topo_txt, fonte('Anton-Regular.ttf', 120), BRANCO, W - 160)
+            texto_centro(d, y + 160, ('ACABA' + resto) if resto else '', fonte('InterDisplay-Black.otf', 60), AMARELO, W - 160)
             y += 240 + 24
             texto_centro(d, y, l2, fonte('Inter-Bold.otf', 44), (210, 210, 210))
             rodape(img, d, cfg, AMARELO, PRETO)

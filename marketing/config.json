@@ -18,7 +18,9 @@
   "horarios_postagem": {
     "story": "07:30",
     "video_1": "18:00",
-    "_obs": "18h = pico de acesso do perfil (visto pelo dono no Instagram Insights, 02/12)"
+    "_obs": "18h = pico de acesso do perfil (visto pelo dono no Instagram Insights, 02/12)",
+    "video_claudenir": "12:00",
+    "video_ze": "18:00"
   },
   "whatsapp_link": "https://wa.me/5538999569604",
   "horario_funcionamento": {
@@ -36,7 +38,7 @@
   ],
   "teaser_textos": {
     "2026-12-07": [
-      "HOJE ÀS 18H ACABA O SEGREDO!",
+      "HOJE AO MEIO-DIA ACABA O SEGREDO!",
       "Ative as notificações pra ver primeiro"
     ]
   }
