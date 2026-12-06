@@ -2,7 +2,7 @@
   "empresa": "Varejão Peças Usadas",
   "instagram": "varejao_pecas_usadas",
   "instagram_account_id": "17841451361143076",
-  "endereco": "R. Frei Jorge, 50 - Barroca",
+  "endereco": "Rod. Frei Jorge, 50 - De Lourdes",
   "slogan": "Preço baixo, peça de confiança!",
   "especialidades": "Motores | Câmbios | Latarias",
   "whatsapp": "(38) 99956-9604",
@@ -41,5 +41,7 @@
       "HOJE AO MEIO-DIA ACABA O SEGREDO!",
       "Ative as notificações pra ver primeiro"
     ]
-  }
+  },
+  "referencia": "Em frente ao viaduto da BR-251, ao lado da Grancar Pneus",
+  "_endereco_obs": "Confirmado pela placa no portão (Street View jun/2026). No Google Maps a pista aparece como Av. Castelo Branco."
 }
