@@ -120,6 +120,16 @@ def bom_dia(cfg, data):
                    ('VEM NOVIDADE GIGANTE AÍ!', 'Siga o perfil pra não perder'),
                    ('SEMANA QUE VEM TEM NOVIDADE!', 'Ative as notificações do perfil')]
         l1, l2 = teasers[cfg['teaser_dias'].index(data.isoformat()) % len(teasers)]
+        if data.isoformat() in cfg.get('teaser_textos', {}):
+            l1, l2 = cfg['teaser_textos'][data.isoformat()]
+            y -= 40
+            d.rounded_rectangle((60, y, W - 60, y + 240), radius=30, fill=(200, 20, 20))
+            texto_centro(d, y + 12, 'HOJE ÀS 18H', fonte('Anton-Regular.ttf', 120), BRANCO)
+            texto_centro(d, y + 160, l1.replace('HOJE ÀS 18H ', ''), fonte('InterDisplay-Black.otf', 60), AMARELO, W - 160)
+            y += 240 + 24
+            texto_centro(d, y, l2, fonte('Inter-Bold.otf', 44), (210, 210, 210))
+            rodape(img, d, cfg, AMARELO, PRETO)
+            return img
     y = texto_centro(d, y, l1, fonte('InterDisplay-Black.otf', 62), BRANCO) + 24
     y = texto_centro(d, y, l2, fonte('Inter-Bold.otf', 48), (210, 210, 210)) + 40
     texto_centro(d, y, NOME_DIA[data.weekday()] + ' · ' + data.strftime('%d/%m'), fonte('Inter-Bold.otf', 38), AMARELO)
@@ -134,25 +144,30 @@ def promocao(cfg, data, p):
         y = 120 + i * 120
         d.polygon([(0, y), (W, y - 260), (W, y - 230), (0, y + 30)], fill=(245, 196, 0))
     xadrez(d, 0, 80, PRETO, AMARELO)
-    y = logo(img, 400, 140) + 40
-    y = texto_centro(d, y, 'BOM DIA! JÁ ESTAMOS ABERTOS', fonte('Inter-Bold.otf', 44), PRETO) + 40
-    d.rounded_rectangle((70, y, W - 70, y + 190), radius=28, fill=PRETO)
-    texto_centro(d, y + 22, 'PROMOÇÃO', fonte('InterDisplay-BlackItalic.otf', 150), AMARELO, W - 200)
-    y += 190 + 50
-    f_t = fonte('InterDisplay-Black.otf', 92)
-    for linha in quebrar(d, p['titulo'].upper(), f_t, W - 140)[:3]:
-        y = texto_centro(d, y, linha, f_t, PRETO) + 12
-    y += 20
-    if p.get('detalhe'):
-        f_d = fonte('Inter-Bold.otf', 50)
-        for linha in quebrar(d, p['detalhe'], f_d, W - 160)[:3]:
-            y = texto_centro(d, y, linha, f_d, GRAFITE) + 10
+    y = logo(img, 300, 120) + 24
+    y = texto_centro(d, y, 'BOM DIA! JÁ ESTAMOS ABERTOS', fonte('Inter-Bold.otf', 40), PRETO) + 24
+    d.rounded_rectangle((110, y, W - 110, y + 150), radius=26, fill=PRETO)
+    texto_centro(d, y + 14, 'PROMOÇÃO', fonte('InterDisplay-BlackItalic.otf', 118), AMARELO, W - 260)
+    y += 150
+    pct = p.get('destaque', '30%')
+    f_pct = fonte('Anton-Regular.ttf', 400)
+    x = (W - d.textlength(pct, font=f_pct)) / 2
+    d.text((x + 10, y + 10), pct, font=f_pct, fill=(200, 150, 0))
+    d.text((x, y), pct, font=f_pct, fill=PRETO)
+    y += 440
+    y = texto_centro(d, y, p.get('linha2', 'EM TODA A LOJA'), fonte('Anton-Regular.ttf', 110), PRETO) + 50
+    y = texto_centro(d, y, p.get('linha3', 'MOTORES 15% · À VISTA OU PARCELADO'), fonte('InterDisplay-Black.otf', 50), GRAFITE) + 30
+    chamada = p.get('chamadas_dia', {}).get(str(data.weekday()))
     fim = dt.date.fromisoformat(p['fim'])
     falta = (fim - data).days
-    aviso = 'ÚLTIMO DIA! CORRE!' if falta == 0 else f'SÓ ATÉ {fim.strftime("%d/%m")}! CORRE!'
-    y += 40
-    d.rounded_rectangle((140, y, W - 140, y + 110), radius=55, fill=(200, 20, 20))
-    texto_centro(d, y + 22, aviso, fonte('InterDisplay-Black.otf', 60), BRANCO, W - 320)
+    if not p.get('fim_confirmado', True):
+        aviso = chamada or 'POR TEMPO LIMITADO!'
+    else:
+        aviso = 'ÚLTIMO DIA! CORRE!' if falta == 0 else f'SÓ ATÉ {fim.strftime("%d/%m")}! CORRE!'
+    d.rounded_rectangle((70, y, W - 70, y + 110), radius=55, fill=(200, 20, 20))
+    texto_centro(d, y + 24, aviso, fonte('InterDisplay-Black.otf', 56), BRANCO, W - 200)
+    y += 110 + 24
+    texto_centro(d, y, 'SIGA O PERFIL E MOSTRE NO BALCÃO OU NO WHATSAPP', fonte('Inter-Bold.otf', 34), PRETO, W - 140)
     rodape(img, d, cfg, PRETO, AMARELO)
     return img
 
