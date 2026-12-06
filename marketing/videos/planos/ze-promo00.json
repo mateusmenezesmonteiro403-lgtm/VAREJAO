@@ -1,0 +1,92 @@
+{
+  "fonte": "marketing/videos/fontes/ze-promo00-lancamento-canva.mp4",
+  "saida": "marketing/videos/prontos/ze-promo00-lancamento.mp4",
+  "manter": [
+    [
+      0,
+      15.083
+    ]
+  ],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {
+      "ini": 0.0,
+      "fim": 2.7,
+      "texto": "CHEGOU A PROMOÇÃO!",
+      "destaque": true,
+      "tam": 110,
+      "y": 1010
+    },
+    {
+      "ini": 2.7,
+      "fim": 5.5,
+      "texto": "30% EM TODA A LOJA!",
+      "destaque": true,
+      "tam": 110,
+      "y": 1010
+    },
+    {
+      "ini": 5.5,
+      "fim": 9.3,
+      "texto": "MOTOR COM 15%!",
+      "destaque": true,
+      "tam": 110,
+      "y": 1010
+    },
+    {
+      "ini": 9.3,
+      "fim": 12.6,
+      "texto": "SEGUE O PERFIL E MANDA O PRINT!",
+      "destaque": true
+    },
+    {
+      "ini": 12.6,
+      "fim": 15.08,
+      "texto": "SALVA E MANDA PRA QUEM PRECISA!",
+      "tam": 78,
+      "y": 250
+    }
+  ],
+  "chamada": {
+    "ini": 12.6,
+    "fim": 15.08
+  },
+  "sfx": [
+    {
+      "t": 0.0,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 2.7,
+      "som": "brilho",
+      "vol": 0.35
+    },
+    {
+      "t": 5.5,
+      "som": "impacto",
+      "vol": 0.35
+    },
+    {
+      "t": 9.3,
+      "som": "clique",
+      "vol": 0.3
+    },
+    {
+      "t": 12.6,
+      "som": "ding",
+      "vol": 0.4
+    },
+    {
+      "t": 15.0,
+      "som": "whoosh",
+      "vol": 0.45
+    },
+    {
+      "t": 15.2,
+      "som": "impacto",
+      "vol": 0.4
+    }
+  ]
+}
