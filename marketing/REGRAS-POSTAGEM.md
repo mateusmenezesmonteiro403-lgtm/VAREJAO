@@ -21,3 +21,8 @@
 - Sábado: vídeo do Zé Pistão desejando feliz fim de semana, sempre com uma pergunta simples pra comentar (pedido do dono, 05/12). Plano: videos/planos/fdsNN.json.
 - Toda legenda leva uma pergunta pra comentar (os primeiros comentários vieram assim, 03/12).
 - Zé Pistão nos vídeos do Canva: reforçar SEMPRE no pedido 'desenho 3D (cartoon), olhos grandes, NÃO realista' e 'boné PRETO com aba AMARELA e logo'. Sem isso ele sai realista e com boné amarelo (o dono reparou em 05/12).
+
+## Horários (definido pelo dono em 06/12)
+- **Vídeos do Claudenir: meio-dia (12h)**. Só Reels; o dono reposta no Story.
+- **Zé Pistão: vídeo TODO DIA às 18h** (seg–sáb), no Reels e no Story. Sábado é o "feliz fim de semana".
+- Semana de campanha da promoção 30% (07–12/12): ver `campanhas/2026-12-promo30.md`.

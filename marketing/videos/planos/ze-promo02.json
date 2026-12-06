@@ -1,0 +1,111 @@
+{
+  "fonte": "marketing/videos/fontes/ze-promo02-motor15-canva.mp4",
+  "saida": "marketing/videos/prontos/ze-promo02-motor15.mp4",
+  "manter": [
+    [
+      0,
+      15.083
+    ]
+  ],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {
+      "ini": 0.0,
+      "fim": 1.6,
+      "texto": "MOTOR FUNDIU?",
+      "destaque": true,
+      "tam": 110,
+      "y": 1010
+    },
+    {
+      "ini": 1.6,
+      "fim": 2.5,
+      "texto": "CALMA!",
+      "destaque": true,
+      "tam": 110,
+      "y": 1010
+    },
+    {
+      "ini": 2.5,
+      "fim": 3.7,
+      "texto": "NO VAREJÃO..."
+    },
+    {
+      "ini": 3.7,
+      "fim": 5.9,
+      "texto": "MOTOR USADO COM 15% OFF!",
+      "destaque": true
+    },
+    {
+      "ini": 5.9,
+      "fim": 9.3,
+      "texto": "COM NOTA E PROCEDÊNCIA!",
+      "destaque": true
+    },
+    {
+      "ini": 9.3,
+      "fim": 12.2,
+      "texto": "QUAL MOTOR VOCÊ PROCURA? COMENTA!",
+      "destaque": true
+    },
+    {
+      "ini": 12.2,
+      "fim": 15.08,
+      "texto": "SALVA E MANDA PRA QUEM PRECISA!",
+      "tam": 78,
+      "y": 250
+    }
+  ],
+  "chamada": {
+    "ini": 12.2,
+    "fim": 15.08
+  },
+  "sfx": [
+    {
+      "t": 0.0,
+      "som": "impacto",
+      "vol": 0.45
+    },
+    {
+      "t": 1.6,
+      "som": "pop",
+      "vol": 0.3
+    },
+    {
+      "t": 2.5,
+      "som": "whoosh",
+      "vol": 0.3
+    },
+    {
+      "t": 3.7,
+      "som": "brilho",
+      "vol": 0.35
+    },
+    {
+      "t": 5.9,
+      "som": "clique",
+      "vol": 0.3
+    },
+    {
+      "t": 9.3,
+      "som": "tique",
+      "vol": 0.35
+    },
+    {
+      "t": 12.2,
+      "som": "ding",
+      "vol": 0.4
+    },
+    {
+      "t": 15.0,
+      "som": "whoosh",
+      "vol": 0.45
+    },
+    {
+      "t": 15.2,
+      "som": "impacto",
+      "vol": 0.4
+    }
+  ]
+}
