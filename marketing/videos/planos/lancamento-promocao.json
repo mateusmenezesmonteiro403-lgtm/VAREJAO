@@ -27,10 +27,10 @@
    "fim": 4.95
   },
   {
-   "id": "IMG_3919",
-   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive/IMG_3919.mov",
-   "ini": 2.15,
-   "fim": 5.45
+   "id": "IMG_3920",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive/IMG_3920.mov",
+   "ini": 1.95,
+   "fim": 4.35
   },
   {
    "id": "IMG_3926",
@@ -74,13 +74,6 @@
    ],
    "topo": 0.22
   },
-  "IMG_3919": {
-   "z": [
-    1.25,
-    1.35
-   ],
-   "topo": 0.22
-  },
   "IMG_3926": {
    "z": [
     1.25,
@@ -94,6 +87,13 @@
     1.35
    ],
    "topo": 0.22
+  },
+  "IMG_3920": {
+   "z": [
+    1.03,
+    1.1
+   ],
+   "topo": 0.2
   }
  },
  "eventos": {
@@ -196,23 +196,6 @@
     "cor": "vermelho"
    }
   ],
-  "IMG_3919": [
-   {
-    "tipo": "atras",
-    "ini": 2.8,
-    "fim": 5.45,
-    "txt": "PARCELADO",
-    "topo": "À VISTA OU",
-    "pal": [
-     "avista",
-     "ou",
-     "parcelado",
-     "à",
-     "vista"
-    ],
-    "som": "whoosh"
-   }
-  ],
   "IMG_3926": [
    {
     "tipo": "placa",
@@ -263,6 +246,23 @@
      "está",
      "precisando,",
      "precisando"
+    ],
+    "som": "whoosh"
+   }
+  ],
+  "IMG_3920": [
+   {
+    "tipo": "atras",
+    "ini": 2.5,
+    "fim": 4.35,
+    "txt": "PARCELADO",
+    "topo": "À VISTA OU",
+    "pal": [
+     "avista",
+     "ou",
+     "parcelado",
+     "à",
+     "vista"
     ],
     "som": "whoosh"
    }
