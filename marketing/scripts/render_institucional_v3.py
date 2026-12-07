@@ -76,6 +76,7 @@ TROCA_TEXTO = {'MINAS': 'DE MINAS', 'USADA': 'USADAS'}
 DESTAQUE = {'VAREJÃO', 'PEÇAS', 'USADAS', 'USADA', 'MAIOR', 'NOROESTE', 'MINAS', 'TRANSPARÊNCIAS', 'DETRAN',
             'ECONOMIZAR', 'MERCADO'}
 CARTAO = 3.6
+ULTIMO = 'IMG_3826'
 CARTAO_LINHAS = ['O MAIOR DESMANCHE', 'DO NOROESTE MINEIRO']
 SAIDA = 'institucional-hd.mp4'
 CARTAO_RODAPE = 'ENVIAMOS PARA TODO O BRASIL'
@@ -96,6 +97,8 @@ def aplicar_plano(plano):
     CARTAO_LINHAS = plano.get('cartao_linhas', CARTAO_LINHAS)
     CARTAO_RODAPE = plano.get('cartao_rodape', CARTAO_RODAPE)
     SAIDA = plano.get('saida', SAIDA)
+    global ULTIMO
+    ULTIMO = plano['clipes'][-1]['id'] if plano.get('clipes') else ULTIMO
 
 
 # ---------------------------------------------------------------- utilidades
@@ -141,10 +144,13 @@ def escurecer(img, f):
 _cache = {}
 
 
-def palavra_empilhada(txt, larg=1040):
-    """Bloco com 3 linhas: contorno / preenchida (amarela) / contorno, Anton gigante."""
-    if ('emp', txt) in _cache:
-        return _cache[('emp', txt)]
+VERMELHO = (225, 28, 28)
+
+
+def palavra_empilhada(txt, larg=1040, cor=None):
+    """Bloco com 3 linhas: contorno / preenchida (amarela, ou vermelha com contorno branco) / contorno, Anton gigante."""
+    if ('emp', txt, cor) in _cache:
+        return _cache[('emp', txt, cor)]
     tam = 420
     d0 = ImageDraw.Draw(Image.new('RGB', (1, 1)))
     while d0.textlength(txt, font=F(F_ANTON, tam)) > larg and tam > 120:
@@ -160,13 +166,17 @@ def palavra_empilhada(txt, larg=1040):
             sh = Image.new('RGBA', img.size, (0, 0, 0, 0))
             ImageDraw.Draw(sh).text((tw / 2 + 8, img.height / 2 + 14), txt, font=f, fill=(0, 0, 0, 150), anchor='mm')
             img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
-            d.text((tw / 2, img.height / 2), txt, font=f, fill=AMARELO + (255,), anchor='mm')
+            if cor == 'vermelho':
+                d.text((tw / 2, img.height / 2), txt, font=f, fill=VERMELHO + (255,), anchor='mm',
+                       stroke_width=max(6, tam // 40), stroke_fill=BRANCO + (255,))
+            else:
+                d.text((tw / 2, img.height / 2), txt, font=f, fill=AMARELO + (255,), anchor='mm')
         else:
             d.text((tw / 2, img.height / 2), txt, font=f, fill=(0, 0, 0, 0), anchor='mm',
                    stroke_width=max(4, tam // 70), stroke_fill=(255, 255, 255, 215))
         linhas.append(img)
-    _cache[('emp', txt)] = (linhas, passo, tam)
-    return _cache[('emp', txt)]
+    _cache[('emp', txt, cor)] = (linhas, passo, tam)
+    return _cache[('emp', txt, cor)]
 
 
 def texto_simples(txt, path, tam, cor, contorno=0, sombra=True):
@@ -474,11 +484,11 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
         e = frente[0]
         dt, rest = t - e['ini'], e['fim'] - t
         a = ease_out(dt / 0.22)
-        if c['id'] == 'IMG_3826':  # último: não sai, vai direto para o cartão
+        if c['id'] == ULTIMO:  # último: não sai, vai direto para o cartão
             rest = 1
         a *= ease_out(rest / 0.16)
         fr = Image.blend(fr.convert('RGB'), escurecer(desfocar(fr.convert('RGB'), 22), 0.52), a).convert('RGBA')
-        linhas, passo, tam = palavra_empilhada(e['txt'], larg=980)
+        linhas, passo, tam = palavra_empilhada(e['txt'], larg=980, cor=e.get('cor'))
         li = linhas[1]
         if e.get('carimbo'):
             esc = 1.6 - 0.6 * ease_out(dt / 0.14)
@@ -504,6 +514,14 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
     # ------------- legenda pequena (não aparece junto com rodapé de palavra gigante: ficariam sobrepostos)
     if any(e.get('rodape') for e in evento_ativo(c, t, ('atras',))):
         legenda_ok = False
+    # 'silencio': esconde a legenda (para não tampar um objeto/placa na cena) e mostra um texto no alto
+    for e in evento_ativo(c, t, ('silencio',)):
+        legenda_ok = False
+        if e.get('txt'):
+            dt, rest = t - e['ini'], e['fim'] - t
+            a = ease_out(dt / 0.2) * ease_out(rest / 0.15)
+            el = texto_simples(e['txt'], F_ANTON, e.get('tam', 104), AMARELO, contorno=6)
+            colar(fr, el, W / 2, 420 + 30 * (1 - ease_out(dt / 0.25)), escala=0.9 + 0.1 * ease_back(dt / 0.35), alpha=a)
     if legenda_ok:
         ativos = [p for p in c['palavras'] if p['s'] - 0.02 <= t < p['e'] + 0.12]
         if ativos:

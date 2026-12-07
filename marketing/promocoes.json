@@ -5,17 +5,18 @@
       "inicio": "2026-12-08",
       "fim": "2026-12-21",
       "titulo": "30% OFF em toda a loja",
-      "detalhe": "Motores com 15%. À vista ou parcelado. Siga o perfil e mostre no balcão ou mande o print no WhatsApp.",
+      "detalhe": "Motores e câmbios com 15%. À vista ou parcelado. Siga o perfil e mostre no balcão ou mande o print no WhatsApp.",
       "duracao_planejada": "15 dias (sugestão 07/12 a 21/12, a confirmar)",
       "fim_confirmado": false,
       "lancamento": "2026-12-07 (vídeo do Claudenir às 18h; Story da manhã é o teaser)",
       "chamadas_dia": {
         "1": "TÁ VALENDO! CORRE PRO VAREJÃO!",
-        "2": "MOTOR COM 15% DE DESCONTO!",
-        "3": "MANDOU O PRINT, GANHOU O DESCONTO!",
+        "2": "MANDOU O PRINT, GANHOU!",
+        "3": "CORRE: VENDEU, ACABOU!",
         "4": "SEXTOU COM 30% DE DESCONTO!",
         "0": "SEMANA NOVA, DESCONTO CONTINUA!"
-      }
+      },
+      "linha3": "MOTOR E CÂMBIO 15% · À VISTA OU PARCELADO"
     }
   ],
   "_pausada": "Lançada em 07/12/2026. Stories da promoção a partir de 08/12. Data final a confirmar com o dono (enquanto fim_confirmado=false o Story diz POR TEMPO LIMITADO)."
