@@ -49,7 +49,7 @@ Leia este arquivo ANTES de criar qualquer arte. Ele resume o que o dono aprovou 
 - Fotos de peças (motor, disco de freio, amortecedor) podem ilustrar categorias.
 
 ## Informações obrigatórias em peças comerciais
-- WhatsApp **(38) 99956-9604** · **R. Frei Jorge, 50 - Barroca** · **Enviamos para todo o Brasil** · @varejao_pecas_usadas
+- WhatsApp **(38) 99956-9604** · **Rod. Frei Jorge, 50 - De Lourdes, Unaí-MG (em frente ao viaduto)** · **Enviamos para todo o Brasil** · @varejao_pecas_usadas
 - Promoções: regra clara de participação + validade + "não cumulativo / sujeito a estoque" na legenda.
 
 ## Reprovado pelo dono (não repetir)
