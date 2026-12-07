@@ -5,7 +5,7 @@ Leia este arquivo ANTES de criar qualquer arte. Ele resume o que o dono aprovou 
 ## Essência
 - **"O Maior do Noroeste Mineiro."** Desmanche/peças usadas: motores, câmbios, latarias, suspensão, faróis.
 - Tom: direto, popular, confiante, regional (Minas Gerais). Fala como o balcão da loja, sem "marketês".
-- Prova de confiança: credenciada no Detran, nota fiscal, peças legalizadas, 5 anos de mercado, envia para todo o Brasil.
+- Prova de confiança: credenciada no Detran, nota fiscal, peças legalizadas, garantia de 90 dias, 5 anos de mercado, envia para todo o Brasil.
 
 ## Cores
 | Uso | Cor | Hex |
