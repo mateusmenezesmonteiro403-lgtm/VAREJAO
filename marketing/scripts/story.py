@@ -164,7 +164,7 @@ def promocao(cfg, data, p):
     if not p.get('fim_confirmado', True):
         aviso = chamada or 'POR TEMPO LIMITADO!'
     else:
-        aviso = 'ÚLTIMO DIA! CORRE!' if falta == 0 else f'SÓ ATÉ {fim.strftime("%d/%m")}! CORRE!'
+        aviso = 'ÚLTIMO DIA! CORRE!' if falta == 0 else (chamada or f'SÓ ATÉ {fim.strftime("%d/%m")}! CORRE!')
     d.rounded_rectangle((70, y, W - 70, y + 110), radius=55, fill=(200, 20, 20))
     texto_centro(d, y + 24, aviso, fonte('InterDisplay-Black.otf', 56), BRANCO, W - 200)
     y += 110 + 24
