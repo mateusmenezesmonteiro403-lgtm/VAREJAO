@@ -5,7 +5,7 @@
   {
    "id": "IMG_3912",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive/IMG_3912.mov",
-   "ini": 3.55,
+   "ini": 4.3,
    "fim": 7.2
   },
   {
@@ -100,16 +100,14 @@
   "IMG_3912": [
    {
     "tipo": "atras",
-    "ini": 3.3,
+    "ini": 3.9,
     "fim": 5.3,
     "txt": "SEGREDO",
     "topo": "ACABOU O",
     "pal": [
      "acabou",
      "segredo",
-     "o",
-     "pode",
-     "vir"
+     "o"
     ],
     "som": "boom"
    },
