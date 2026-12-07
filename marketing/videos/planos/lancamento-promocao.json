@@ -206,11 +206,14 @@
     "som": "pop"
    },
    {
-    "tipo": "frente",
-    "ini": 3.8,
-    "fim": 5.05,
-    "txt": "SIGA O PERFIL",
-    "som": "clique"
+    "tipo": "celular",
+    "ini": 3.75,
+    "fim": 6.5,
+    "troca": 4.6,
+    "topo": "SIGA O PERFIL",
+    "baixo": "E MOSTRA NO BALCÃO",
+    "baixo_ini": 5.1,
+    "som": "pop"
    },
    {
     "tipo": "frente",

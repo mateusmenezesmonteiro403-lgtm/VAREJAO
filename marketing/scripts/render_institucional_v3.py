@@ -275,6 +275,68 @@ def halo(raio, cor=AMARELO):
     return _cache[key]
 
 
+# ---------------------------------------------------------------- celular 3D (print do perfil)
+CEL_LARG = 580  # largura da tela do celular em px
+
+
+def tela_celular(nome):
+    """Print do perfil dentro de um celular (moldura preta, cantos arredondados)."""
+    key = ('cel', nome)
+    if key not in _cache:
+        im = Image.open(os.path.join(OBJ, nome + '.png')).convert('RGB')
+        s = CEL_LARG / im.width
+        tela = im.resize((CEL_LARG, int(im.height * s)), Image.LANCZOS)
+        b = 18  # borda
+        w, h = tela.width + 2 * b, tela.height + 2 * b
+        cel = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(cel)
+        d.rounded_rectangle((0, 0, w - 1, h - 1), radius=74, fill=(28, 28, 32, 255))
+        d.rounded_rectangle((4, 4, w - 5, h - 5), radius=70, fill=(6, 6, 8, 255))
+        mk = Image.new('L', tela.size, 0)
+        ImageDraw.Draw(mk).rounded_rectangle((0, 0, tela.width - 1, tela.height - 1), radius=56, fill=255)
+        cel.paste(tela, (b, b), mk)
+        # ilha dinâmica
+        d.rounded_rectangle((w / 2 - 62, b + 14, w / 2 + 62, b + 50), radius=18, fill=(0, 0, 0, 255))
+        # reflexo de vidro suave
+        ref = Image.new('L', (w, h), 0)
+        ImageDraw.Draw(ref).polygon([(0, 0), (w * 0.55, 0), (w * 0.05, h * 0.55), (0, h * 0.55)], fill=20)
+        cel.alpha_composite(Image.merge('RGBA', (*[Image.new('L', (w, h), 255)] * 3, ref)))
+        _cache[key] = (cel, s, b)
+    return _cache[key]
+
+
+def celular_quadro(troca_dt):
+    """Celular com o toque no botão Seguir e a troca para Seguindo."""
+    nome = 'perfil-seguir' if troca_dt < 0 else 'perfil-seguindo'
+    cel, s, b = tela_celular(nome)
+    cel = cel.copy()
+    d = ImageDraw.Draw(cel)
+    bx, by = b + 203 * s, b + 1187 * s  # centro do botão Seguir no print
+    if -0.45 <= troca_dt < 0:  # dedo chegando
+        p = ease_out((troca_dt + 0.45) / 0.35)
+        r = 46 - 10 * ease_out((troca_dt + 0.12) / 0.12) if troca_dt > -0.12 else 46
+        oy = (1 - p) * 160
+        d.ellipse((bx - r, by - r + oy, bx + r, by + r + oy), fill=(255, 255, 255, int(150 * p)),
+                  outline=(255, 255, 255, int(230 * p)), width=5)
+    if 0 <= troca_dt < 0.6:  # onda do toque + flash
+        p = troca_dt / 0.6
+        r = 36 + 150 * ease_out(p)
+        d.ellipse((bx - r, by - r, bx + r, by + r), outline=(255, 255, 255, int(220 * (1 - p))), width=7)
+    return cel, (bx, by)
+
+
+def selo_ok(tam):
+    key = ('ok', tam)
+    if key not in _cache:
+        im = Image.new('RGBA', (tam, tam), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.ellipse((4, 4, tam - 5, tam - 5), fill=(34, 197, 94, 255), outline=(255, 255, 255, 255), width=8)
+        d.line([(tam * 0.28, tam * 0.52), (tam * 0.44, tam * 0.68), (tam * 0.74, tam * 0.34)],
+               fill=(255, 255, 255, 255), width=int(tam * 0.11), joint='curve')
+        _cache[key] = im
+    return _cache[key]
+
+
 def vazamento_luz(p, forca, lado=1):
     img = Image.new('RGB', (W // 6, H // 6), (0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -336,7 +398,8 @@ def montar_linha(plano, palavras):
                 continue
             ws.append(dict(w=p['w'], s=s - c['ini'] + t, e=min(p['e'], c['fim']) - c['ini'] + t))
         evs = [dict(e, ini=e['ini'] - c['ini'] + t,  # ini antes do corte = animação já adiantada no 1º quadro
-                     fim=min(e['fim'], c['fim']) - c['ini'] + t)
+                     fim=min(e['fim'], c['fim']) - c['ini'] + t,
+                     **{k: e[k] - c['ini'] + t for k in ('troca', 'baixo_ini') if k in e})
                for e in EVENTOS.get(c['id'], [])]
         clipes.append(dict(c, t0=t, t1=t + n / FPS, n=n, palavras=ws, eventos=evs))
         t += n / FPS
@@ -480,6 +543,40 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
             d.ellipse((W / 2 - 13, yo - 13, W / 2 + 13, yo + 13), fill=AMARELO + (int(255 * ar),))
             colar(fr, rot.filter(ImageFilter.GaussianBlur(8 * (1 - ar))) if ar < 0.95 else rot, W / 2, yl,
                   alpha=ar)
+    cel_ev = evento_ativo(c, t, ('celular',))
+    if cel_ev:
+        legenda_ok = False
+        e = cel_ev[0]
+        dt, rest = t - e['ini'], e['fim'] - t
+        a = ease_out(dt / 0.3) * ease_out(rest / 0.22)
+        fr = Image.blend(fr.convert('RGB'), escurecer(desfocar(fr.convert('RGB'), 24), 0.5), a).convert('RGBA')
+        td = t - e['troca']
+        cel, _ = celular_quadro(td)
+        ang = (1 - ease_out(dt / 0.7)) * math.pi * 0.8 + math.sin(dt * 1.6) * 0.09 - 0.12
+        if td >= 0:  # tranco do toque
+            ang += math.sin(td * 25) * 0.05 * (1 - ease_out(td / 0.4))
+        g = girar_y(cel, ang)
+        esc = (0.55 + 0.45 * ease_back(dt / 0.5)) * (1 - 0.3 * (1 - ease_out(rest / 0.22)))
+        cy = 985 + math.sin(dt * 2.0) * 10
+        colar(fr, halo(640), W / 2, cy, escala=esc, alpha=a * 0.75)
+        sombra = Image.new('RGBA', (520, 80), (0, 0, 0, 0))
+        ImageDraw.Draw(sombra).ellipse((0, 0, 519, 79), fill=(0, 0, 0, 170))
+        colar(fr, sombra.filter(ImageFilter.GaussianBlur(18)), W / 2, cy + cel.height * esc / 2 + 40, escala=esc,
+              alpha=a)
+        if g is not None:
+            colar(fr, g, W / 2, cy, escala=esc, alpha=ease_out(dt / 0.15) * ease_out(rest / 0.15))
+        if td >= 0.05:  # selo verde de "seguindo"
+            p = ease_back((td - 0.05) / 0.35)
+            colar(fr, selo_ok(170), W / 2 + 290 * esc, cy - 140 * esc, escala=max(p, 0.01),
+                  alpha=ease_out(rest / 0.15))
+        if e.get('topo'):
+            tp = texto_simples(e['topo'], F_ANTON, 120, AMARELO, contorno=6)
+            colar(fr, tp, W / 2, 300 - 40 * (1 - ease_out(dt / 0.3)), alpha=a)
+        if e.get('baixo'):
+            ab = ease_out((t - e['baixo_ini']) / 0.25) * ease_out(rest / 0.15)
+            if ab > 0:
+                bx_ = texto_simples(e['baixo'], F_BLACK, 76, BRANCO, contorno=4)
+                colar(fr, bx_, W / 2, 1690 + 30 * (1 - ab), alpha=ab)
     if frente:
         e = frente[0]
         dt, rest = t - e['ini'], e['fim'] - t
@@ -567,7 +664,7 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
     # (some enquanto há palavra gigante atrás, para não ficar por cima dela)
     if c['t0'] > 0.1:
         vis = 1.0
-        for e in evento_ativo(c, t, ('atras',)):
+        for e in evento_ativo(c, t, ('atras', 'celular')):
             vis = min(vis, 1 - ease_out((t - e['ini']) / 0.15) * ease_out((e['fim'] - t) / 0.15))
         if vis > 0.02:
             ch = logo_chip.copy()
@@ -660,7 +757,7 @@ def render_faixa(args):
             # flash curto nas palavras na frente / objeto
             for e in c['eventos']:
                 d = t - e['ini']
-                if e['tipo'] in ('frente', 'objeto') and 0 <= d < 0.08:
+                if e['tipo'] in ('frente', 'objeto', 'celular') and 0 <= d < 0.08:
                     fr = Image.blend(fr, Image.new('RGB', (W, H), BRANCO), 0.35 * (1 - d / 0.08))
             # transição final para o cartão: zoom blur forte
             d = t - dur
@@ -766,6 +863,10 @@ def montar_audio(plano, clipes, dur, total, rnn):
         for e in c['eventos']:
             if e['tipo'] in ('atras', 'frente'):
                 ev.append(('whoosh' if e['tipo'] == 'atras' else 'swoosh_reverso', e['ini'] - 0.06, 0.28))
+            if e['tipo'] == 'celular':
+                ev.append(('riser', e['ini'] - 0.5, 0.2))
+                ev.append(('clique', e['troca'], 0.55))
+                ev.append(('ding', e['troca'] + 0.08, 0.3))
             if e['tipo'] == 'objeto':
                 ev.append(('riser', e['ini'] - 0.5, 0.22))
                 ev.append(('pop', e['ini'] + 0.15, 0.3))
