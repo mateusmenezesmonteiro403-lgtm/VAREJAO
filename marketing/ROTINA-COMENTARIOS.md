@@ -4,8 +4,9 @@ Pedido do dono: responder quem comenta perguntando de peça/preço e avisar a lo
 
 ## Passo a passo
 1. `git pull` na branch de trabalho.
-2. Windsor.ai (connector `instagram`, conta 17841451361143076), `get_data` sem force_refresh, `date_preset: last_7dT`,
-   campos `media_id, comment_id, comment_text, comment_username, comment_timestamp`.
+2. Windsor.ai (connector `instagram`, conta 17841451361143076), `get_data` sem force_refresh, `date_preset: last_14dT`,
+   campos `media_id, comment_id, comment_text, comment_username, comment_timestamp, comment_like_count`.
+   (Essa combinação veio sem cache em 07/12; se `cache_age` vier alto, mude o date_preset, ex. last_15dT, para forçar leitura nova.)
 3. Ignore os ids que já estão em `marketing/relatorios/comentarios-respondidos.txt`, os comentários do próprio
    @varejao_pecas_usadas e as respostas da loja.
 4. Para cada comentário novo, classifique e responda com `reply_to_comment` (TUDO EM MAIÚSCULAS, curto, chamando pelo
