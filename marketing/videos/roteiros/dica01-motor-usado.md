@@ -16,7 +16,7 @@ Comprar motor usado sem conferir isso é pedir pra ter dor de cabeça 😬🔧
 O Zé Pistão te ensina os 3 cuidados que todo mundo devia ter 👇
 ✅ Ver funcionando ✅ Conferir numeração ✅ Exigir nota
 Precisa de motor, câmbio ou lataria? Chama no WhatsApp (38) 99956-9604 ou vem pra cá!
-📍 R. Frei Jorge, 50 - Barroca
+📍 Av. Castelo Branco - De Lourdes
 #pecasusadas #motorusado #dicasautomotivas #mecanica #noroestemineiro
 
 ## Regras para gerar os vídeos (Canva create-video, guia `generic`, engine h3max)

@@ -17,7 +17,7 @@ Pedido do dono: responder quem comenta perguntando de peça/preço e avisar a lo
      (motor/câmbio 15%, resto 30%) e "VAI ATÉ SEGUNDA (14/12)!". **Nunca** diga que tem a peça nem dê preço: a loja confere.
    - **Elogio / emoji / marcação de amigo** → agradecimento curto e variado ("VALEU DEMAIS! 🔥", "TMJ! 💛🖤"…).
    - **Pergunta sobre a promoção** → responda a regra: seguir o perfil e mostrar no balcão ou mandar print no WhatsApp.
-   - **Endereço** → "ROD. FREI JORGE, 50 - DE LOURDES, UNAÍ-MG, EM FRENTE AO VIADUTO, DO LADO DA GRANCAR PNEUS."
+   - **Endereço** → "AV. CASTELO BRANCO - DE LOURDES, UNAÍ-MG, EM FRENTE AO VIADUTO, DO LADO DA GRANCAR PNEUS."
    - **Reclamação, ofensa, spam ou algo delicado** → NÃO responda; avise o dono.
 5. Direct: **pule**. O Windsor.ai não tem permissão de mensagens do Instagram (erro em 07/12); o direct é com a loja.
 6. Anote cada id respondido (só o id, uma linha) em `comentarios-respondidos.txt`, commit e push.

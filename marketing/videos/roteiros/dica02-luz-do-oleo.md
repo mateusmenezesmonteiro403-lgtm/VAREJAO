@@ -23,7 +23,7 @@ Ela avisa falta de pressão do óleo, e rodar assim pode fundir o motor.
 ✅ Confere o nível do óleo
 Se o motor já foi, o Varejão tem motor usado com nota e procedência. 🔧
 Chama no WhatsApp (38) 99956-9604 ou vem pra cá!
-📍 R. Frei Jorge, 50 - Barroca
+📍 Av. Castelo Branco - De Lourdes
 #pecasusadas #motorusado #luzdooleo #dicasautomotivas #mecanica #carros #noroestemineiro #varejaopecasusadas
 
 ## Correções do dono (30/11, noite) — refazer antes de postar

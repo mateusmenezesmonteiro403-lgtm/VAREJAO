@@ -8,7 +8,7 @@
 2. Story de bom dia: todo dia de segunda a sábado às ~7h30 (ROTINA-STORY.md). Domingo a loja fecha.
 3. Reel do Zé Pistão: 18h, com autorização do dono para postar sozinho.
 4. Nunca apagar posts, comentários ou mensagens sem autorização do dono.
-5. Toda legenda de post termina com: WhatsApp (38) 99956-9604, endereço (Rod. Frei Jorge, 50 - De Lourdes, em frente
+5. Toda legenda de post termina com: WhatsApp (38) 99956-9604, endereço (Av. Castelo Branco - De Lourdes, em frente
    ao viaduto), **"📦 ENVIAMOS PARA TODO O BRASIL"** e **"✅ GARANTIA DE 90 DIAS"** (pedido do dono, 07/12).
 6. **Todo roteiro de vídeo (Claudenir e Zé Pistão) fala em voz alta, perto do fim: "entregamos para todo o Brasil" e
    "com garantia"** (ex.: "…com garantia de 90 dias, e a gente entrega pra todo o Brasil!"). O cartão final também mostra.
