@@ -56,6 +56,7 @@ input:focus,select:focus{outline:none;border-color:var(--am)}
 .carro{cursor:pointer;display:grid;gap:10px}.carro:hover{border-color:var(--am)}
 .placa{display:inline-block;font:800 15px/1 "IB",monospace;letter-spacing:.08em;background:#fff;color:#111;border:2px solid #111;border-radius:6px;padding:5px 8px;border-top:6px solid #1747a6}
 .lin{display:flex;justify-content:space-between;gap:10px;font-size:14px}.lin span{color:var(--mut)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}#resPeca .lin{flex-wrap:wrap;align-items:center}#resPeca .tag{flex:none}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:9}
 .modal .card{width:min(560px,100%);max-height:90vh;overflow:auto;display:grid;gap:14px}
 .nota{background:#fff;color:#111;border:1px dashed #999;border-radius:12px;padding:18px;font-size:14px;display:grid;gap:8px}
@@ -169,11 +170,11 @@ const usuarios = [
 
 // ---------- perfis ----------
 const PERFIS = {
-  Chefe: ['inicio', 'venda', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia', 'equipe', 'loja'],
-  Financeiro: ['inicio', 'venda', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
-  Vendedor: ['inicio', 'venda', 'clientes', 'carros', 'meu'],
+  Chefe: ['inicio', 'venda', 'peca', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'atividade', 'ia', 'equipe', 'loja'],
+  Financeiro: ['inicio', 'venda', 'peca', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
+  Vendedor: ['inicio', 'venda', 'peca', 'meu'],
 };
-const TELAS = { inicio: 'Início', venda: 'Nova venda', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas' };
+const TELAS = { inicio: 'Início', venda: 'Nova venda', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', atividade: 'O que cada um fez' };
 let confirmaLimite = false;
 let perfil = 'Chefe', tela = 'inicio', placaAberta = null, euVendedor = 3;
 
@@ -188,7 +189,17 @@ const entradas = () => [
   ...aPrazo.filter((p) => p.pago).map((p) => ({ data: p.pago.data, desc: `Baixa nota a prazo: ${p.cliente}`, forma: p.pago.forma, valor: p.valor })),
 ];
 
-function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2200); }
+const QUEM = { Chefe: 'Claudenir', Financeiro: 'Financeiro (exemplo)', Vendedor: 'João (balcão)' };
+const atividades = [
+  { quando: new Date(2026, 11, 8, 7, 33), quem: 'Claudenir', perfil: 'Chefe', o: 'Carro lançado' },
+  { quando: new Date(2026, 11, 8, 7, 41), quem: 'João (balcão)', perfil: 'Vendedor', o: 'Venda registrada' },
+  { quando: new Date(2026, 11, 8, 8, 5), quem: 'Financeiro (exemplo)', perfil: 'Financeiro', o: 'Baixa feita: nota paga' },
+  { quando: new Date(2026, 11, 8, 8, 30), quem: 'João (balcão)', perfil: 'Vendedor', o: 'Pesquisou peça: farol do gol g5' },
+  { quando: new Date(2026, 11, 8, 9, 12), quem: 'Financeiro (exemplo)', perfil: 'Financeiro', o: 'Saída lançada no caixa' },
+];
+let relogio = new Date(2026, 11, 8, 9, 30);
+function registra(o) { relogio = new Date(relogio.getTime() + 7 * 60000); atividades.push({ quando: new Date(relogio), quem: QUEM[perfil], perfil, o }); }
+function toast(t) { if (!/^(Agora você|Na versão|Nesta prévia)/.test(t)) registra(t); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2200); }
 
 // ---------- menu ----------
 function menu() {
@@ -204,12 +215,22 @@ function trocaPerfil(p) { perfil = p; if (!PERFIS[p].includes(tela)) tela = 'ini
 // ---------- telas ----------
 const T = {};
 T.inicio = () => {
+  if (perfil === 'Vendedor') {
+    const bv = balancoVend(euVendedor), hoje = bv.vs.filter((v) => diasEntre(v.data, HOJE) === 0);
+    return `<div class="topo"><div><h1>Bom dia, ${esc(bv.ve.nome.split(' ')[0])}!</h1><div class="aviso-ex">Hoje é ${fmtD(HOJE)} · dados de exemplo pra testar</div></div><button class="btn" data-ir="venda">+ Nova venda</button></div>
+    <div class="grade"><div class="card kpi"><small>Vendi nos últimos 30 dias</small><b>${R(bv.tot)}</b><div class="d">${bv.vs.length} venda${bv.vs.length === 1 ? '' : 's'}</div></div>
+    <div class="card kpi"><small>Minha comissão (30 dias)</small><b style="color:var(--ok)">${R(bv.com)}</b><div class="d">${bv.ve.comissao}% sobre o que vendo</div></div>
+    <div class="card kpi"><small>Vendi hoje</small><b>${R(hoje.reduce((s, v) => s + v.valor, 0))}</b></div></div>
+    <div class="alerta"><span>📷 <b>Cliente pediu uma peça e você não conhece?</b> Tire uma foto ou fale o nome da peça.</span><button class="btn p" data-ir="peca">Identificar peça</button></div>
+    <div class="card scroll"><h2 style="margin-bottom:8px">Minhas últimas vendas</h2><table class="stack"><thead><tr><th>Data</th><th>Peça</th><th class="n">Valor</th></tr></thead><tbody>${bv.vs.slice(-5).reverse().map((v) => `<tr><td>${fmtD(v.data)}</td><td>${esc(v.peca)}</td><td class="n">${R(v.valor)}</td></tr>`).join('') || '<tr><td colspan="3">Nenhuma ainda</td></tr>'}</tbody></table></div>`;
+  }
+
   const mes = vendas.filter((v) => diasEntre(v.data, HOJE) <= 30);
   const fin = perfil !== 'Vendedor';
   const ent30 = entradas().filter((e) => diasEntre(e.data, HOJE) <= 30).reduce((s, e) => s + e.valor, 0);
   const sai30 = saidas.filter((s) => diasEntre(s.data, HOJE) <= 30).reduce((s, x) => s + x.valor, 0);
   const cob = paraCobrar();
-  return `<div class="topo"><div><h1>Bom dia${perfil === 'Vendedor' ? ', João' : ''}!</h1><div class="aviso-ex">Hoje é ${fmtD(HOJE)} · dados de exemplo pra testar</div></div><button class="btn" data-ir="venda">+ Nova venda</button></div>
+  return `<div class="topo"><div><h1>Bom dia!</h1><div class="aviso-ex">Hoje é ${fmtD(HOJE)} · dados de exemplo pra testar</div></div><button class="btn" data-ir="venda">+ Nova venda</button></div>
   ${fin && cob.length ? `<div class="alerta"><span>🔔 <b>${cob.length} nota${cob.length > 1 ? 's' : ''} a prazo pra cobrar hoje</b> (${cob.map((c) => esc(c.cliente)).join(', ')})</span><button class="btn p" data-ir="prazo">Ver e cobrar</button></div>` : ''}
   ${fin && contasHoje().length ? `<div class="alerta"><span>💸 <b>${contasHoje().length} conta${contasHoje().length > 1 ? 's' : ''} a pagar vencendo</b> (${contasHoje().map((c) => esc(c.desc)).join(', ')})</span><button class="btn p" data-ir="pagar">Ver contas</button></div>` : ''}
   <div class="grade">
@@ -262,7 +283,7 @@ T.venda = () => `<div class="topo"><h1>Nova venda</h1></div>
     <label>Forma de pagamento<select name="forma" id="forma"><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito à vista</option><option>Crédito parcelado</option><option>A prazo</option></select></label>
     <label id="lParc" hidden>Parcelas<select name="parc">${[2, 3, 4, 5, 6, 8, 10, 12].map((n) => `<option>${n}</option>`).join('')}</select></label>
     <label id="lVenc" hidden>Vencimento<input type="date" name="venc" value="${iso(dia(30))}"></label>
-    <div id="avisoPrazo" class="alerta" style="grid-column:1/-1" hidden><span>🔒 <b>A prazo só para cliente cadastrado.</b> Escolha o cliente acima ou cadastre agora.</span><button class="btn p" type="button" id="cadNaVenda">+ Cadastrar cliente</button></div>
+    <div id="avisoPrazo" class="alerta" style="grid-column:1/-1" hidden><span>🔒 <b>A prazo só para cliente cadastrado.</b> Escolha o cliente acima${perfil === 'Vendedor' ? '' : ' ou cadastre agora'}.</span>${perfil === 'Vendedor' ? '<span class="aviso-ex">Cliente novo: peça ao financeiro ou ao dono pra cadastrar.</span>' : '<button class="btn p" type="button" id="cadNaVenda">+ Cadastrar cliente</button>'}</div>
     <button class="btn p" type="submit">Lançar venda</button>
   </form>`;
 
@@ -411,6 +432,41 @@ T.meu = () => { const b = balancoVend(euVendedor);
   <div class="grade"><div class="card kpi"><small>Vendi</small><b>${R(b.tot)}</b></div><div class="card kpi"><small>Vendas</small><b>${b.vs.length}</b></div><div class="card kpi"><small>Minha comissão</small><b>${R(b.com)}</b></div></div>
   <div class="card scroll"><table class="stack"><thead><tr><th>Data</th><th>Peça</th><th>Carro</th><th class="n">Valor</th></tr></thead><tbody>${b.vs.map((v) => `<tr><td>${fmtD(v.data)}</td><td>${esc(v.peca)}</td><td>${v.placa}</td><td class="n">${R(v.valor)}</td></tr>`).join('')}</tbody></table></div>`; };
 
+const semAc = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const PALAVRAS = ['de', 'do', 'da', 'dos', 'das', 'o', 'a', 'e', 'pra', 'para', 'com', 'tal', 'como', 'que', 'um', 'uma', 'lado', 'carro', 'peca'];
+function noPatio(q) { const t = semAc(q).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !PALAVRAS.includes(w));
+  return carros.filter((c) => semAc(c.modelo).split(/[^a-z0-9]+/).some((m) => m.length > 2 && t.includes(m))); }
+let ultimaBusca = '';
+T.peca = () => `<div class="topo"><div><h1>Identificar peça</h1><div class="aviso-ex">O cliente falou o nome e você não conhece? Fale, escreva ou tire uma foto.</div></div></div>
+  <div class="card"><form class="f" id="fPeca"><label style="grid-column:1/-1">Que peça o cliente quer?<input name="q" id="qPeca" value="${esc(ultimaBusca)}" placeholder="Ex.: farol do Gol G5 lado do motorista" autocomplete="off"></label>
+  <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" type="submit">🔎 Ver como é</button><button class="btn" type="button" id="falar">🎤 Falar</button>
+  <label class="btn s" style="display:inline-flex;cursor:pointer">📷 Tirar foto da peça<input type="file" accept="image/*" capture="environment" id="fotoPeca" hidden></label></div></form>
+  <div class="aviso-ex" id="dicaFala" style="margin-top:8px">No celular também dá pra tocar no 🎤 do teclado e falar.</div></div>
+  <div id="resPeca"></div>`;
+function mostraPeca(q) {
+  ultimaBusca = q; const r = document.querySelector('#resPeca'), p = noPatio(q), enc = encodeURIComponent(q);
+  r.innerHTML = `<div class="card"><h2 style="margin-bottom:10px">“${esc(q)}”</h2>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><a class="btn p" href="https://www.google.com/search?tbm=isch&q=${enc}" target="_blank" rel="noopener">🖼️ Ver fotos no Google</a>
+  <a class="btn s" href="https://lista.mercadolivre.com.br/${encodeURIComponent(semAc(q).replace(/\s+/g, '-'))}" target="_blank" rel="noopener">Ver no Mercado Livre</a></div>
+  <h3>Tem carro assim no pátio?</h3>${p.length ? p.map((c) => `<div class="lin"><span><span class="placa">${c.placa}</span> ${esc(c.modelo)} ${c.ano}</span><span class="tag ok">Pode ter: confira no carro</span></div>`).join('') : '<div class="aviso-ex">Não achei esse modelo nos carros cadastrados. Confira no pátio ou pergunte ao chefe.</div>'}
+  <div class="aviso-ex" style="margin-top:10px">Não passe preço nem confirme que tem antes de olhar a peça no carro.</div></div>`;
+  registra('Pesquisou peça: ' + q);
+}
+function fotoPeca(file) {
+  const r = document.querySelector('#resPeca'), url = URL.createObjectURL(file);
+  r.innerHTML = `<div class="card"><div style="display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr);gap:14px;align-items:start"><img src="${url}" alt="Foto da peça" style="width:100%;border-radius:12px">
+  <div><h2>Analisando a foto…</h2><div class="aviso-ex">Na versão final a IA olha a foto e responde: que peça é, de quais carros e anos ela serve, e se tem carro assim no pátio.</div>
+  <div class="lin" style="margin-top:10px"><span>Exemplo de resposta</span><b>Farol dianteiro esquerdo · VW Gol G5 / Voyage (2008 a 2012)</b></div>
+  <button class="btn" id="usarEx" type="button" style="margin-top:10px">Ver fotos e pátio desse exemplo</button></div></div></div>`;
+  r.querySelector('#usarEx').onclick = () => { document.querySelector('#qPeca').value = 'farol dianteiro esquerdo gol g5'; mostraPeca('farol dianteiro esquerdo gol g5'); };
+  registra('Tirou foto de peça pra identificar');
+}
+T.atividade = () => { const pessoas = [...new Set(atividades.map((a) => a.quem))];
+  return `<div class="topo"><div><h1>O que cada um fez</h1><div class="aviso-ex">Tudo que é lançado fica registrado com nome e horário. Ninguém consegue apagar.</div></div></div>
+  <div class="grade">${pessoas.map((q) => `<div class="card kpi"><small>${esc(q)}</small><b>${atividades.filter((a) => a.quem === q && diasEntre(a.quando, HOJE) === 0).length}</b><div class="d">ações hoje</div></div>`).join('')}</div>
+  <div class="card"><label class="f" style="display:block;margin-bottom:10px">Ver só<select id="filtroAt"><option value="">Todo mundo</option>${pessoas.map((q) => `<option>${esc(q)}</option>`).join('')}</select></label>
+  <div id="listaAt">${listaAt('')}</div></div>`; };
+const listaAt = (q) => [...atividades].reverse().filter((a) => !q || a.quem === q).map((a) => `<div class="lin"><span>${String(a.quando.getHours()).padStart(2, '0')}h${String(a.quando.getMinutes()).padStart(2, '0')} · <b>${esc(a.quem)}</b> <span class="tag cinza">${a.perfil}</span></span>${esc(a.o)}</div>`).join('');
 T.ia = () => {
   const cats = {}; saidas.forEach((s) => cats[s.cat] = (cats[s.cat] || 0) + s.valor);
   const ord = Object.entries(cats).sort((a, b) => b[1] - a[1]), tot = saidas.reduce((s, x) => s + x.valor, 0);
@@ -521,6 +577,13 @@ function render() {
   m.querySelectorAll('[data-pconta]').forEach((b) => b.onclick = () => { const ct = contas.find((x) => x.id === +b.dataset.pconta);
     const c = modal(`<h2>Pagar: ${esc(ct.desc)}</h2><p>Valor: <b>${R(ct.valor)}</b></p><label>Como foi pago?<select id="fpc"><option>Pix</option><option>Boleto</option><option>Dinheiro</option><option>Débito</option><option>Transferência</option></select></label><div style="display:flex;gap:10px"><button class="btn p" id="okc">Confirmar pagamento</button><button class="btn s" data-fechar>Cancelar</button></div>`);
     c.querySelector('#okc').onclick = () => { ct.paga = { data: new Date(HOJE), forma: c.querySelector('#fpc').value }; saidas.push({ data: new Date(HOJE), desc: ct.desc, cat: ct.cat, valor: ct.valor }); c.innerHTML = ''; render(); toast('Conta paga: saiu do caixa'); }; });
+  m.querySelector('#fPeca')?.addEventListener('submit', (e) => { e.preventDefault(); const q = e.target.q.value.trim(); if (q) mostraPeca(q); else e.target.q.focus(); });
+  m.querySelector('#fotoPeca')?.addEventListener('change', (e) => e.target.files[0] && fotoPeca(e.target.files[0]));
+  m.querySelector('#falar')?.addEventListener('click', () => { const SR = window.SpeechRecognition || window.webkitSpeechRecognition, dica = m.querySelector('#dicaFala');
+    if (!SR) { dica.textContent = 'Este navegador não deixa usar o microfone aqui. Toque no campo e use o 🎤 do teclado do celular.'; m.querySelector('#qPeca').focus(); return; }
+    try { const rec = new SR(); rec.lang = 'pt-BR'; dica.textContent = '🎤 Pode falar…'; rec.onresult = (ev) => { const q = ev.results[0][0].transcript; m.querySelector('#qPeca').value = q; mostraPeca(q); dica.textContent = 'Entendi: ' + q; };
+      rec.onerror = () => { dica.textContent = 'Não consegui ouvir. Use o 🎤 do teclado do celular.'; }; rec.start(); } catch { dica.textContent = 'Use o 🎤 do teclado do celular.'; } });
+  m.querySelector('#filtroAt')?.addEventListener('change', (e) => { m.querySelector('#listaAt').innerHTML = listaAt(e.target.value); });
   m.querySelector('#fLoja')?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target); for (const k of Object.keys(LOJA)) if (d.has(k)) LOJA[k] = k === 'garantia' ? num(d.get(k)) : d.get(k); toast('Dados da loja salvos'); });
   m.querySelectorAll('[data-ficha]').forEach((b) => b.onclick = () => fichaCli(+b.dataset.ficha));
   m.querySelector('#novoCli')?.addEventListener('click', () => cadastroCli(() => render()));
@@ -539,7 +602,7 @@ function render() {
         info.innerHTML = `${esc(cli.tel)} · em aberto ${R(tot)} de limite ${R(cli.limite)}` + (venc.length ? ` · <b style="color:var(--ruim)">tem ${venc.length} nota vencida: cobrar antes de vender a prazo</b>` : ''); } else info.textContent = '';
     };
     f.onchange = ajusta; sc.onchange = ajusta; ajusta();
-    fv.querySelector('#cadNaVenda').onclick = () => cadastroCli((novo) => { const o = new Option(`${novo.nome} · ${novo.doc}`, novo.id); sc.add(o); sc.value = novo.id; ajusta(); });
+    if (fv.querySelector('#cadNaVenda')) fv.querySelector('#cadNaVenda').onclick = () => cadastroCli((novo) => { const o = new Option(`${novo.nome} · ${novo.doc}`, novo.id); sc.add(o); sc.value = novo.id; ajusta(); });
     fv.onsubmit = (e) => { e.preventDefault(); const d = new FormData(fv), id = vendas.length + 1, forma = d.get('forma') === 'Crédito parcelado' ? `Crédito ${d.get('parc')}x` : d.get('forma');
       const cli = clientes.find((x) => x.id === +d.get('cli'));
       if (forma === 'A prazo' && !cli) { toast('A prazo só para cliente cadastrado'); fv.querySelector('#avisoPrazo').hidden = false; return; }
