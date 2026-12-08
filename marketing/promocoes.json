@@ -3,24 +3,24 @@
   "promocoes": [
     {
       "inicio": "2026-12-08",
-      "fim": "2026-12-12",
+      "fim": "2026-12-14",
       "titulo": "30% OFF em toda a loja",
       "detalhe": "Motores e câmbios com 15%. À vista ou parcelado. Siga o perfil e mostre no balcão ou mande o print no WhatsApp.",
-      "duracao_planejada": "07/12 a sábado 12/12 (confirmado pelo dono em 07/12)",
+      "duracao_planejada": "07/12 a segunda 14/12 (estendida pelo dono em 08/12 por causa do feriado de 08/12 em Unaí)",
       "fim_confirmado": true,
       "lancamento": "2026-12-07 (vídeo do Claudenir ao meio-dia)",
       "chamadas_dia": {
         "1": "TÁ VALENDO! CORRE PRO VAREJÃO!",
         "2": "MANDOU O PRINT, GANHOU!",
-        "3": "SÓ ATÉ SÁBADO! CORRE PRO VAREJÃO!",
-        "4": "SEXTOU! A PROMOÇÃO ACABA AMANHÃ!",
-        "0": "SEMANA NOVA, DESCONTO CONTINUA!"
+        "3": "VAI ATÉ SEGUNDA! CORRE PRO VAREJÃO!",
+        "4": "SEXTOU! TEM ATÉ SEGUNDA!",
+        "0": "ÚLTIMO DIA! CORRE!"
       },
       "linha3": "MOTOR E CÂMBIO 15% · À VISTA OU PARCELADO",
       "feriados": {
         "2026-12-08": {
           "topo": "BOM DIA! HOJE É FERIADO EM UNAÍ",
-          "chamada": "LOJA FECHADA HOJE · VOLTAMOS AMANHÃ!"
+          "chamada": "ESTENDEMOS ATÉ SEGUNDA (14/12)!"
         }
       }
     }

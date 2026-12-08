@@ -14,7 +14,7 @@ Pedido do dono: responder quem comenta perguntando de peça/preço e avisar a lo
    primeiro nome quando der para saber pelo usuário):
    - **Pergunta de peça / preço / "tem?"** → "OPA, NOME! 🔥 VAMOS CONFERIR AQUI E JÁ TE CHAMAMOS NO DIRECT! SE PREFERIR,
      CHAMA NO WHATSAPP (38) 99956-9604 QUE É MAIS RÁPIDO. TEM GARANTIA DE 90 DIAS E ENTREGAMOS PRA TODO O BRASIL!" + uma linha da promoção que combine com a peça
-     (motor/câmbio 15%, resto 30%) e "SÓ ATÉ SÁBADO (12/12)!". **Nunca** diga que tem a peça nem dê preço: a loja confere.
+     (motor/câmbio 15%, resto 30%) e "VAI ATÉ SEGUNDA (14/12)!". **Nunca** diga que tem a peça nem dê preço: a loja confere.
    - **Elogio / emoji / marcação de amigo** → agradecimento curto e variado ("VALEU DEMAIS! 🔥", "TMJ! 💛🖤"…).
    - **Pergunta sobre a promoção** → responda a regra: seguir o perfil e mostrar no balcão ou mandar print no WhatsApp.
    - **Endereço** → "ROD. FREI JORGE, 50 - DE LOURDES, UNAÍ-MG, EM FRENTE AO VIADUTO, DO LADO DA GRANCAR PNEUS."

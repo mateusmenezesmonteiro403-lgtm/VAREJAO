@@ -28,9 +28,9 @@
 ## Horários (definido pelo dono em 06/12)
 - **Vídeos do Claudenir: meio-dia (12h)**. Só Reels; o dono reposta no Story.
 - **Zé Pistão: vídeo TODO DIA às 18h** (seg–sáb), no Reels e no Story. Sábado é o "feliz fim de semana".
-- Semana de campanha da promoção 30% (07–12/12): ver `campanhas/2026-12-promo30.md`.
+- Semana de campanha da promoção 30% (07–14/12, estendida por causa do feriado de 08/12): ver `campanhas/2026-12-promo30.md`.
 
 ## Mensagens de preço pro cliente (direct/WhatsApp, pedido do dono 07/12)
 - Valor **nunca no meio do texto**: em linhas separadas, sempre com centavos (R$ 380,00), assim:
   ❌ De: R$ 380,00 / ✅ Por: R$ 266,00 (30% OFF) / 💰 Você economiza: R$ 114,00
-- Sempre destacar a economia. Terminar com entrega pra todo o Brasil, garantia, "só até sábado" e uma pergunta.
+- Sempre destacar a economia. Terminar com entrega pra todo o Brasil, garantia, "só até segunda (14/12)" e uma pergunta.
