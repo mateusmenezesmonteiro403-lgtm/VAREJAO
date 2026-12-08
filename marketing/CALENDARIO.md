@@ -21,3 +21,9 @@ Promoção 30% **PAUSADA** até o dono liberar o lançamento. Stories seguem com
 | Sáb 05/12 | Feliz fim de semana (auto) | — | 12h Zé fim de semana "primeiro carro" ✅ (Reel 18086091251388397 + Story 18184502569434446) |
 | Dom 06/12 | — | — | — |
 | Seg 07/12 | Lançamento da promoção? (data a confirmar) | — | Zé: a definir |
+
+## Semana 08/12 a 14/12/2026 (promoção estendida até seg 14/12 por causa do feriado)
+
+| Dia | 7h30 Story | 12h | 18h (Reel + Story) |
+|---|---|---|---|
+| Ter 08/12 (feriado) | Bom dia feriado + "estendemos até segunda" (auto) · 7h Zé feriado ✅ (Reel 18104216867197390 + Story 18424236280086660) | — | Zé: motor (agendado) |
