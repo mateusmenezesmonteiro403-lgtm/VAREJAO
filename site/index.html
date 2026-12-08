@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Varejão Peças Usadas · Motores, câmbios e lataria em Unaí-MG</title>
+  <meta name="claude:search" content="Site de apresentação de uma loja de peças usadas de carro, com um carro 3D amarelo que se desmonta em peças conforme a página rola. Mostra quem somos, categorias de peças em cartões que viram, garantia, vídeos e endereço com botão de WhatsApp. Visual amarelo e preto, estilo desmanche e oficina.">
+  <meta name="description" content="Desmanche credenciado no Detran em Unaí-MG. Motores, câmbios, lataria, faróis e suspensão com nota fiscal e 90 dias de garantia. Enviamos para todo o Brasil.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="Varejão Peças Usadas · Unaí-MG">
+  <meta property="og:description" content="Motores, câmbios e lataria com nota fiscal e 90 dias de garantia. Enviamos para todo o Brasil.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/compartilhar.jpg">
+  <link rel="icon" href="img/icone.png">
+  <link rel="preload" href="fontes/InterDisplay-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <a class="pular" href="#quem">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="topo-logo" href="#inicio" aria-label="Varejão Peças Usadas, início"><img src="img/logo.webp" alt="Varejão Peças Usadas" width="120" height="95"></a>
+    <nav class="topo-menu" aria-label="Seções">
+      <a href="#quem">Quem somos</a>
+      <a href="#pecas">Peças</a>
+      <a href="#garantia">Garantia</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#visita">Onde estamos</a>
+    </nav>
+    <a class="botao botao-wpp topo-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Varej%C3%A3o." target="_blank" rel="noopener">WhatsApp</a>
+  </header>
+
+  <main>
+    <!-- 1. O carro que desmonta -->
+    <section class="desmonte" id="inicio" aria-label="Carro desmontando em peças">
+      <div class="palco">
+        <canvas class="palco-canvas" aria-hidden="true"></canvas>
+        <img class="palco-reserva" src="img/carro-desmontado.webp" alt="" loading="lazy" hidden>
+        <div class="rotulos" aria-hidden="true">
+          <span class="rotulo" data-peca="motor">Motor</span>
+          <span class="rotulo" data-peca="cambio">Câmbio</span>
+          <span class="rotulo" data-peca="lataria">Lataria</span>
+          <span class="rotulo" data-peca="roda">Rodas e pneus</span>
+          <span class="rotulo" data-peca="suspensao">Suspensão</span>
+          <span class="rotulo" data-peca="farol">Faróis e lanternas</span>
+          <span class="rotulo" data-peca="banco">Bancos e interior</span>
+        </div>
+
+        <div class="fala fala-1" data-fala="0 0.14">
+          <p class="selo">O maior do Noroeste Mineiro</p>
+          <h1><span>O carro inteiro,</span> <span class="amarelo">peça por peça.</span></h1>
+          <p class="fala-texto">Desmanche credenciado no Detran em Unaí-MG. Motor, câmbio e lataria com nota fiscal e <strong>90 dias de garantia</strong>.</p>
+          <div class="acoes">
+            <a class="botao botao-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20estou%20procurando%20uma%20pe%C3%A7a." target="_blank" rel="noopener">Procurar peça no WhatsApp</a>
+          </div>
+          <p class="dica"><span class="dica-seta" aria-hidden="true"></span>Role a tela pra desmontar</p>
+        </div>
+
+        <div class="fala fala-2" data-fala="0.3 0.55">
+          <h2 class="fala-titulo">Cada peça sai do pátio <span class="amarelo">conferida.</span></h2>
+        </div>
+
+        <div class="fala fala-3" data-fala="0.82 1.01">
+          <h2 class="fala-titulo">Precisa de uma dessas? <span class="amarelo">A gente confere no estoque.</span></h2>
+          <div class="acoes">
+            <a class="botao botao-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20estou%20procurando%20uma%20pe%C3%A7a." target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="barra-progresso" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- 2. Quem somos -->
+    <section class="secao quem" id="quem">
+      <div class="faixa-xadrez" aria-hidden="true"></div>
+      <div class="wrap quem-grade">
+        <figure class="quem-foto">
+          <img src="img/claudenir-patio.webp" alt="Claudenir de braços abertos no pátio do Varejão, com portas e peças de lataria nas prateleiras" width="1000" height="1334" loading="lazy">
+        </figure>
+        <div class="quem-texto">
+          <p class="selo selo-escuro">Quem está no balcão</p>
+          <h2 class="titulo">O Varejão é do <span class="pincel-fundo">Claudenir.</span></h2>
+          <p class="texto">São 5 anos separando peça boa de carro batido aqui em Unaí. Quem liga fala com quem conhece o estoque: o Claudenir vai lá no pátio, confere e te responde se a peça serve no seu carro.</p>
+          <ul class="provas">
+            <li><strong>Credenciado no Detran</strong><span>Desmanche legalizado, peça com procedência.</span></li>
+            <li><strong>Nota fiscal</strong><span>Em toda peça que sai daqui.</span></li>
+            <li><strong>90 dias de garantia</strong><span>Deu problema, a gente resolve.</span></li>
+            <li><strong>5 anos de mercado</strong><span>Na Rod. Frei Jorge, em frente ao viaduto.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Peças: cartões para arrastar -->
+    <section class="secao pecas" id="pecas">
+      <div class="wrap pecas-topo">
+        <h2 class="titulo titulo-claro">O que tem <span class="amarelo">no pátio.</span></h2>
+        <p class="texto texto-claro">Arraste pro lado e toque no cartão pra virar.</p>
+      </div>
+      <div class="trilho" tabindex="0" aria-label="Categorias de peças. Arraste para o lado.">
+        <article class="cartao" tabindex="0">
+          <div class="cartao-giro">
+            <div class="cartao-face cartao-frente"><img src="img/motor.webp" alt="Motor usado" loading="lazy"><h3>Motores</h3></div>
+            <div class="cartao-face cartao-verso"><h3>Motores</h3><p>Motor conferido, com nota e garantia. Diz o carro e o ano que a gente vê qual serve.</p><a class="botao botao-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vi%20no%20site%20e%20quero%20saber%20de%20motor%20para%20o%20meu%20carro%3A%20" target="_blank" rel="noopener">Perguntar de motor</a></div>
+          </div>
+        </article>
+        <article class="cartao" tabindex="0">
+          <div class="cartao-giro">
+            <div class="cartao-face cartao-frente"><img src="img/cambio.webp" alt="Câmbio usado" loading="lazy"><h3>Câmbios</h3></div>
+            <div class="cartao-face cartao-verso"><h3>Câmbios</h3><p>Manual e automático. A gente confere as marchas antes de mandar.</p><a class="botao botao-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vi%20no%20site%20e%20quero%20saber%20de%20c%C3%A2mbio%20para%20o%20meu%20carro%3A%20" target="_blank" rel="noopener">Perguntar de câmbio</a></div>
+          </div>
+        </article>
+        <article class="cartao" tabindex="0">
+          <div class="cartao-giro">
+            <div class="cartao-face cartao-frente cartao-foto"><img src="img/claudenir-30.webp" alt="Claudenir segurando uma porta no pátio" loading="lazy"><h3>Lataria</h3></div>
+            <div class="cartao-face cartao-verso"><h3>Lataria</h3><p>Porta, capô, para-lama, tampa e para-choque. Muita coisa já na cor.</p><a class="botao botao-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vi%20no%20site%20e%20quero%20saber%20de%20lataria%20para%20o%20meu%20carro%3A%20" target="_blank" rel="noopener">Perguntar de lataria</a></div>
+          </div>
+        </article>
+        <article class="cartao" tabindex="0">
+          <div class="cartao-giro">
+            <div class="cartao-face cartao-frente"><img src="img/farol.webp" alt="Farol" loading="lazy"><h3>Faróis</h3></div>
+            <div class="cartao-face cartao-verso"><h3>Faróis</h3><p>Farol, milha e pisca. Manda uma foto do seu que a gente acha o par.</p><a class="botao botao-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vi%20no%20site%20e%20quero%20saber%20de%20farol%20para%20o%20meu%20carro%3A%20" target="_blank" rel="noopener">Perguntar de farol</a></div>
+          </div>
+        </article>
+        <article class="cartao" tabindex="0">
+          <div class="cartao-giro">
+            <div class="cartao-face cartao-frente"><img src="img/lanterna.webp" alt="Lanterna traseira" loading="lazy"><h3>Lanternas</h3></div>
+            <div class="cartao-face cartao-verso"><h3>Lanternas</h3><p>Lanterna traseira dos dois lados, de vários modelos.</p><a class="botao botao-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vi%20no%20site%20e%20quero%20saber%20de%20lanterna%20para%20o%20meu%20carro%3A%20" target="_blank" rel="noopener">Perguntar de lanterna</a></div>
+          </div>
+        </article>
+        <article class="cartao" tabindex="0">
+          <div class="cartao-giro">
+            <div class="cartao-face cartao-frente"><img src="img/retrovisor.webp" alt="Retrovisor" loading="lazy"><h3>Retrovisores</h3></div>
+            <div class="cartao-face cartao-verso"><h3>Retrovisores</h3><p>Manual e elétrico, direito e esquerdo.</p><a class="botao botao-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vi%20no%20site%20e%20quero%20saber%20de%20retrovisor%20para%20o%20meu%20carro%3A%20" target="_blank" rel="noopener">Perguntar de retrovisor</a></div>
+          </div>
+        </article>
+      </div>
+      <div class="wrap trilho-controles">
+        <button class="seta" data-dir="-1" aria-label="Voltar cartões">←</button>
+        <button class="seta" data-dir="1" aria-label="Avançar cartões">→</button>
+      </div>
+    </section>
+
+    <!-- 4. Garantia e entrega -->
+    <section class="secao garantia" id="garantia">
+      <div class="wrap garantia-grade">
+        <div class="bloco-garantia">
+          <p class="numero-3d" data-t="90">90</p>
+          <h2 class="titulo">Dias de garantia</h2>
+          <p class="texto">Toda peça sai com nota fiscal e 90 dias de garantia. Se der problema, é só voltar no balcão ou chamar no WhatsApp.</p>
+        </div>
+        <div class="bloco-brasil">
+          <h2 class="titulo">Enviamos pra <span class="pincel-fundo">todo o Brasil.</span></h2>
+          <p class="texto">Mora longe de Unaí? Fecha pelo WhatsApp que a peça vai até você.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Vídeos -->
+    <section class="secao videos" id="videos">
+      <div class="wrap">
+        <h2 class="titulo titulo-claro">Direto do <span class="amarelo">balcão.</span></h2>
+        <p class="texto texto-claro">O Claudenir e o Zé Pistão explicam como escolher peça usada sem cair em furada.</p>
+      </div>
+      <div class="trilho trilho-videos" tabindex="0" aria-label="Vídeos. Arraste para o lado.">
+        <figure class="video"><video src="videos/institucional-claudenir.mp4" poster="videos/institucional-claudenir.jpg" preload="none" controls playsinline></video></figure>
+        <figure class="video"><video src="videos/apresentacao-ze-pistao.mp4" poster="videos/apresentacao-ze-pistao.jpg" preload="none" controls playsinline></video></figure>
+        <figure class="video"><video src="videos/dica01-motor-usado.mp4" poster="videos/dica01-motor-usado.jpg" preload="none" controls playsinline></video></figure>
+        <figure class="video"><video src="videos/dica03-cambio.mp4" poster="videos/dica03-cambio.jpg" preload="none" controls playsinline></video></figure>
+      </div>
+      <div class="wrap">
+        <a class="botao botao-claro" href="https://www.instagram.com/varejao_pecas_usadas/" target="_blank" rel="noopener">Ver mais no Instagram</a>
+      </div>
+    </section>
+
+    <!-- 6. Visita -->
+    <section class="secao visita" id="visita">
+      <div class="wrap visita-grade">
+        <div class="visita-texto">
+          <p class="selo selo-escuro">Onde estamos</p>
+          <h2 class="titulo">Vem ver <span class="pincel-fundo">no pátio.</span></h2>
+          <address class="endereco">
+            <strong>Rod. Frei Jorge, 50 - De Lourdes</strong>
+            Unaí-MG · em frente ao viaduto, ao lado da Grancar Pneus
+          </address>
+          <dl class="horario">
+            <div><dt>Segunda a sexta</dt><dd>horário comercial</dd></div>
+            <div><dt>Sábado</dt><dd>até 12h</dd></div>
+            <div><dt>Domingo</dt><dd>fechado</dd></div>
+          </dl>
+          <div class="acoes">
+            <a class="botao botao-escuro" href="https://www.google.com/maps/search/?api=1&query=Rod.+Frei+Jorge%2C+50+-+De+Lourdes%2C+Una%C3%AD+-+MG" target="_blank" rel="noopener">Abrir no Google Maps</a>
+            <a class="botao botao-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Varej%C3%A3o." target="_blank" rel="noopener">(38) 99956-9604</a>
+          </div>
+        </div>
+        <div class="mapa">
+          <iframe title="Mapa do Varejão Peças Usadas" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Rod.+Frei+Jorge,+50+-+De+Lourdes,+Una%C3%AD+-+MG&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape-grade">
+      <img src="img/logo.webp" alt="Varejão Peças Usadas" width="150" height="118" loading="lazy">
+      <div>
+        <p class="rodape-titulo">Motores · Câmbios · Latarias</p>
+        <p>Rod. Frei Jorge, 50 - De Lourdes, Unaí-MG</p>
+        <p><a href="https://wa.me/5538999569604" target="_blank" rel="noopener">WhatsApp (38) 99956-9604</a> · <a href="https://www.instagram.com/varejao_pecas_usadas/" target="_blank" rel="noopener">@varejao_pecas_usadas</a></p>
+      </div>
+      <p class="rodape-pequeno">© 2026 Varejão Peças Usadas · Peças sujeitas à disponibilidade de estoque.</p>
+    </div>
+  </footer>
+
+  <a class="wpp-flutuante" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Varej%C3%A3o." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.1-4.1-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.5S22 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <script type="module" src="js/site.js"></script>
+</body>
+</html>
