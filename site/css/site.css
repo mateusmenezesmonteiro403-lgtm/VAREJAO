@@ -50,11 +50,9 @@ a { color: inherit; }
 .topo-wpp { min-height: 44px; padding: 0 18px; font-size: 14px; }
 
 /* ---------- 1. desmonte ---------- */
-.desmonte { position: relative; height: 420vh; background: radial-gradient(120% 70% at 50% 40%, #2a2a2a 0%, #111 60%); }
+.desmonte { position: relative; height: 420vh; background: #060509; }
 .palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.palco-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
-.palco-canvas:active { cursor: grabbing; }
-.palco-reserva { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.palco-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .palco::after { /* xadrez de corrida no rodapé do palco */
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; pointer-events: none;
   background: conic-gradient(var(--amarelo) 25%, var(--preto) 0 50%, var(--amarelo) 0 75%, var(--preto) 0) 0 0 / 28px 28px;
@@ -214,6 +212,7 @@ main > section[id] { scroll-margin-top: 60px; }
   .barra-progresso { display: none; }
   .rodape-grade { grid-template-columns: 1fr; }
   .rotulo { font-size: 11px; padding: 6px 9px; }
+  .rotulo[data-extra] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

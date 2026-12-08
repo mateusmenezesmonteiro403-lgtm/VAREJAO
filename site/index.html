@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Varejão Peças Usadas · Motores, câmbios e lataria em Unaí-MG</title>
-  <meta name="claude:search" content="Site de apresentação de uma loja de peças usadas de carro, com um carro 3D amarelo que se desmonta em peças conforme a página rola. Mostra quem somos, categorias de peças em cartões que viram, garantia, vídeos e endereço com botão de WhatsApp. Visual amarelo e preto, estilo desmanche e oficina.">
+  <meta name="claude:search" content="Site de apresentação de uma loja de peças usadas de carro, com um carro amarelo realista que se desmonta em vista explodida em peças conforme a página rola. Mostra quem somos, categorias de peças em cartões que viram, garantia, vídeos e endereço com botão de WhatsApp. Visual amarelo e preto, estilo desmanche e oficina.">
   <meta name="description" content="Desmanche credenciado no Detran em Unaí-MG. Motores, câmbios, lataria, faróis e suspensão com nota fiscal e 90 dias de garantia. Enviamos para todo o Brasil.">
   <meta name="theme-color" content="#111111">
   <meta property="og:title" content="Varejão Peças Usadas · Unaí-MG">
@@ -14,8 +14,9 @@
   <link rel="icon" href="img/icone.png">
   <link rel="preload" href="fontes/InterDisplay-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fontes/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/desmonte/g/001.webp" as="image" media="(min-width: 760px)">
+  <link rel="preload" href="img/desmonte/p/001.webp" as="image" media="(max-width: 759px)">
   <link rel="stylesheet" href="css/site.css">
-  <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
 </head>
 <body>
   <a class="pular" href="#quem">Pular para o conteúdo</a>
@@ -37,15 +38,15 @@
     <section class="desmonte" id="inicio" aria-label="Carro desmontando em peças">
       <div class="palco">
         <canvas class="palco-canvas" aria-hidden="true"></canvas>
-        <img class="palco-reserva" src="img/carro-desmontado.webp" alt="" loading="lazy" hidden>
-        <div class="rotulos" aria-hidden="true">
-          <span class="rotulo" data-peca="motor">Motor</span>
-          <span class="rotulo" data-peca="cambio">Câmbio</span>
-          <span class="rotulo" data-peca="lataria">Lataria</span>
-          <span class="rotulo" data-peca="roda">Rodas e pneus</span>
-          <span class="rotulo" data-peca="suspensao">Suspensão</span>
-          <span class="rotulo" data-peca="farol">Faróis e lanternas</span>
-          <span class="rotulo" data-peca="banco">Bancos e interior</span>
+                <div class="rotulos" aria-hidden="true">
+          <span class="rotulo" data-pos="0.27 0.42">Motor</span>
+          <span class="rotulo" data-pos="0.46 0.6">Câmbio</span>
+          <span class="rotulo" data-pos="0.82 0.4">Lataria</span>
+          <span class="rotulo" data-pos="0.6 0.74">Rodas e pneus</span>
+          <span class="rotulo" data-pos="0.18 0.53" data-extra>Suspensão</span>
+          <span class="rotulo" data-pos="0.43 0.45" data-extra>Faróis</span>
+          <span class="rotulo" data-pos="0.64 0.28">Bancos e interior</span>
+          <span class="rotulo" data-pos="0.16 0.76" data-extra>Para-choque</span>
         </div>
 
         <div class="fala fala-1" data-fala="0 0.14">

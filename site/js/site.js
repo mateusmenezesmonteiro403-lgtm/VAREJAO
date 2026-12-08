@@ -1,4 +1,4 @@
-import { iniciarCarro } from './carro.js';
+import { iniciarSequencia } from './sequencia.js';
 
 const secao = document.querySelector('.desmonte');
 const falas = [...document.querySelectorAll('.fala')].map((el) => {
@@ -12,28 +12,14 @@ function mostrarFalas(p) {
   if (barra) barra.style.transform = `scaleY(${p})`;
 }
 
-let carro = null;
-try {
-  carro = iniciarCarro({
-    canvas: document.querySelector('.palco-canvas'),
-    secao,
-    rotulos: [...document.querySelectorAll('.rotulo')],
-    aoProgresso: mostrarFalas,
-  });
-} catch (e) {
-  console.error(e);
-}
-if (!carro) {
-  // sem WebGL: mostra a imagem do carro desmontado e mantém os textos mudando com a rolagem
-  document.querySelector('.palco-canvas').hidden = true;
-  document.querySelector('.palco-reserva').hidden = false;
-  const ler = () => {
-    const r = secao.getBoundingClientRect();
-    mostrarFalas(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))));
-  };
-  addEventListener('scroll', ler, { passive: true });
-  ler();
-}
+iniciarSequencia({
+  canvas: document.querySelector('.palco-canvas'),
+  secao,
+  pasta: 'img/desmonte',
+  total: 96,
+  rotulos: [...document.querySelectorAll('.rotulo')],
+  aoProgresso: mostrarFalas,
+});
 mostrarFalas(0);
 
 // topo fica sólido depois do primeiro movimento
