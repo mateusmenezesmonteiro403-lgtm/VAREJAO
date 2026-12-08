@@ -16,6 +16,7 @@
 :root{color-scheme:light dark;--am:#FCD106;--pr:#111;--bg:light-dark(#f4f2ea,#0e0e0f);--card:light-dark(#fff,#1a1a1c);--ink:light-dark(#151515,#f1f1f1);--mut:light-dark(#6b6b6b,#a3a3a3);--lin:light-dark(#e6e2d6,#2c2c30);--ok:#1f9d55;--ruim:#d62f2f;--av:#e28a00}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"ID","Arial Black",sans-serif;font-style:italic;font-weight:900;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:-.01em}
 h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px}h3{font-size:17px}
@@ -90,6 +91,11 @@ const fmtD = (d) => d.toLocaleDateString('pt-BR');
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const R = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const so = (s) => String(s || '').replace(/\D/g, '');
+function cpfOk(c) { c = so(c); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false; for (const t of [9, 10]) { let s = 0; for (let i = 0; i < t; i++) s += +c[i] * (t + 1 - i); if ((s * 10 % 11) % 10 !== +c[t]) return false; } return true; }
+function cnpjOk(c) { c = so(c); if (c.length !== 14 || /^(\d)\1+$/.test(c)) return false; const calc = (n) => { const w = n === 12 ? [5,4,3,2,9,8,7,6,5,4,3,2] : [6,5,4,3,2,9,8,7,6,5,4,3,2]; let s = 0; for (let i = 0; i < n; i++) s += +c[i] * w[i]; const r = s % 11; return r < 2 ? 0 : 11 - r; }; return calc(12) === +c[12] && calc(13) === +c[13]; }
+function fmtDoc(c) { c = so(c); return c.length === 11 ? c.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') : c.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5'); }
+const abertoCli = (id) => aPrazo.filter((p) => p.cli === id && !p.pago);
 const diasEntre = (a, b) => Math.round((b - a) / 864e5);
 
 // ---------- dados de exemplo ----------
@@ -119,10 +125,15 @@ let vendas = [
   { id: 12, data: dia(-50), peca: 'Capô', placa: 'KLB-1E33', vend: 3, cliente: 'Bruno', valor: 520, forma: 'Débito' },
   { id: 13, data: dia(-1), peca: 'Roda aro 15 (jogo)', placa: 'OPA-2D45', vend: 2, cliente: 'Tiago', valor: 900, forma: 'A prazo' },
 ];
+const clientes = [
+  { id: 1, tipo: 'PJ', nome: 'Auto Center Unaí Ltda', doc: '11.222.333/0001-81', tel: '(38) 3676-0000', contato: 'Marcos (gerente)', telContato: '(38) 9 9xxx-1111', email: 'contato@exemplo.com', endereco: 'Rua Exemplo, 100 - Centro', cidade: 'Unaí-MG', limite: 8000, obs: 'Paga sempre no dia 10' },
+  { id: 2, tipo: 'PF', nome: 'Paulo Henrique Souza', doc: '529.982.247-25', tel: '(38) 9 9xxx-2222', contato: '', telContato: '', email: '', endereco: 'Rua Dois, 45 - Barroca', cidade: 'Unaí-MG', limite: 1500, obs: '' },
+  { id: 3, tipo: 'PF', nome: 'Tiago Ribeiro', doc: '111.444.777-35', tel: '(38) 9 9xxx-3333', contato: '', telContato: '', email: 'tiago@exemplo.com', endereco: 'Av. Exemplo, 900', cidade: 'Paracatu-MG', limite: 2000, obs: '' },
+];
 let aPrazo = [
-  { id: 1, venda: 5, cliente: 'Auto Center Unaí', tel: '(38) 9 9xxx-1111', valor: 3600, venc: dia(2), pago: null },
-  { id: 2, venda: 8, cliente: 'Paulo', tel: '(38) 9 9xxx-2222', valor: 450, venc: dia(-3), pago: null },
-  { id: 3, venda: 13, cliente: 'Tiago', tel: '(38) 9 9xxx-3333', valor: 900, venc: dia(0), pago: null },
+  { id: 1, venda: 5, cli: 1, cliente: 'Auto Center Unaí Ltda', tel: '(38) 9 9xxx-1111', valor: 3600, venc: dia(2), pago: null },
+  { id: 2, venda: 8, cli: 2, cliente: 'Paulo Henrique Souza', tel: '(38) 9 9xxx-2222', valor: 450, venc: dia(-3), pago: null },
+  { id: 3, venda: 13, cli: 3, cliente: 'Tiago Ribeiro', tel: '(38) 9 9xxx-3333', valor: 900, venc: dia(0), pago: null },
 ];
 let saidas = [
   { data: dia(-75), desc: 'Compra Civic (leilão)', cat: 'Compra de carros', valor: 6800 },
@@ -142,11 +153,12 @@ const usuarios = [
 
 // ---------- perfis ----------
 const PERFIS = {
-  Chefe: ['inicio', 'venda', 'carros', 'prazo', 'caixa', 'vendedores', 'ia', 'equipe'],
-  Financeiro: ['inicio', 'venda', 'carros', 'prazo', 'caixa', 'ia'],
-  Vendedor: ['inicio', 'venda', 'carros', 'meu'],
+  Chefe: ['inicio', 'venda', 'clientes', 'carros', 'prazo', 'caixa', 'vendedores', 'ia', 'equipe'],
+  Financeiro: ['inicio', 'venda', 'clientes', 'carros', 'prazo', 'caixa', 'ia'],
+  Vendedor: ['inicio', 'venda', 'clientes', 'carros', 'meu'],
 };
-const TELAS = { inicio: 'Início', venda: 'Nova venda', carros: 'Carros', prazo: 'A prazo', caixa: 'Caixa', vendedores: 'Vendedores', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas' };
+const TELAS = { inicio: 'Início', venda: 'Nova venda', clientes: 'Clientes', carros: 'Carros', prazo: 'A prazo', caixa: 'Caixa', vendedores: 'Vendedores', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas' };
+let confirmaLimite = false;
 let perfil = 'Chefe', tela = 'inicio', placaAberta = null, euVendedor = 3;
 
 const recebidoDaVenda = (v) => v.forma === 'A prazo' ? (aPrazo.find((p) => p.venda === v.id)?.pago ? v.valor : 0) : v.valor;
@@ -224,14 +236,61 @@ T.venda = () => `<div class="topo"><h1>Nova venda</h1></div>
     <label>Peça<input name="peca" required placeholder="Ex.: farol esquerdo"></label>
     <label>Saiu do carro (placa)<select name="placa" required>${carros.map((c) => `<option value="${c.placa}">${c.placa} · ${esc(c.modelo)}</option>`).join('')}</select></label>
     <label>Vendedor que atendeu<select name="vend">${vendedores.map((v) => `<option value="${v.id}" ${perfil === 'Vendedor' && v.id === euVendedor ? 'selected' : ''}>${esc(v.nome)}</option>`).join('')}</select></label>
-    <label>Cliente<input name="cliente" required placeholder="Nome do cliente"></label>
-    <label>Telefone do cliente<input name="tel" inputmode="tel" placeholder="(38) 9 ...."></label>
+    <label>Cliente cadastrado<select name="cli" id="selCli"><option value="">— Cliente sem cadastro (só à vista) —</option>${clientes.map((c) => `<option value="${c.id}">${esc(c.nome)} · ${esc(c.doc)}</option>`).join('')}</select></label>
+    <label id="lAvulso">Nome do cliente (sem cadastro)<input name="avulso" placeholder="Opcional"></label>
+    <div id="infoCli" class="aviso-ex" style="grid-column:1/-1"></div>
     <label>Valor (R$)<input name="valor" required inputmode="decimal" placeholder="0,00"></label>
     <label>Forma de pagamento<select name="forma" id="forma"><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito à vista</option><option>Crédito parcelado</option><option>A prazo</option></select></label>
     <label id="lParc" hidden>Parcelas<select name="parc">${[2, 3, 4, 5, 6, 8, 10, 12].map((n) => `<option>${n}</option>`).join('')}</select></label>
     <label id="lVenc" hidden>Vencimento<input type="date" name="venc" value="${iso(dia(30))}"></label>
+    <div id="avisoPrazo" class="alerta" style="grid-column:1/-1" hidden><span>🔒 <b>A prazo só para cliente cadastrado.</b> Escolha o cliente acima ou cadastre agora.</span><button class="btn p" type="button" id="cadNaVenda">+ Cadastrar cliente</button></div>
     <button class="btn p" type="submit">Lançar venda</button>
   </form>`;
+
+T.clientes = () => `<div class="topo"><div><h1>Clientes</h1><div class="aviso-ex">Venda a prazo só para quem tem cadastro completo.</div></div><button class="btn" id="novoCli">+ Cadastrar cliente</button></div>
+  <label style="max-width:420px">Buscar<input id="buscaCli" placeholder="Nome, CPF ou CNPJ"></label>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Cliente</th><th>CPF / CNPJ</th><th>Telefone</th><th>Contato</th><th class="n">Em aberto</th><th></th></tr></thead><tbody id="listaCli">${linhasCli('')}</tbody></table></div>`;
+function linhasCli(q) {
+  q = q.toLowerCase(); const qd = so(q);
+  return clientes.filter((c) => !q || c.nome.toLowerCase().includes(q) || (qd && so(c.doc).includes(qd))).map((c) => { const ab = abertoCli(c.id), tot = ab.reduce((s, p) => s + p.valor, 0), venc = ab.some((p) => diasEntre(HOJE, p.venc) < 0);
+    return `<tr><td><b>${esc(c.nome)}</b><div class="aviso-ex">${c.tipo === 'PJ' ? 'Empresa' : 'Pessoa física'} · ${esc(c.cidade)}</div></td><td>${esc(c.doc)}</td><td>${esc(c.tel)}</td><td>${esc(c.contato || '—')}${c.telContato ? `<div class="aviso-ex">${esc(c.telContato)}</div>` : ''}</td>
+    <td class="n">${tot ? `${R(tot)} ${venc ? '<span class="tag ruim">vencida</span>' : ''}` : '<span class="tag ok">nada</span>'}</td><td class="n"><button class="btn s" data-ficha="${c.id}">Ficha</button></td></tr>`; }).join('') || '<tr><td colspan="6" class="vazio">Nenhum cliente encontrado</td></tr>';
+}
+function fichaCli(id) {
+  const c = clientes.find((x) => x.id === id), notas = aPrazo.filter((p) => p.cli === id), ab = abertoCli(id).reduce((s, p) => s + p.valor, 0);
+  modal(`<h2>${esc(c.nome)}</h2><div class="aviso-ex">${c.tipo === 'PJ' ? 'CNPJ' : 'CPF'} ${esc(c.doc)}</div>
+  <div class="lin"><span>Telefone</span>${esc(c.tel)}</div><div class="lin"><span>Contato</span>${esc(c.contato || '—')} ${esc(c.telContato)}</div><div class="lin"><span>E-mail</span>${esc(c.email || '—')}</div>
+  <div class="lin"><span>Endereço</span>${esc(c.endereco)} · ${esc(c.cidade)}</div><div class="lin"><span>Limite a prazo</span>${R(c.limite)}</div><div class="lin"><span>Em aberto</span><b>${R(ab)}</b></div>${c.obs ? `<div class="lin"><span>Observação</span>${esc(c.obs)}</div>` : ''}
+  <h3>Notas a prazo</h3>${notas.map((p) => `<div class="lin"><span>${fmtD(p.venc)} · ${esc(vendas.find((v) => v.id === p.venda)?.peca)}</span>${R(p.valor)} ${p.pago ? '<span class="tag ok">paga</span>' : diasEntre(HOJE, p.venc) < 0 ? '<span class="tag ruim">vencida</span>' : '<span class="tag av">aberta</span>'}</div>`).join('') || '<div class="aviso-ex">Nenhuma ainda</div>'}
+  <button class="btn s" data-fechar>Fechar</button>`);
+}
+function cadastroCli(aoSalvar) {
+  const c = modal(`<h2>Cadastrar cliente</h2><form class="f" id="fCli" novalidate>
+    <label>Tipo<select name="tipo" id="tipoCli"><option value="PJ">Empresa (CNPJ)</option><option value="PF">Pessoa física (CPF)</option></select></label>
+    <label><span id="lNome">Razão social</span><input name="nome" required></label>
+    <label><span id="lDoc">CNPJ</span><input name="doc" required inputmode="numeric" placeholder="00.000.000/0000-00"></label>
+    <label>Telefone<input name="tel" required inputmode="tel" placeholder="(38) 9 ...."></label>
+    <label id="lCont">Nome do contato<input name="contato" placeholder="Quem responde pela empresa"></label>
+    <label>Telefone do contato<input name="telContato" inputmode="tel"></label>
+    <label>E-mail<input name="email" type="email" placeholder="opcional"></label>
+    <label>Endereço<input name="endereco" required placeholder="Rua, número, bairro"></label>
+    <label>Cidade<input name="cidade" required value="Unaí-MG"></label>
+    <label>Limite a prazo (R$)<input name="limite" inputmode="decimal" value="2000"></label>
+    <label style="grid-column:1/-1">Observação<input name="obs" placeholder="Ex.: paga dia 10"></label>
+    <div id="erroCli" style="grid-column:1/-1;color:var(--ruim);font-weight:700"></div>
+    <button class="btn p" type="submit">Salvar cliente</button></form><button class="btn s" data-fechar>Cancelar</button>`);
+  const f = c.querySelector('#fCli'), tipo = f.querySelector('#tipoCli');
+  const troca = () => { const pj = tipo.value === 'PJ'; c.querySelector('#lNome').textContent = pj ? 'Razão social' : 'Nome completo'; c.querySelector('#lDoc').textContent = pj ? 'CNPJ' : 'CPF'; f.doc.placeholder = pj ? '00.000.000/0000-00' : '000.000.000-00'; c.querySelector('#lCont').hidden = !pj; };
+  tipo.onchange = troca; troca();
+  f.onsubmit = (e) => { e.preventDefault(); const d = new FormData(f), pj = d.get('tipo') === 'PJ', err = [];
+    for (const [k, n] of [['nome', pj ? 'razão social' : 'nome'], ['tel', 'telefone'], ['endereco', 'endereço'], ['cidade', 'cidade']]) if (!String(d.get(k)).trim()) err.push(`Falta ${n}.`);
+    if (!(pj ? cnpjOk(d.get('doc')) : cpfOk(d.get('doc')))) err.push(`${pj ? 'CNPJ' : 'CPF'} inválido: confira os números.`);
+    if (pj && !String(d.get('contato')).trim()) err.push('Falta o nome do contato da empresa.');
+    if (clientes.some((x) => so(x.doc) === so(d.get('doc')))) err.push('Já existe cliente com esse documento.');
+    if (err.length) { c.querySelector('#erroCli').innerHTML = err.map(esc).join('<br>'); return; }
+    const novo = { id: clientes.length + 1, tipo: d.get('tipo'), nome: d.get('nome').trim(), doc: fmtDoc(d.get('doc')), tel: d.get('tel'), contato: d.get('contato'), telContato: d.get('telContato'), email: d.get('email'), endereco: d.get('endereco'), cidade: d.get('cidade'), limite: num(d.get('limite')), obs: d.get('obs') };
+    clientes.push(novo); c.innerHTML = ''; toast('Cliente cadastrado'); aoSalvar(novo); };
+}
 
 T.prazo = () => {
   const ps = [...aPrazo].sort((a, b) => (!!a.pago - !!b.pago) || a.venc - b.venc);
@@ -298,7 +357,7 @@ function modal(html) { const c = document.getElementById('camada'); c.innerHTML 
 function notaVenda(id) {
   const v = vendas.find((x) => x.id === id), p = aPrazo.find((x) => x.venda === id), ve = vendedores.find((x) => x.id === v.vend);
   modal(`<h2>Nota de venda nº ${String(id).padStart(5, '0')}</h2><div class="nota"><b>VAREJÃO PEÇAS USADAS</b><span>Av. Castelo Branco - De Lourdes, Unaí-MG · (38) 99956-9604</span><hr>
-  <span>Cliente: <b>${esc(v.cliente)}</b></span><span>Peça: ${esc(v.peca)} · do carro ${v.placa}</span><span>Vendedor: ${esc(ve.nome)} · Data: ${fmtD(v.data)}</span>
+  <span>Cliente: <b>${esc(v.cliente)}</b>${p?.cli ? ` · ${esc(clientes.find((x) => x.id === p.cli).doc)} · ${esc(clientes.find((x) => x.id === p.cli).tel)}` : ''}</span><span>Peça: ${esc(v.peca)} · do carro ${v.placa}</span><span>Vendedor: ${esc(ve.nome)} · Data: ${fmtD(v.data)}</span>
   <span>Valor: <b>${R(v.valor)}</b> · Pagamento: ${esc(v.forma)}${p ? ` · Vencimento: <b>${fmtD(p.venc)}</b>` : ''}</span><span>Garantia de 90 dias.</span>
   ${p ? '<div class="ass">Assinatura do cliente</div>' : ''}</div>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="imp">Imprimir (2 vias)</button><button class="btn s" data-fechar>Fechar</button></div>
@@ -341,16 +400,33 @@ function render() {
     (d) => { saidas.push({ data: new Date(HOJE), desc: d.get('desc'), cat: d.get('cat'), valor: num(d.get('valor')) }); toast('Saída lançada'); }));
   m.querySelector('#novoVend')?.addEventListener('click', () => formSimples('Cadastrar vendedor', `<label>Nome<input name="nome" required></label><label>CPF<input name="cpf" inputmode="numeric" required></label><label>Comissão (%)<input name="com" inputmode="decimal" value="3"></label>`,
     (d) => { vendedores.push({ id: vendedores.length + 1, nome: d.get('nome'), cpf: d.get('cpf'), comissao: num(d.get('com')) }); toast('Vendedor cadastrado'); }));
+  m.querySelectorAll('[data-ficha]').forEach((b) => b.onclick = () => fichaCli(+b.dataset.ficha));
+  m.querySelector('#novoCli')?.addEventListener('click', () => cadastroCli(() => render()));
+  const bc = m.querySelector('#buscaCli'); if (bc) bc.oninput = () => { m.querySelector('#listaCli').innerHTML = linhasCli(bc.value); m.querySelectorAll('[data-ficha]').forEach((b) => b.onclick = () => fichaCli(+b.dataset.ficha)); };
   m.querySelectorAll('[data-u]').forEach((s) => s.onchange = () => { usuarios[+s.dataset.u].perfil = s.value; render(); toast('Acesso atualizado'); });
   m.querySelector('#fUser')?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target); usuarios.push({ email: d.get('email'), perfil: d.get('perfil') }); render(); toast('Acesso liberado'); });
   const fv = m.querySelector('#fVenda');
   if (fv) {
-    const f = fv.querySelector('#forma'), ajusta = () => { fv.querySelector('#lParc').hidden = f.value !== 'Crédito parcelado'; fv.querySelector('#lVenc').hidden = f.value !== 'A prazo'; };
-    f.onchange = ajusta; ajusta();
+    const f = fv.querySelector('#forma'), sc = fv.querySelector('#selCli');
+    const ajusta = () => { const prazo = f.value === 'A prazo', cli = clientes.find((x) => x.id === +sc.value);
+      fv.querySelector('#lParc').hidden = f.value !== 'Crédito parcelado'; fv.querySelector('#lVenc').hidden = !prazo;
+      fv.querySelector('#lAvulso').hidden = !!cli || prazo; sc.options[0].disabled = prazo; if (prazo && !cli) sc.value = '';
+      fv.querySelector('#avisoPrazo').hidden = !(prazo && !cli);
+      const info = fv.querySelector('#infoCli');
+      if (cli) { const ab = abertoCli(cli.id), tot = ab.reduce((s, p) => s + p.valor, 0), venc = ab.filter((p) => diasEntre(HOJE, p.venc) < 0);
+        info.innerHTML = `${esc(cli.tel)} · em aberto ${R(tot)} de limite ${R(cli.limite)}` + (venc.length ? ` · <b style="color:var(--ruim)">tem ${venc.length} nota vencida: cobrar antes de vender a prazo</b>` : ''); } else info.textContent = '';
+    };
+    f.onchange = ajusta; sc.onchange = ajusta; ajusta();
+    fv.querySelector('#cadNaVenda').onclick = () => cadastroCli((novo) => { const o = new Option(`${novo.nome} · ${novo.doc}`, novo.id); sc.add(o); sc.value = novo.id; ajusta(); });
     fv.onsubmit = (e) => { e.preventDefault(); const d = new FormData(fv), id = vendas.length + 1, forma = d.get('forma') === 'Crédito parcelado' ? `Crédito ${d.get('parc')}x` : d.get('forma');
-      vendas.push({ id, data: new Date(HOJE), peca: d.get('peca'), placa: d.get('placa'), vend: +d.get('vend'), cliente: d.get('cliente'), valor: num(d.get('valor')), forma });
-      if (forma === 'A prazo') { const [y, mo, da] = d.get('venc').split('-').map(Number); aPrazo.push({ id: aPrazo.length + 1, venda: id, cliente: d.get('cliente'), tel: d.get('tel') || '—', valor: num(d.get('valor')), venc: new Date(y, mo - 1, da), pago: null }); }
-      toast('Venda lançada'); notaVenda(id); fv.reset(); ajusta(); menu(); };
+      const cli = clientes.find((x) => x.id === +d.get('cli'));
+      if (forma === 'A prazo' && !cli) { toast('A prazo só para cliente cadastrado'); fv.querySelector('#avisoPrazo').hidden = false; return; }
+      if (forma === 'A prazo') { const tot = abertoCli(cli.id).reduce((s, p) => s + p.valor, 0) + num(d.get('valor')); if (tot > cli.limite && !confirmaLimite) { confirmaLimite = true; toast(`Passa do limite de ${R(cli.limite)}. Clique de novo pra confirmar.`); return; } }
+      confirmaLimite = false;
+      const nomeCli = cli ? cli.nome : (d.get('avulso') || 'Consumidor');
+      vendas.push({ id, data: new Date(HOJE), peca: d.get('peca'), placa: d.get('placa'), vend: +d.get('vend'), cliente: nomeCli, valor: num(d.get('valor')), forma });
+      if (forma === 'A prazo') { const [y, mo, da] = d.get('venc').split('-').map(Number); aPrazo.push({ id: aPrazo.length + 1, venda: id, cli: cli.id, cliente: cli.nome, tel: cli.tel, valor: num(d.get('valor')), venc: new Date(y, mo - 1, da), pago: null }); }
+      toast('Venda lançada'); notaVenda(id); f.value = 'Dinheiro'; fv.reset(); sc.options[0].disabled = false; sc.value = ''; ajusta(); menu(); };
   }
 }
 render();
