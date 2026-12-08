@@ -68,12 +68,28 @@ for (const v of document.querySelectorAll('video')) {
   v.addEventListener('play', () => document.querySelectorAll('video').forEach((o) => { if (o !== v) o.pause(); }));
 }
 
-// procure sua peça: monta a mensagem e abre o WhatsApp
+// procure sua peça: o botão é um link comum (o visualizador bloqueia window.open);
+// o endereço é atualizado a cada letra digitada com a mensagem pronta
 const form = document.getElementById('form-procura');
-form?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const d = new FormData(form);
-  const ano = (d.get('ano') || '').trim();
-  const msg = `Olá! Vim pelo site do Varejão e estou procurando uma peça.\n\n🚗 Carro: ${d.get('marca')} ${d.get('modelo').trim()}${ano ? ' ' + ano : ''}\n🔧 Peça: ${d.get('peca').trim()}`;
-  window.open(`https://wa.me/5538999569604?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-});
+const enviar = document.getElementById('procura-enviar');
+if (form && enviar) {
+  const montar = () => {
+    const d = new FormData(form);
+    const v = (k) => String(d.get(k) || '').trim();
+    const carro = [v('marca'), v('modelo'), v('ano')].filter(Boolean).join(' ');
+    let msg = 'Olá! Vim pelo site do Varejão e estou procurando uma peça.';
+    if (carro) msg += `\n\n🚗 Carro: ${carro}`;
+    if (v('peca')) msg += `\n🔧 Peça: ${v('peca')}`;
+    enviar.href = `https://wa.me/5538999569604?text=${encodeURIComponent(msg)}`;
+  };
+  form.addEventListener('input', montar);
+  form.addEventListener('change', montar);
+  montar();
+  // se faltar a peça ou o modelo, mostra o aviso do campo em vez de abrir o WhatsApp vazio
+  enviar.addEventListener('click', (e) => {
+    montar();
+    if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); }
+  });
+  // Enter dentro de um campo também envia
+  form.addEventListener('submit', (e) => { e.preventDefault(); enviar.click(); });
+}
