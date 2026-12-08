@@ -57,6 +57,7 @@ input:focus,select:focus{outline:none;border-color:var(--am)}
 .placa{display:inline-block;font:800 15px/1 "IB",monospace;letter-spacing:.08em;background:#fff;color:#111;border:2px solid #111;border-radius:6px;padding:5px 8px;border-top:6px solid #1747a6}
 .lin{display:flex;justify-content:space-between;gap:10px;font-size:14px}.lin span{color:var(--mut)}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}#resPeca .lin{flex-wrap:wrap;align-items:center}#resPeca .tag{flex:none}
+label.ck{display:flex;gap:12px;align-items:center;padding:8px 0;font-weight:600;color:var(--pr)}label.ck input{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--pr)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:9}
 .modal .card{width:min(560px,100%);max-height:90vh;overflow:auto;display:grid;gap:14px}
 .nota{background:#fff;color:#111;border:1px dashed #999;border-radius:12px;padding:18px;font-size:14px;display:grid;gap:8px}
@@ -170,11 +171,11 @@ const usuarios = [
 
 // ---------- perfis ----------
 const PERFIS = {
-  Chefe: ['inicio', 'venda', 'peca', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'atividade', 'ia', 'equipe', 'loja'],
-  Financeiro: ['inicio', 'venda', 'peca', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
+  Chefe: ['inicio', 'venda', 'peca', 'anunciar', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'atividade', 'ia', 'equipe', 'loja'],
+  Financeiro: ['inicio', 'venda', 'peca', 'anunciar', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
   Vendedor: ['inicio', 'venda', 'peca', 'meu'],
 };
-const TELAS = { inicio: 'Início', venda: 'Nova venda', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', atividade: 'O que cada um fez' };
+const TELAS = { inicio: 'Início', venda: 'Nova venda', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', anunciar: 'Anunciar (ML e Shopee)', atividade: 'O que cada um fez' };
 let confirmaLimite = false;
 let perfil = 'Chefe', tela = 'inicio', placaAberta = null, euVendedor = 3;
 
@@ -461,6 +462,67 @@ function fotoPeca(file) {
   r.querySelector('#usarEx').onclick = () => { document.querySelector('#qPeca').value = 'farol dianteiro esquerdo gol g5'; mostraPeca('farol dianteiro esquerdo gol g5'); };
   registra('Tirou foto de peça pra identificar');
 }
+// ---- anunciar no Mercado Livre e na Shopee
+const COMPAT = { // exemplo: na versão final a IA pesquisa pelo código da peça e pelo catálogo do Mercado Livre
+  'gol g5': ['VW Gol G5 · 2008 a 2012', 'VW Voyage G5 · 2009 a 2012', 'VW Saveiro G5 · 2010 a 2013'],
+  onix: ['Chevrolet Onix · 2013 a 2016', 'Chevrolet Prisma · 2013 a 2016'],
+  strada: ['Fiat Strada · 2013 a 2020'],
+  civic: ['Honda Civic · 2007 a 2011'],
+};
+let anuncios = [
+  { id: 1, titulo: 'Lanterna Traseira Esquerda Civic 2007 a 2011 Original', placa: 'HMX-4B21', preco: 280, compat: 1, ml: 'Ativo', sh: 'Ativo', data: dia(-6), visitas: 143 },
+  { id: 2, titulo: 'Porta Dianteira Direita Strada 2013 a 2020 Original', placa: 'GTR-7C90', preco: 650, compat: 1, ml: 'Ativo', sh: 'Ativo', data: dia(-3), visitas: 61 },
+  { id: 3, titulo: 'Retrovisor Esquerdo Onix 2013 a 2016 Original Elétrico', placa: 'OPA-2D45', preco: 220, compat: 2, ml: 'Vendido', sh: 'Pausado', data: dia(-9), visitas: 208 },
+];
+let rascunho = null;
+T.anunciar = () => `<div class="topo"><div><h1>Anunciar peça</h1><div class="aviso-ex">Foto, fundo branco, carros compatíveis e anúncio no Mercado Livre e na Shopee de uma vez.</div></div></div>
+  <div class="card"><h2 style="margin-bottom:10px">1. Foto e dados da peça</h2><form class="f" id="fAnu">
+    <label style="grid-column:1/-1" class="btn s" for="fotoAnu" id="lblFoto">📷 Tirar ou escolher fotos da peça (até 10)</label><input type="file" id="fotoAnu" accept="image/*" multiple hidden>
+    <div id="fotosAnu" style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap"></div>
+    <label>Carro de onde saiu<select name="placa">${carros.map((c) => `<option value="${c.placa}">${c.placa} · ${esc(c.modelo)} ${c.ano}</option>`).join('')}</select></label>
+    <label>Que peça é<input name="peca" required placeholder="Ex.: Farol dianteiro"></label>
+    <label>Lado<select name="lado"><option value="">Não tem lado</option><option>Esquerdo (motorista)</option><option>Direito (passageiro)</option></select></label>
+    <label>Código gravado na peça (se tiver)<input name="cod" placeholder="Ajuda a achar os compatíveis"></label>
+    <label>Estado<select name="estado"><option>Usada em bom estado</option><option>Usada com detalhes (descrever)</option></select></label>
+    <label>Preço de venda (R$)<input name="preco" required inputmode="decimal" placeholder="Quem decide é a loja"></label>
+    <label>Etiqueta Detran<input name="etq" placeholder="Nº da etiqueta"></label>
+    <label style="grid-column:1/-1">Detalhes (opcional)<input name="obs" placeholder="Ex.: suporte inteiro, lente sem trinca"></label>
+    <button class="btn p" type="submit">✨ Preparar anúncio</button></form></div>
+  <div id="prev"></div>
+  <div class="card scroll"><h2 style="margin-bottom:8px">Anúncios</h2><table class="stack"><thead><tr><th>Peça</th><th>Carro</th><th>Compatíveis</th><th>Mercado Livre</th><th>Shopee</th><th class="n">Preço</th></tr></thead><tbody>
+  ${[...anuncios].reverse().map((a) => { const t = (x) => `<span class="tag ${x === 'Ativo' ? 'ok' : x === 'Vendido' ? 'av' : 'cinza'}">${x}</span>`;
+    return `<tr><td><b>${esc(a.titulo)}</b><div class="aviso-ex">${fmtD(a.data)} · ${a.visitas} visitas</div></td><td><span class="placa">${a.placa}</span></td><td>${a.compat} modelo${a.compat > 1 ? 's' : ''}</td><td>${t(a.ml)}</td><td>${t(a.sh)}</td><td class="n">${R(a.preco)}</td></tr>`; }).join('')}</tbody></table>
+  <div class="aviso-ex" style="margin-top:8px">Vendeu num lugar? O sistema pausa o anúncio no outro na hora, pra não vender a mesma peça duas vezes.</div></div>`;
+function fundoBranco(file) { return new Promise((ok) => { const img = new Image(); img.onload = () => {
+  const c = document.createElement('canvas'); c.width = c.height = 1200; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1200, 1200);
+  const k = Math.min(1056 / img.width, 1056 / img.height), w = img.width * k, h = img.height * k; x.drawImage(img, (1200 - w) / 2, (1200 - h) / 2, w, h); ok(c.toDataURL('image/jpeg', .85)); };
+  img.onerror = () => ok(null); img.src = URL.createObjectURL(file); }); }
+let fotosProntas = [];
+function prepara(d) {
+  const carro = carros.find((c) => c.placa === d.get('placa')), chave = Object.keys(COMPAT).find((k) => semAc(carro.modelo).includes(k));
+  const compat = chave ? COMPAT[chave] : [`${carro.modelo} · ${carro.ano}`];
+  const anos = chave ? compat[0].split('· ')[1].replace(' a ', ' a ') : String(carro.ano), lado = d.get('lado') ? ' ' + d.get('lado').split(' ')[0] : '';
+  const modeloCurto = carro.modelo.replace(/^(VW|Fiat|Chevrolet|Honda)\s/, '').replace(/\s(LT|LXS|Working)?\s?\d\.\d$/, '').replace(/\s(LT|LXS|Working)$/, '');
+  let titulo = `${d.get('peca')}${lado} ${modeloCurto} ${anos} Original`.replace(/\s+/g, ' ').trim(); if (titulo.length > 60) titulo = titulo.slice(0, 60).replace(/\s\S*$/, '');
+  rascunho = { titulo, carro, compat, preco: num(d.get('preco')), cod: d.get('cod'), etq: d.get('etq'),
+    desc: `${d.get('peca')}${lado ? ' lado ' + d.get('lado').toLowerCase() : ''} original, retirada de ${carro.modelo} ${carro.ano}. ${d.get('estado')}.${d.get('obs') ? ' ' + d.get('obs') + '.' : ''}${d.get('cod') ? ' Código da peça: ' + d.get('cod') + '.' : ''}\n\nSERVE NOS MODELOS:\n${compat.map((x) => '• ' + x).join('\n')}\nNa dúvida, mande a placa ou o chassi pelo chat que a gente confere.\n\n✅ Garantia de ${LOJA.garantia} dias\n✅ Peça com etiqueta de rastreabilidade Detran${d.get('etq') ? ' nº ' + d.get('etq') : ''}\n✅ Empresa credenciada no Detran-MG, com nota fiscal\n📦 Enviamos para todo o Brasil\n\n${LOJA.fantasia} · ${LOJA.cidade}` };
+  const foto = fotosProntas[0] ? `<img src="${fotosProntas[0]}" alt="" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--lin);border-radius:10px">` : '<div style="aspect-ratio:1;background:#fff;border:1px dashed var(--lin);border-radius:10px;display:grid;place-items:center" class="aviso-ex">sem foto</div>';
+  document.querySelector('#prev').innerHTML = `<div class="card"><h2 style="margin-bottom:10px">2. Carros compatíveis</h2>
+  <div class="aviso-ex" style="margin-bottom:8px">${chave ? 'Exemplo de pesquisa: na versão final a IA confere pelo código da peça, pela foto e pelo catálogo de compatibilidade do Mercado Livre.' : 'Não achei outros modelos para este exemplo: na versão final a IA pesquisa.'} Desmarque o que não servir.</div>
+  <div id="listaCompat">${compat.map((x, i) => `<label class="ck"><input type="checkbox" checked data-ci="${i}"> ${esc(x)}</label>`).join('')}</div></div>
+  <div class="card"><h2 style="margin-bottom:10px">3. Confira o anúncio</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
+    ${['Mercado Livre', 'Shopee'].map((m) => `<div style="border:2px solid ${m === 'Shopee' ? '#ee4d2d' : '#3483fa'};border-radius:14px;padding:12px;background:#fff"><b style="color:${m === 'Shopee' ? '#ee4d2d' : '#3483fa'}">${m}</b>${foto}
+      <div style="font-weight:700;margin:8px 0 4px">${esc(titulo)}</div><div style="font-size:22px;font-weight:800">${R(rascunho.preco)}</div><div class="aviso-ex">Compatível com ${compat.length} modelo${compat.length > 1 ? 's' : ''} · Garantia ${LOJA.garantia} dias</div></div>`).join('')}</div>
+    <label class="f" style="display:block;margin-top:12px">Título (até 60 letras)<input id="tituloAnu" maxlength="60" value="${esc(titulo)}"></label>
+    <label class="f" style="display:block;margin-top:8px">Descrição<textarea id="descAnu" rows="9" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid var(--lin)">${esc(rascunho.desc)}</textarea></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn p" id="publicar">🚀 Publicar no Mercado Livre e na Shopee</button></div>
+    <div class="aviso-ex" style="margin-top:6px">Nesta prévia nada é publicado de verdade.</div></div>`;
+  document.querySelector('#publicar').onclick = () => { const n = document.querySelectorAll('#listaCompat input:checked').length;
+    if (!n) { toast('Marque pelo menos um carro compatível'); return; }
+    anuncios.push({ id: anuncios.length + 1, titulo: document.querySelector('#tituloAnu').value, placa: carro.placa, preco: rascunho.preco, compat: n, ml: 'Ativo', sh: 'Ativo', data: new Date(HOJE), visitas: 0 });
+    rascunho = null; fotosProntas = []; render(); toast('Anúncio publicado no Mercado Livre e na Shopee (simulação)'); };
+  document.querySelector('#prev').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 T.atividade = () => { const pessoas = [...new Set(atividades.map((a) => a.quem))];
   return `<div class="topo"><div><h1>O que cada um fez</h1><div class="aviso-ex">Tudo que é lançado fica registrado com nome e horário. Ninguém consegue apagar.</div></div></div>
   <div class="grade">${pessoas.map((q) => `<div class="card kpi"><small>${esc(q)}</small><b>${atividades.filter((a) => a.quem === q && diasEntre(a.quando, HOJE) === 0).length}</b><div class="d">ações hoje</div></div>`).join('')}</div>
@@ -584,6 +646,10 @@ function render() {
     try { const rec = new SR(); rec.lang = 'pt-BR'; dica.textContent = '🎤 Pode falar…'; rec.onresult = (ev) => { const q = ev.results[0][0].transcript; m.querySelector('#qPeca').value = q; mostraPeca(q); dica.textContent = 'Entendi: ' + q; };
       rec.onerror = () => { dica.textContent = 'Não consegui ouvir. Use o 🎤 do teclado do celular.'; }; rec.start(); } catch { dica.textContent = 'Use o 🎤 do teclado do celular.'; } });
   m.querySelector('#filtroAt')?.addEventListener('change', (e) => { m.querySelector('#listaAt').innerHTML = listaAt(e.target.value); });
+  m.querySelector('#fotoAnu')?.addEventListener('change', async (e) => { const box = m.querySelector('#fotosAnu'); box.innerHTML = '<span class="aviso-ex">Deixando o fundo branco…</span>';
+    fotosProntas = (await Promise.all([...e.target.files].slice(0, 10).map(fundoBranco))).filter(Boolean);
+    box.innerHTML = fotosProntas.map((u) => `<img src="${u}" alt="Foto com fundo branco" style="width:96px;height:96px;object-fit:contain;background:#fff;border:1px solid var(--lin);border-radius:10px">`).join('') + `<span class="aviso-ex" style="flex-basis:100%">${fotosProntas.length} foto(s) no fundo branco, 1200×1200. Nesta prévia a foto só é centralizada num quadrado branco. Na versão final a IA recorta a peça e tira o fundo de verdade.</span>`; });
+  m.querySelector('#fAnu')?.addEventListener('submit', (e) => { e.preventDefault(); prepara(new FormData(e.target)); });
   m.querySelector('#fLoja')?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target); for (const k of Object.keys(LOJA)) if (d.has(k)) LOJA[k] = k === 'garantia' ? num(d.get(k)) : d.get(k); toast('Dados da loja salvos'); });
   m.querySelectorAll('[data-ficha]').forEach((b) => b.onclick = () => fichaCli(+b.dataset.ficha));
   m.querySelector('#novoCli')?.addEventListener('click', () => cadastroCli(() => render()));
