@@ -217,7 +217,7 @@
           <p class="selo selo-escuro">Onde estamos</p>
           <h2 class="titulo">Vem ver <span class="pincel-fundo">no pátio.</span></h2>
           <address class="endereco">
-            <strong>Rod. Frei Jorge, 50 - De Lourdes</strong>
+            <strong>Rod. Frei Jorge - De Lourdes</strong>
             Unaí-MG · em frente ao viaduto, ao lado da Grancar Pneus
           </address>
           <dl class="horario">
@@ -226,14 +226,35 @@
             <div><dt>Domingo</dt><dd>fechado</dd></div>
           </dl>
           <div class="acoes">
-            <a class="botao botao-escuro" href="https://www.google.com/maps/search/?api=1&query=Rod.+Frei+Jorge%2C+50+-+De+Lourdes%2C+Una%C3%AD+-+MG" target="_blank" rel="noopener">Abrir no Google Maps</a>
+            <a class="botao botao-escuro" id="rota-google" href="https://www.google.com/maps/search/?api=1&query=Varej%C3%A3o+Pe%C3%A7as+Usadas+Rod.+Frei+Jorge+De+Lourdes+Una%C3%AD+MG" target="_blank" rel="noopener">Google Maps</a>
+            <a class="botao botao-escuro" id="rota-waze" href="https://waze.com/ul?q=Rod.%20Frei%20Jorge%2C%20Una%C3%AD%20MG&navigate=yes" target="_blank" rel="noopener">Waze</a>
             <a class="botao botao-wpp" href="https://wa.me/5538999569604?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Varej%C3%A3o." target="_blank" rel="noopener">(38) 99956-9604</a>
           </div>
         </div>
-        <div class="mapa">
-          <iframe title="Mapa do Varejão Peças Usadas" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Rod.+Frei+Jorge,+50+-+De+Lourdes,+Una%C3%AD+-+MG&output=embed"></iframe>
-        </div>
+        <a class="mapa" id="mapa-link" href="https://www.google.com/maps/search/?api=1&query=Varej%C3%A3o+Pe%C3%A7as+Usadas+Rod.+Frei+Jorge+De+Lourdes+Una%C3%AD+MG" target="_blank" rel="noopener" aria-label="Abrir a localização do Varejão no Google Maps">
+          <svg class="mapa-desenho" viewBox="0 0 400 300" aria-hidden="true">
+            <rect width="400" height="300" fill="#1b1b1b"/>
+            <g fill="#232323">
+              <rect x="18" y="18" width="110" height="70" rx="8"/><rect x="150" y="18" width="80" height="70" rx="8"/><rect x="262" y="18" width="120" height="44" rx="8"/>
+              <rect x="18" y="190" width="70" height="92" rx="8"/><rect x="110" y="214" width="120" height="68" rx="8"/><rect x="300" y="196" width="82" height="86" rx="8"/>
+              <rect x="18" y="108" width="60" height="56" rx="8"/>
+            </g>
+            <path d="M-10 175 C 90 165 170 150 240 140 S 360 118 420 110" stroke="#3a3a3a" stroke-width="30" fill="none"/>
+            <path d="M-10 175 C 90 165 170 150 240 140 S 360 118 420 110" stroke="#FCD106" stroke-width="2" stroke-dasharray="12 10" fill="none" opacity=".7"/>
+            <path d="M262 -10 L 282 310" stroke="#2e2e2e" stroke-width="22"/>
+            <path d="M246 -10 L 266 310 M 278 -10 L 298 310" stroke="#111" stroke-width="3"/>
+            <path d="M140 -10 L 120 310" stroke="#2b2b2b" stroke-width="12"/>
+            <text x="300" y="98" fill="#8a8a8a" font-family="Inter, sans-serif" font-size="11" font-weight="800" transform="rotate(-8 300 98)">ROD. FREI JORGE</text>
+            <text x="290" y="182" fill="#8a8a8a" font-family="Inter, sans-serif" font-size="10" font-weight="800">VIADUTO</text>
+            <g class="mapa-pino" transform="translate(205 148)">
+              <ellipse cx="0" cy="2" rx="16" ry="5" fill="#000" opacity=".5"/>
+              <circle class="mapa-onda" cx="0" cy="0" r="16" fill="none" stroke="#FCD106" stroke-width="3"/>
+              <path d="M0 0 C -6 -14 -22 -24 -22 -42 A 22 22 0 0 1 22 -42 C 22 -24 6 -14 0 0 Z" fill="#FCD106" stroke="#111" stroke-width="3"/>
+              <circle cx="0" cy="-42" r="8" fill="#111"/>
+            </g>
+          </svg>
+          <span class="mapa-chamada">Toque para traçar a rota</span>
+        </a>
       </div>
     </section>
   </main>
@@ -243,7 +264,7 @@
       <img src="img/logo-quadrado.webp" alt="Varejão Peças Usadas" width="480" height="278" loading="lazy">
       <div>
         <p class="rodape-titulo">Motores · Câmbios · Latarias</p>
-        <p>Rod. Frei Jorge, 50 - De Lourdes, Unaí-MG</p>
+        <p>Rod. Frei Jorge - De Lourdes, Unaí-MG</p>
         <p><a href="https://wa.me/5538999569604" target="_blank" rel="noopener">WhatsApp (38) 99956-9604</a> · <a href="https://www.instagram.com/varejao_pecas_usadas/" target="_blank" rel="noopener">@varejao_pecas_usadas</a></p>
       </div>
       <p class="rodape-pequeno">© 2026 Varejão Peças Usadas · Peças sujeitas à disponibilidade de estoque.</p>
