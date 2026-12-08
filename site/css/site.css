@@ -43,14 +43,14 @@ a { color: inherit; }
   padding: 10px var(--margem); transition: background .25s, backdrop-filter .25s;
 }
 .topo.solido { background: rgba(17, 17, 17, .86); backdrop-filter: blur(10px); }
-.topo-logo img { width: 112px; height: auto; border-radius: 0; }
+.topo-logo img { width: 112px; height: auto; border-radius: 12px; }
 .topo-menu { display: flex; gap: 22px; margin-left: auto; }
 .topo-menu a { text-decoration: none; font-size: 15px; text-transform: uppercase; letter-spacing: .03em; padding: 12px 2px; background: linear-gradient(var(--amarelo), var(--amarelo)) 0 85% / 0 3px no-repeat; transition: background-size .25s var(--facil); }
 .topo-menu a:hover { background-size: 100% 3px; }
 .topo-wpp { min-height: 44px; padding: 0 18px; font-size: 14px; }
 
 /* ---------- 1. desmonte ---------- */
-.desmonte { position: relative; height: 420vh; background: #060509; }
+.desmonte { position: relative; height: 250vh; background: #060509; }
 .palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .palco-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .palco::after { /* xadrez de corrida no rodapé do palco */
@@ -184,7 +184,7 @@ main > section[id] { scroll-margin-top: 60px; }
 /* ---------- rodapé ---------- */
 .rodape { background: var(--preto); padding: 56px 0 90px; border-top: 14px solid; border-image: conic-gradient(var(--amarelo) 25%, var(--preto) 0 50%, var(--amarelo) 0 75%, var(--preto) 0) 14; }
 .rodape-grade { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
-.rodape-grade img { width: 170px; height: auto; border-radius: 0; }
+.rodape-grade img { width: 170px; height: auto; border-radius: 16px; }
 .rodape-titulo { font: 900 italic 22px/1.1 "InterDisplay"; text-transform: uppercase; color: var(--amarelo); margin-bottom: 6px; }
 .rodape a { text-decoration: none; border-bottom: 2px solid var(--amarelo); }
 .rodape-pequeno { grid-column: 1 / -1; font-size: 13px; color: #888; }
@@ -218,3 +218,23 @@ main > section[id] { scroll-margin-top: 60px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- procure sua peça ---------- */
+.procura { background: var(--preto); color: var(--branco); }
+.procura .titulo { color: var(--branco); }
+.procura-grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.passos { list-style: none; display: grid; gap: 18px; margin-top: 30px; }
+.passos li { display: flex; gap: 16px; align-items: flex-start; }
+.passos li > span { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--amarelo); color: var(--preto); font: 900 italic 22px/1 "InterDisplay"; }
+.passos strong { display: block; text-transform: uppercase; font-size: 17px; }
+.passos div { color: var(--cinza); font-size: 15px; }
+.procura-form { background: var(--grafite); border: 1px solid #2a2a2a; border-radius: 24px; padding: clamp(22px, 3vw, 36px); display: grid; gap: 16px; box-shadow: 0 30px 80px -30px rgba(252, 209, 6, .18); }
+.procura-form label { display: grid; gap: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--cinza); }
+.procura-form input, .procura-form select { font: 700 17px/1.2 "Inter", sans-serif; color: var(--branco); background: #0d0d0d; border: 2px solid #2f2f2f; border-radius: 14px; padding: 15px 16px; min-height: 54px; width: 100%; transition: border-color .18s; appearance: none; }
+.procura-form select { background-image: linear-gradient(45deg, transparent 50%, var(--amarelo) 50%), linear-gradient(135deg, var(--amarelo) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+.procura-form input::placeholder { color: #666; }
+.procura-form input:focus, .procura-form select:focus { outline: none; border-color: var(--amarelo); }
+.procura-linha { display: grid; grid-template-columns: 1fr 120px; gap: 14px; }
+.procura-form .botao { width: 100%; margin-top: 4px; }
+.procura-nota { text-align: center; font-size: 13px; color: var(--cinza); }
+@media (max-width: 860px) { .procura-grade { grid-template-columns: 1fr; } }

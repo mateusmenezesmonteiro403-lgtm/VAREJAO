@@ -24,6 +24,7 @@
   <header class="topo">
     <a class="topo-logo" href="#inicio" aria-label="Varejão Peças Usadas, início"><img src="img/logo-quadrado.webp" alt="Varejão Peças Usadas" width="480" height="278"></a>
     <nav class="topo-menu" aria-label="Seções">
+      <a href="#procura">Procure sua peça</a>
       <a href="#quem">Quem somos</a>
       <a href="#pecas">Peças</a>
       <a href="#garantia">Garantia</a>
@@ -71,6 +72,38 @@
         </div>
 
         <div class="barra-progresso" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- 1b. Procure sua peça -->
+    <section class="secao procura" id="procura" aria-labelledby="procura-titulo">
+      <div class="wrap procura-grade">
+        <div class="procura-texto">
+          <p class="selo">Procure sua peça</p>
+          <h2 class="titulo" id="procura-titulo">Diz o carro e a peça. <span class="amarelo">A gente acha pra você.</span></h2>
+          <ol class="passos">
+            <li><span>1</span><div><strong>Preenche aqui do lado</strong>Marca, modelo, ano e a peça que você precisa.</div></li>
+            <li><span>2</span><div><strong>Abre o WhatsApp</strong>A mensagem já vai pronta pro Claudenir.</div></li>
+            <li><span>3</span><div><strong>A gente te responde</strong>Com foto da peça, valor e o frete pra sua cidade.</div></li>
+          </ol>
+        </div>
+        <form class="procura-form" id="form-procura">
+          <label>Marca
+            <select name="marca" required>
+              <option value="" disabled selected>Escolha a marca</option>
+              <option>Chevrolet</option><option>Volkswagen</option><option>Fiat</option><option>Ford</option>
+              <option>Renault</option><option>Toyota</option><option>Honda</option><option>Hyundai</option>
+              <option>Nissan</option><option>Peugeot</option><option>Citroën</option><option>Mitsubishi</option><option>Outra</option>
+            </select>
+          </label>
+          <div class="procura-linha">
+            <label>Modelo<input name="modelo" required placeholder="Ex.: Gol, Onix" autocomplete="off"></label>
+            <label class="procura-ano">Ano<input name="ano" inputmode="numeric" maxlength="4" placeholder="2012" autocomplete="off"></label>
+          </div>
+          <label>Qual peça?<input name="peca" required placeholder="Ex.: para-choque dianteiro" autocomplete="off"></label>
+          <button class="botao botao-wpp" type="submit">Buscar no WhatsApp</button>
+          <p class="procura-nota">Nota fiscal · 90 dias de garantia · Enviamos pra todo o Brasil</p>
+        </form>
       </div>
     </section>
 

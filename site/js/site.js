@@ -67,3 +67,13 @@ for (const cartao of document.querySelectorAll('.cartao')) {
 for (const v of document.querySelectorAll('video')) {
   v.addEventListener('play', () => document.querySelectorAll('video').forEach((o) => { if (o !== v) o.pause(); }));
 }
+
+// procure sua peça: monta a mensagem e abre o WhatsApp
+const form = document.getElementById('form-procura');
+form?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const ano = (d.get('ano') || '').trim();
+  const msg = `Olá! Vim pelo site do Varejão e estou procurando uma peça.\n\n🚗 Carro: ${d.get('marca')} ${d.get('modelo').trim()}${ano ? ' ' + ano : ''}\n🔧 Peça: ${d.get('peca').trim()}`;
+  window.open(`https://wa.me/5538999569604?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
