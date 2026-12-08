@@ -146,7 +146,9 @@ def promocao(cfg, data, p):
         d.polygon([(0, y), (W, y - 260), (W, y - 230), (0, y + 30)], fill=(245, 196, 0))
     xadrez(d, 0, 80, PRETO, AMARELO)
     y = logo(img, 300, 120) + 24
-    y = texto_centro(d, y, 'BOM DIA! JÁ ESTAMOS ABERTOS', fonte('Inter-Bold.otf', 40), PRETO) + 24
+    feriado = p.get('feriados', {}).get(data.isoformat())  # loja fechada nesse dia, promoção segue
+    topo = feriado['topo'] if feriado else 'BOM DIA! JÁ ESTAMOS ABERTOS'
+    y = texto_centro(d, y, topo, fonte('Inter-Bold.otf', 40), PRETO) + 24
     d.rounded_rectangle((110, y, W - 110, y + 150), radius=26, fill=PRETO)
     texto_centro(d, y + 14, 'PROMOÇÃO', fonte('InterDisplay-BlackItalic.otf', 118), AMARELO, W - 260)
     y += 150
@@ -165,6 +167,8 @@ def promocao(cfg, data, p):
         aviso = chamada or 'POR TEMPO LIMITADO!'
     else:
         aviso = 'ÚLTIMO DIA! CORRE!' if falta == 0 else (chamada or f'SÓ ATÉ {fim.strftime("%d/%m")}! CORRE!')
+    if feriado:
+        aviso = feriado['chamada']
     d.rounded_rectangle((70, y, W - 70, y + 110), radius=55, fill=(200, 20, 20))
     texto_centro(d, y + 24, aviso, fonte('InterDisplay-Black.otf', 56), BRANCO, W - 200)
     y += 110 + 24

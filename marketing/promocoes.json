@@ -16,7 +16,13 @@
         "4": "SEXTOU! A PROMOÇÃO ACABA AMANHÃ!",
         "0": "SEMANA NOVA, DESCONTO CONTINUA!"
       },
-      "linha3": "MOTOR E CÂMBIO 15% · À VISTA OU PARCELADO"
+      "linha3": "MOTOR E CÂMBIO 15% · À VISTA OU PARCELADO",
+      "feriados": {
+        "2026-12-08": {
+          "topo": "BOM DIA! HOJE É FERIADO EM UNAÍ",
+          "chamada": "LOJA FECHADA HOJE · VOLTAMOS AMANHÃ!"
+        }
+      }
     }
   ],
   "_pausada": "Lançada em 07/12/2026. Stories da promoção a partir de 08/12. Data final a confirmar com o dono (enquanto fim_confirmado=false o Story diz POR TEMPO LIMITADO)."
