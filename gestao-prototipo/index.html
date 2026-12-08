@@ -56,7 +56,7 @@ input:focus,select:focus{outline:none;border-color:var(--am)}
 .carro{cursor:pointer;display:grid;gap:10px}.carro:hover{border-color:var(--am)}
 .placa{display:inline-block;font:800 15px/1 "IB",monospace;letter-spacing:.08em;background:#fff;color:#111;border:2px solid #111;border-radius:6px;padding:5px 8px;border-top:6px solid #1747a6}
 .lin{display:flex;justify-content:space-between;gap:10px;font-size:14px}.lin span{color:var(--mut)}
-a.btn{text-decoration:none;display:inline-flex;align-items:center}#resPeca .lin{flex-wrap:wrap;align-items:center}#resPeca .tag{flex:none}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}#resPeca .lin,#resCompat .lin{flex-wrap:wrap;align-items:center}#resPeca .tag,#resCompat .tag{flex:none}
 label.ck{display:flex;gap:12px;align-items:center;padding:8px 0;font-weight:600;color:var(--pr)}label.ck input{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--pr)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:9}
 .modal .card{width:min(560px,100%);max-height:90vh;overflow:auto;display:grid;gap:14px}
@@ -171,11 +171,11 @@ const usuarios = [
 
 // ---------- perfis ----------
 const PERFIS = {
-  Chefe: ['inicio', 'venda', 'peca', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'atividade', 'ia', 'equipe', 'loja'],
-  Financeiro: ['inicio', 'venda', 'peca', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
-  Vendedor: ['inicio', 'venda', 'peca', 'meu'],
+  Chefe: ['inicio', 'venda', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'atividade', 'ia', 'equipe', 'loja'],
+  Financeiro: ['inicio', 'venda', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
+  Vendedor: ['inicio', 'venda', 'peca', 'compat', 'meu'],
 };
-const TELAS = { inicio: 'Início', venda: 'Nova venda', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', anunciar: 'Anunciar (ML e Shopee)', atividade: 'O que cada um fez' };
+const TELAS = { inicio: 'Início', venda: 'Nova venda', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', compat: 'Compatibilidade', anunciar: 'Anunciar (ML e Shopee)', atividade: 'O que cada um fez' };
 let confirmaLimite = false;
 let perfil = 'Chefe', tela = 'inicio', placaAberta = null, euVendedor = 3;
 
@@ -523,6 +523,40 @@ function prepara(d) {
     rascunho = null; fotosProntas = []; render(); toast('Anúncio publicado no Mercado Livre e na Shopee (simulação)'); };
   document.querySelector('#prev').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+// ---- compatibilidade (base de EXEMPLO: na versão final vem da IA + catálogo + vendas confirmadas)
+const BASE_COMPAT = [
+  { peca: ['motor'], carro: 'fastback', de: 2023, ate: 2025, desc: 'Motor 1.0 Turbo 200 (T200)', lista: [
+    { m: 'Fiat Pulse 1.0 Turbo', anos: '2022 a 2025', c: 'alta', n: 'Mesmo motor T200' },
+    { m: 'Fiat Strada 1.0 Turbo', anos: '2024 a 2025', c: 'media', n: 'Mesmo motor; conferir chicote e coxins' }] },
+  { peca: ['farol'], carro: 'gol g5', de: 2008, ate: 2012, desc: 'Farol dianteiro', lista: [
+    { m: 'VW Voyage G5', anos: '2009 a 2012', c: 'alta', n: 'Mesmo código de fábrica' },
+    { m: 'VW Saveiro G5', anos: '2010 a 2013', c: 'alta', n: 'Mesmo código de fábrica' }] },
+  { peca: ['farol'], carro: 'onix', de: 2013, ate: 2016, desc: 'Farol dianteiro', lista: [
+    { m: 'Chevrolet Prisma', anos: '2013 a 2016', c: 'alta', n: 'Mesma frente' }] },
+  { peca: ['retrovisor'], carro: 'strada', de: 2013, ate: 2020, desc: 'Retrovisor externo', lista: [
+    { m: 'Fiat Strada (cabine simples e estendida)', anos: '2013 a 2020', c: 'media', n: 'Conferir se é manual ou elétrico' }] },
+];
+let ultimaCompat = null;
+T.compat = () => `<div class="topo"><div><h1>Compatibilidade</h1><div class="aviso-ex">Cliente procura peça de um carro? Veja em quais outros carros a mesma peça serve.</div></div></div>
+  <form class="card f" id="fCompat"><label>Peça<input name="peca" required placeholder="Ex.: motor, farol, retrovisor" value="${esc(ultimaCompat?.peca || '')}"></label>
+  <label>Carro<input name="carro" required placeholder="Ex.: Fastback" value="${esc(ultimaCompat?.carro || '')}"></label>
+  <label>Ano<input name="ano" inputmode="numeric" placeholder="Ex.: 2024" value="${esc(ultimaCompat?.ano || '')}"></label>
+  <button class="btn p" type="submit">🔁 Ver compatíveis</button></form><div id="resCompat"></div>`;
+function buscaCompat(peca, carro, ano) {
+  ultimaCompat = { peca, carro, ano }; const p = semAc(peca), c = semAc(carro), a = +ano || 0, enc = encodeURIComponent(`${peca} ${carro} ${ano} serve em quais carros`);
+  const achou = BASE_COMPAT.find((b) => b.peca.some((x) => p.includes(x)) && c.includes(b.carro) && (!a || (a >= b.de && a <= b.ate)));
+  const lista = achou ? [{ m: `${carro} (o carro pesquisado)`, anos: `${achou.de} a ${achou.ate}`, c: 'alta', n: achou.desc }, ...achou.lista] : [];
+  const nomes = lista.map((x) => semAc(x.m)), patio = carros.filter((k) => { const mk = semAc(k.modelo); return nomes.some((n) => n.split(/[^a-z0-9]+/).some((w) => w.length >= 3 && mk.includes(w) && !['fiat', 'chevrolet', 'turbo', 'cabine', 'simples', 'estendida', 'carro', 'pesquisado'].includes(w))); });
+  const tag = (x) => x === 'alta' ? '<span class="tag ok">Serve (mesmo código)</span>' : '<span class="tag av">Provável: conferir</span>';
+  document.querySelector('#resCompat').innerHTML = `<div class="card"><h2 style="margin-bottom:6px">${esc(peca)} · ${esc(carro)} ${esc(ano)}</h2>
+  ${achou ? `<div class="aviso-ex" style="margin-bottom:8px">${esc(achou.desc)}. Exemplo de resultado: na versão final a IA pesquisa e mostra de onde tirou a informação.</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Serve também em</th><th>Anos</th><th>Certeza</th><th>Observação</th></tr></thead><tbody>${lista.map((x) => `<tr><td><b>${esc(x.m)}</b></td><td>${x.anos}</td><td>${tag(x.c)}</td><td>${esc(x.n)}</td></tr>`).join('')}</tbody></table></div>`
+  : `<div class="aviso-ex">Ainda não tenho essa peça na base de exemplo. Na versão final a IA pesquisa na hora e a resposta fica guardada pra próxima vez.</div>`}
+  <h3 style="margin-top:12px">No nosso pátio</h3>${patio.length ? patio.map((k) => `<div class="lin"><span><span class="placa">${k.placa}</span> ${esc(k.modelo)} ${k.ano}</span><span class="tag ok">Pode ter: confira no carro</span></div>`).join('') : '<div class="aviso-ex">Nenhum carro compatível cadastrado no pátio agora.</div>'}
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn s" href="https://www.google.com/search?q=${enc}" target="_blank" rel="noopener">Pesquisar no Google</a></div>
+  <div class="aviso-ex" style="margin-top:8px">⚠️ Antes de vender, confira sempre o código gravado na peça. Ano e versão mudam muita coisa.</div></div>`;
+  registra(`Consultou compatibilidade: ${peca} ${carro} ${ano}`);
+}
 T.atividade = () => { const pessoas = [...new Set(atividades.map((a) => a.quem))];
   return `<div class="topo"><div><h1>O que cada um fez</h1><div class="aviso-ex">Tudo que é lançado fica registrado com nome e horário. Ninguém consegue apagar.</div></div></div>
   <div class="grade">${pessoas.map((q) => `<div class="card kpi"><small>${esc(q)}</small><b>${atividades.filter((a) => a.quem === q && diasEntre(a.quando, HOJE) === 0).length}</b><div class="d">ações hoje</div></div>`).join('')}</div>
@@ -650,6 +684,7 @@ function render() {
     fotosProntas = (await Promise.all([...e.target.files].slice(0, 10).map(fundoBranco))).filter(Boolean);
     box.innerHTML = fotosProntas.map((u) => `<img src="${u}" alt="Foto com fundo branco" style="width:96px;height:96px;object-fit:contain;background:#fff;border:1px solid var(--lin);border-radius:10px">`).join('') + `<span class="aviso-ex" style="flex-basis:100%">${fotosProntas.length} foto(s) no fundo branco, 1200×1200. Nesta prévia a foto só é centralizada num quadrado branco. Na versão final a IA recorta a peça e tira o fundo de verdade.</span>`; });
   m.querySelector('#fAnu')?.addEventListener('submit', (e) => { e.preventDefault(); prepara(new FormData(e.target)); });
+  m.querySelector('#fCompat')?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target); buscaCompat(d.get('peca').trim(), d.get('carro').trim(), d.get('ano').trim()); });
   m.querySelector('#fLoja')?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target); for (const k of Object.keys(LOJA)) if (d.has(k)) LOJA[k] = k === 'garantia' ? num(d.get(k)) : d.get(k); toast('Dados da loja salvos'); });
   m.querySelectorAll('[data-ficha]').forEach((b) => b.onclick = () => fichaCli(+b.dataset.ficha));
   m.querySelector('#novoCli')?.addEventListener('click', () => cadastroCli(() => render()));
