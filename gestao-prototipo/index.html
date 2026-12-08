@@ -22,7 +22,7 @@ h1,h2,h3{font-family:"ID","Arial Black",sans-serif;font-style:italic;font-weight
 h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px}h3{font-size:17px}
 button,input,select{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
-nav{background:var(--pr);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+nav{background:var(--pr);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}nav>*{flex:none}
 nav img{width:120px;border-radius:12px;margin:0 0 14px 6px}
 nav button{display:flex;align-items:center;gap:10px;background:none;border:0;color:#d8d8d8;text-align:left;padding:11px 12px;border-radius:12px;cursor:pointer;font-family:"IB",system-ui;font-weight:800;font-size:15px;min-height:44px}
 nav button:hover{background:#222}nav button.on{background:var(--am);color:var(--pr)}
@@ -65,7 +65,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}#resPeca .lin{
 .cat{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
 .vazio{color:var(--mut);text-align:center;padding:24px}
 .toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;background:var(--pr);color:var(--am);padding:12px 20px;border-radius:999px;font-weight:700;z-index:10}
-@media(max-width:860px){.app{grid-template-columns:1fr}nav{position:fixed;bottom:0;top:auto;height:auto;width:100%;flex-direction:row;overflow-x:auto;padding:8px;z-index:5;gap:4px}
+@media(max-width:860px){.app{grid-template-columns:1fr}nav{position:fixed;bottom:0;top:auto;height:auto;overflow-y:visible;width:100%;flex-direction:row;overflow-x:auto;padding:8px;z-index:5;gap:4px}
 nav img,nav .perfil{display:none}nav button{flex:none;font-size:13px;padding:8px 12px}main{padding-bottom:110px}.trocaperfil{display:block!important}}
 .trocaperfil{display:none}
 @media(max-width:600px){.cat{grid-template-columns:100px minmax(0,1fr) 90px}
