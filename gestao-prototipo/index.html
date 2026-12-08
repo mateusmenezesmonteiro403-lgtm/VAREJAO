@@ -99,10 +99,26 @@ const abertoCli = (id) => aPrazo.filter((p) => p.cli === id && !p.pago);
 const diasEntre = (a, b) => Math.round((b - a) / 864e5);
 
 // ---------- dados de exemplo ----------
-const vendedores = [
-  { id: 1, nome: 'Claudenir', cpf: '***.***.***-01', comissao: 0 },
-  { id: 2, nome: 'Mateus', cpf: '***.***.***-02', comissao: 3 },
-  { id: 3, nome: 'João (balcão)', cpf: '***.***.***-03', comissao: 3 },
+const FUNCOES = ['Dono', 'Gerente', 'Vendedor', 'Financeiro / caixa', 'Desmontador', 'Mecânico', 'Motorista', 'Auxiliar de pátio'];
+const VENDEM = ['Dono', 'Gerente', 'Vendedor'];
+const vendedores = [ // todos os funcionários (o nome ficou "vendedores" no código)
+  { id: 1, nome: 'Claudenir', cpf: '***.***.***-01', funcao: 'Dono', salario: 0, comissao: 0, tel: '(38) 99956-9604', admissao: new Date(2021, 0, 4), pix: '—', ativo: true },
+  { id: 2, nome: 'Mateus', cpf: '***.***.***-02', funcao: 'Gerente', salario: 2500, comissao: 2, tel: '(38) 9 9xxx-0002', admissao: new Date(2022, 2, 1), pix: 'celular', ativo: true },
+  { id: 3, nome: 'João (balcão)', cpf: '***.***.***-03', funcao: 'Vendedor', salario: 1700, comissao: 3, tel: '(38) 9 9xxx-0003', admissao: new Date(2024, 5, 10), pix: 'CPF', ativo: true },
+  { id: 4, nome: 'Carlos', cpf: '***.***.***-04', funcao: 'Desmontador', salario: 1900, comissao: 0, tel: '(38) 9 9xxx-0004', admissao: new Date(2023, 8, 15), pix: 'CPF', ativo: true },
+];
+let pagamentos = [
+  { func: 2, data: dia(-5), ref: '11/2026', salario: 2500, comissao: 96, extra: 0, forma: 'Pix' },
+  { func: 3, data: dia(-5), ref: '11/2026', salario: 1700, comissao: 105, extra: -200, forma: 'Pix' },
+  { func: 4, data: dia(-5), ref: '11/2026', salario: 1900, comissao: 0, extra: 0, forma: 'Dinheiro' },
+];
+const LOJA = { razao: 'RAZÃO SOCIAL DA EMPRESA (conferir no Cartão CNPJ)', fantasia: 'VAREJÃO PEÇAS USADAS', cnpj: '42.144.194/0001-49', ie: 'Inscrição estadual: (preencher)', endereco: 'Av. Castelo Branco, S/N - De Lourdes', cidade: 'Unaí-MG', cep: 'CEP (preencher)', tel: '(38) 99956-9604', insta: '@varejao_pecas_usadas', garantia: 90 };
+let contas = [
+  { id: 1, desc: 'Energia elétrica (Cemig)', cat: 'Contas fixas', valor: 690, venc: dia(4), paga: null },
+  { id: 2, desc: 'Aluguel do galpão', cat: 'Contas fixas', valor: 2500, venc: dia(2), paga: null },
+  { id: 3, desc: 'Boleto leilão Onix (2/3)', cat: 'Compra de carros', valor: 4100, venc: dia(-1), paga: null },
+  { id: 4, desc: 'Internet', cat: 'Contas fixas', valor: 120, venc: dia(12), paga: null },
+  { id: 5, desc: 'Contador', cat: 'Contas fixas', valor: 450, venc: dia(10), paga: null },
 ];
 const carros = [
   { placa: 'HMX-4B21', modelo: 'Honda Civic LXS', ano: 2008, origem: 'Leilão Detran-MG', compra: 6800, despesas: 650, entrada: dia(-75) },
@@ -144,7 +160,7 @@ let saidas = [
   { data: dia(-20), desc: 'Energia elétrica', cat: 'Contas fixas', valor: 640 },
   { data: dia(-15), desc: 'Guincho Onix', cat: 'Frete e guincho', valor: 450 },
   { data: dia(-9), desc: 'Combustível caminhonete', cat: 'Combustível', valor: 520 },
-  { data: dia(-5), desc: 'Salários', cat: 'Funcionários', valor: 4200 },
+  { data: dia(-5), desc: 'Salários 11/2026', cat: 'Funcionários', valor: 6101 },
   { data: dia(-4), desc: 'Desengripante e estopa', cat: 'Insumos', valor: 186 },
 ];
 const usuarios = [
@@ -153,11 +169,11 @@ const usuarios = [
 
 // ---------- perfis ----------
 const PERFIS = {
-  Chefe: ['inicio', 'venda', 'clientes', 'carros', 'prazo', 'caixa', 'vendedores', 'ia', 'equipe'],
-  Financeiro: ['inicio', 'venda', 'clientes', 'carros', 'prazo', 'caixa', 'ia'],
+  Chefe: ['inicio', 'venda', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia', 'equipe', 'loja'],
+  Financeiro: ['inicio', 'venda', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
   Vendedor: ['inicio', 'venda', 'clientes', 'carros', 'meu'],
 };
-const TELAS = { inicio: 'Início', venda: 'Nova venda', clientes: 'Clientes', carros: 'Carros', prazo: 'A prazo', caixa: 'Caixa', vendedores: 'Vendedores', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas' };
+const TELAS = { inicio: 'Início', venda: 'Nova venda', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas' };
 let confirmaLimite = false;
 let perfil = 'Chefe', tela = 'inicio', placaAberta = null, euVendedor = 3;
 
@@ -165,6 +181,7 @@ const recebidoDaVenda = (v) => v.forma === 'A prazo' ? (aPrazo.find((p) => p.ven
 const vendidoCarro = (pl) => vendas.filter((v) => v.placa === pl).reduce((s, v) => s + v.valor, 0);
 const custoCarro = (c) => c.compra + c.despesas;
 const pendentes = () => aPrazo.filter((p) => !p.pago);
+const contasHoje = () => contas.filter((c) => !c.paga && diasEntre(HOJE, c.venc) <= 2);
 const paraCobrar = () => pendentes().filter((p) => diasEntre(HOJE, p.venc) <= 0);
 const entradas = () => [
   ...vendas.filter((v) => v.forma !== 'A prazo').map((v) => ({ data: v.data, desc: `${v.peca} (${v.placa})`, forma: v.forma, valor: v.valor })),
@@ -177,7 +194,7 @@ function toast(t) { const d = document.createElement('div'); d.className = 'toas
 function menu() {
   const m = document.getElementById('menu');
   m.innerHTML = `<img src="logo.webp" alt="Varejão Peças Usadas">` +
-    PERFIS[perfil].map((k) => `<button data-t="${k}" class="${k === tela ? 'on' : ''}">${TELAS[k]}${k === 'prazo' && paraCobrar().length ? `<span class="bolha">${paraCobrar().length}</span>` : ''}</button>`).join('') +
+    PERFIS[perfil].map((k) => `<button data-t="${k}" class="${k === tela ? 'on' : ''}">${TELAS[k]}${k === 'prazo' && paraCobrar().length ? `<span class="bolha">${paraCobrar().length}</span>` : ''}${k === 'pagar' && contasHoje().length ? `<span class="bolha">${contasHoje().length}</span>` : ''}</button>`).join('') +
     `<div class="perfil">Entrou como (simulação)<select id="perfil">${Object.keys(PERFIS).map((p) => `<option ${p === perfil ? 'selected' : ''}>${p}</option>`).join('')}</select></div>`;
   m.querySelectorAll('button[data-t]').forEach((b) => b.onclick = () => { tela = b.dataset.t; placaAberta = null; render(); });
   m.querySelector('#perfil').onchange = (e) => trocaPerfil(e.target.value);
@@ -194,6 +211,7 @@ T.inicio = () => {
   const cob = paraCobrar();
   return `<div class="topo"><div><h1>Bom dia${perfil === 'Vendedor' ? ', João' : ''}!</h1><div class="aviso-ex">Hoje é ${fmtD(HOJE)} · dados de exemplo pra testar</div></div><button class="btn" data-ir="venda">+ Nova venda</button></div>
   ${fin && cob.length ? `<div class="alerta"><span>🔔 <b>${cob.length} nota${cob.length > 1 ? 's' : ''} a prazo pra cobrar hoje</b> (${cob.map((c) => esc(c.cliente)).join(', ')})</span><button class="btn p" data-ir="prazo">Ver e cobrar</button></div>` : ''}
+  ${fin && contasHoje().length ? `<div class="alerta"><span>💸 <b>${contasHoje().length} conta${contasHoje().length > 1 ? 's' : ''} a pagar vencendo</b> (${contasHoje().map((c) => esc(c.desc)).join(', ')})</span><button class="btn p" data-ir="pagar">Ver contas</button></div>` : ''}
   <div class="grade">
     <div class="card kpi"><small>Vendido nos últimos 30 dias</small><b>${R(mes.reduce((s, v) => s + v.valor, 0))}</b><div class="d">${mes.length} vendas</div></div>
     ${fin ? `<div class="card kpi"><small>Entrou no caixa (30 dias)</small><b style="color:var(--ok)">${R(ent30)}</b></div>
@@ -235,10 +253,11 @@ T.venda = () => `<div class="topo"><h1>Nova venda</h1></div>
   <form class="card f" id="fVenda">
     <label>Peça<input name="peca" required placeholder="Ex.: farol esquerdo"></label>
     <label>Saiu do carro (placa)<select name="placa" required>${carros.map((c) => `<option value="${c.placa}">${c.placa} · ${esc(c.modelo)}</option>`).join('')}</select></label>
-    <label>Vendedor que atendeu<select name="vend">${vendedores.map((v) => `<option value="${v.id}" ${perfil === 'Vendedor' && v.id === euVendedor ? 'selected' : ''}>${esc(v.nome)}</option>`).join('')}</select></label>
+    <label>Vendedor que atendeu<select name="vend">${vendedores.filter((v) => v.ativo && VENDEM.includes(v.funcao)).map((v) => `<option value="${v.id}" ${perfil === 'Vendedor' && v.id === euVendedor ? 'selected' : ''}>${esc(v.nome)}</option>`).join('')}</select></label>
     <label>Cliente cadastrado<select name="cli" id="selCli"><option value="">— Cliente sem cadastro (só à vista) —</option>${clientes.map((c) => `<option value="${c.id}">${esc(c.nome)} · ${esc(c.doc)}</option>`).join('')}</select></label>
     <label id="lAvulso">Nome do cliente (sem cadastro)<input name="avulso" placeholder="Opcional"></label>
     <div id="infoCli" class="aviso-ex" style="grid-column:1/-1"></div>
+    <label>Etiqueta Detran (rastreabilidade)<input name="etq" placeholder="Nº da etiqueta da peça"></label>
     <label>Valor (R$)<input name="valor" required inputmode="decimal" placeholder="0,00"></label>
     <label>Forma de pagamento<select name="forma" id="forma"><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito à vista</option><option>Crédito parcelado</option><option>A prazo</option></select></label>
     <label id="lParc" hidden>Parcelas<select name="parc">${[2, 3, 4, 5, 6, 8, 10, 12].map((n) => `<option>${n}</option>`).join('')}</select></label>
@@ -316,11 +335,77 @@ T.caixa = () => {
 
 function balancoVend(id) { const vs = vendas.filter((v) => v.vend === id && diasEntre(v.data, HOJE) <= 30), tot = vs.reduce((s, v) => s + v.valor, 0), ve = vendedores.find((x) => x.id === id); return { vs, tot, com: tot * ve.comissao / 100, ve }; }
 T.vendedores = () => {
-  const lista = vendedores.map((v) => balancoVend(v.id)).sort((a, b) => b.tot - a.tot), max = Math.max(...lista.map((l) => l.tot), 1);
-  return `<div class="topo"><div><h1>Vendedores</h1><div class="aviso-ex">Últimos 30 dias</div></div><button class="btn" id="novoVend">+ Cadastrar vendedor</button></div>
-  <div class="card scroll"><table class="stack"><thead><tr><th>#</th><th>Vendedor</th><th>Vendas</th><th style="width:30%">Total vendido</th><th class="n">Comissão</th><th></th></tr></thead><tbody>
-  ${lista.map((l, i) => `<tr><td><b>${i + 1}º</b></td><td><b>${esc(l.ve.nome)}</b><div class="aviso-ex">CPF ${esc(l.ve.cpf)} · ${l.ve.comissao}%</div></td><td>${l.vs.length}</td><td><div class="barra"><i style="width:${l.tot / max * 100}%"></i></div><span class="aviso-ex">${R(l.tot)}</span></td><td class="n">${R(l.com)}</td><td class="n"><button class="btn s" data-notavend="${l.ve.id}">Nota do vendedor</button></td></tr>`).join('')}</tbody></table></div>`;
+  const ativos = vendedores.filter((v) => v.ativo), folha = ativos.reduce((s, v) => s + v.salario, 0), coms = ativos.reduce((s, v) => s + balancoVend(v.id).com, 0);
+  const pagoMes = pagamentos.filter((p) => diasEntre(p.data, HOJE) <= 30).reduce((s, p) => s + p.salario + p.comissao + p.extra, 0);
+  const rank = ativos.filter((v) => VENDEM.includes(v.funcao)).map((v) => balancoVend(v.id)).sort((a, b) => b.tot - a.tot), max = Math.max(...rank.map((l) => l.tot), 1);
+  const podeEditar = perfil === 'Chefe';
+  return `<div class="topo"><div><h1>Funcionários</h1><div class="aviso-ex">Cadastro, salário, comissão e pagamentos</div></div>${podeEditar ? '<button class="btn" id="novoVend">+ Cadastrar funcionário</button>' : ''}</div>
+  <div class="grade"><div class="card kpi"><small>Folha mensal (salários)</small><b>${R(folha)}</b><div class="d">${ativos.length} funcionários ativos</div></div>
+  <div class="card kpi"><small>Comissões dos últimos 30 dias</small><b>${R(coms)}</b></div><div class="card kpi"><small>Pago nos últimos 30 dias</small><b>${R(pagoMes)}</b></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Funcionário</th><th>Função</th><th>Telefone</th><th class="n">Salário</th><th class="n">Comissão</th><th></th></tr></thead><tbody>
+  ${vendedores.map((v) => `<tr style="${v.ativo ? '' : 'opacity:.5'}"><td><b>${esc(v.nome)}</b><div class="aviso-ex">CPF ${esc(v.cpf)} · desde ${fmtD(v.admissao)}${v.ativo ? '' : ' · desligado'}</div></td><td><span class="tag cinza">${esc(v.funcao)}</span></td><td>${esc(v.tel)}</td><td class="n">${R(v.salario)}</td><td class="n">${v.comissao ? v.comissao + '%' : '—'}</td>
+  <td class="n"><button class="btn s" data-ffunc="${v.id}">Ficha</button> ${podeEditar && v.ativo && v.salario + v.comissao > 0 ? `<button class="btn" data-pagar="${v.id}">Pagar</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card scroll"><h2 style="margin-bottom:8px">Ranking de vendas (30 dias)</h2><table class="stack"><thead><tr><th>#</th><th>Vendedor</th><th>Vendas</th><th style="width:30%">Total vendido</th><th class="n">Comissão</th><th></th></tr></thead><tbody>
+  ${rank.map((l, i) => `<tr><td><b>${i + 1}º</b></td><td><b>${esc(l.ve.nome)}</b></td><td>${l.vs.length}</td><td><div class="barra"><i style="width:${l.tot / max * 100}%"></i></div><span class="aviso-ex">${R(l.tot)}</span></td><td class="n">${R(l.com)}</td><td class="n"><button class="btn s" data-notavend="${l.ve.id}">Nota do vendedor</button></td></tr>`).join('')}</tbody></table></div>`;
 };
+function fichaFunc(id) {
+  const v = vendedores.find((x) => x.id === id), ps = pagamentos.filter((p) => p.func === id), b = balancoVend(id);
+  const c = modal(`<h2>${esc(v.nome)}</h2><div class="aviso-ex">${esc(v.funcao)} · ${v.ativo ? 'ativo' : 'desligado'}</div>
+  <div class="lin"><span>CPF</span>${esc(v.cpf)}</div><div class="lin"><span>Telefone</span>${esc(v.tel)}</div><div class="lin"><span>Admissão</span>${fmtD(v.admissao)}</div>
+  <div class="lin"><span>Salário</span>${R(v.salario)}</div><div class="lin"><span>Comissão</span>${v.comissao}%</div><div class="lin"><span>Chave Pix</span>${esc(v.pix)}</div>
+  ${VENDEM.includes(v.funcao) ? `<div class="lin"><span>Vendeu (30 dias)</span><b>${R(b.tot)}</b> · comissão ${R(b.com)}</div>` : ''}
+  <h3>Pagamentos recebidos</h3>${ps.map((p) => `<div class="lin"><span>${fmtD(p.data)} · ref. ${esc(p.ref)} · ${esc(p.forma)}</span><b>${R(p.salario + p.comissao + p.extra)}</b></div>`).join('') || '<div class="aviso-ex">Nenhum ainda</div>'}
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${perfil === 'Chefe' && v.ativo ? '<button class="btn s" id="deslig">Desligar funcionário</button>' : ''}<button class="btn s" data-fechar>Fechar</button></div>`);
+  c.querySelector('#deslig')?.addEventListener('click', () => { v.ativo = false; c.innerHTML = ''; render(); toast('Funcionário desligado (o histórico fica guardado)'); });
+}
+function pagarFunc(id) {
+  const v = vendedores.find((x) => x.id === id), com = Math.round(balancoVend(id).com), ref = `${String(HOJE.getMonth() + 1).padStart(2, '0')}/${HOJE.getFullYear()}`;
+  const c = modal(`<h2>Pagar ${esc(v.nome)}</h2><form class="f" id="fPag">
+    <label>Mês de referência<input name="ref" value="${ref}"></label><label>Salário (R$)<input name="sal" inputmode="decimal" value="${v.salario}"></label>
+    <label>Comissão (R$)<input name="com" inputmode="decimal" value="${com}"></label><label>Extra ou desconto (R$)<input name="extra" inputmode="decimal" value="0" placeholder="vale = negativo"></label>
+    <label>Forma<select name="forma"><option>Pix</option><option>Dinheiro</option><option>Transferência</option></select></label>
+    <div id="totPag" style="grid-column:1/-1;font-weight:800"></div><button class="btn p" type="submit">Registrar pagamento</button></form><button class="btn s" data-fechar>Cancelar</button>`);
+  const f = c.querySelector('#fPag'), val = (n) => { const x = String(f[n].value).trim(); return (x.startsWith('-') ? -1 : 1) * num(x.replace('-', '')); };
+  const tot = () => c.querySelector('#totPag').textContent = `Total a pagar: ${R(val('sal') + val('com') + val('extra'))}`; f.oninput = tot; tot();
+  f.onsubmit = (e) => { e.preventDefault(); const p = { func: id, data: new Date(HOJE), ref: f.ref.value, salario: val('sal'), comissao: val('com'), extra: val('extra'), forma: f.forma.value };
+    pagamentos.push(p); saidas.push({ data: new Date(HOJE), desc: `Pagamento ${v.nome} (${p.ref})`, cat: 'Funcionários', valor: p.salario + p.comissao + p.extra }); c.innerHTML = ''; render(); toast('Pagamento registrado e lançado no caixa'); };
+}
+function cadastroFunc() {
+  const c = modal(`<h2>Cadastrar funcionário</h2><form class="f" id="fFunc">
+    <label>Nome completo<input name="nome" required></label><label>CPF<input name="cpf" required inputmode="numeric" placeholder="000.000.000-00"></label>
+    <label>Telefone<input name="tel" required inputmode="tel"></label><label>Função<select name="funcao" id="fFuncao">${FUNCOES.map((x) => `<option ${x === 'Vendedor' ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+    <label>Salário mensal (R$)<input name="sal" inputmode="decimal" required></label><label id="lCom">Comissão sobre vendas (%)<input name="com" inputmode="decimal" value="3"></label>
+    <label>Data de admissão<input type="date" name="adm" value="${iso(HOJE)}"></label><label>Chave Pix pra pagamento<input name="pix" placeholder="CPF, celular ou e-mail"></label>
+    <div id="erroFunc" style="grid-column:1/-1;color:var(--ruim);font-weight:700"></div><button class="btn p" type="submit">Salvar funcionário</button></form><button class="btn s" data-fechar>Cancelar</button>`);
+  const f = c.querySelector('#fFunc'), fn = c.querySelector('#fFuncao'), ajusta = () => c.querySelector('#lCom').hidden = !VENDEM.includes(fn.value); fn.onchange = ajusta; ajusta();
+  f.onsubmit = (e) => { e.preventDefault(); const d = new FormData(f), err = [];
+    if (!String(d.get('nome')).trim()) err.push('Falta o nome.'); if (!cpfOk(d.get('cpf'))) err.push('CPF inválido: confira os números.'); if (!String(d.get('tel')).trim()) err.push('Falta o telefone.');
+    if (err.length) { c.querySelector('#erroFunc').innerHTML = err.map(esc).join('<br>'); return; }
+    const [y, mo, da] = String(d.get('adm')).split('-').map(Number);
+    vendedores.push({ id: vendedores.length + 1, nome: d.get('nome').trim(), cpf: fmtDoc(d.get('cpf')), funcao: d.get('funcao'), salario: num(d.get('sal')), comissao: VENDEM.includes(d.get('funcao')) ? num(d.get('com')) : 0, tel: d.get('tel'), admissao: new Date(y, mo - 1, da), pix: d.get('pix') || '—', ativo: true });
+    c.innerHTML = ''; render(); toast('Funcionário cadastrado'); };
+}
+
+// ---- contas a pagar
+T.pagar = () => {
+  const cs = [...contas].sort((a, b) => (!!a.paga - !!b.paga) || a.venc - b.venc), aberto = contas.filter((c) => !c.paga).reduce((s, c) => s + c.valor, 0);
+  return `<div class="topo"><div><h1>Contas a pagar</h1><div class="aviso-ex">Avisa 2 dias antes do vencimento.</div></div><button class="btn" id="novaConta">+ Lançar conta</button></div>
+  <div class="grade"><div class="card kpi"><small>Em aberto</small><b>${R(aberto)}</b><div class="d">${contas.filter((c) => !c.paga).length} contas</div></div>
+  <div class="card kpi"><small>Vence nos próximos 7 dias</small><b>${R(contas.filter((c) => !c.paga && diasEntre(HOJE, c.venc) <= 7).reduce((s, c) => s + c.valor, 0))}</b></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Conta</th><th>Categoria</th><th>Vencimento</th><th>Situação</th><th class="n">Valor</th><th></th></tr></thead><tbody>
+  ${cs.map((c) => { const d = diasEntre(HOJE, c.venc), sit = c.paga ? `<span class="tag ok">Paga ${fmtD(c.paga.data)} · ${esc(c.paga.forma)}</span>` : d < 0 ? `<span class="tag ruim">Atrasada ${-d} dia${d < -1 ? 's' : ''}</span>` : d === 0 ? '<span class="tag ruim">Vence hoje</span>' : `<span class="tag av">Vence em ${d} dia${d > 1 ? 's' : ''}</span>`;
+    return `<tr><td><b>${esc(c.desc)}</b></td><td>${esc(c.cat)}</td><td>${fmtD(c.venc)}</td><td>${sit}</td><td class="n">${R(c.valor)}</td><td class="n">${c.paga ? '' : `<button class="btn" data-pconta="${c.id}">Pagar</button>`}</td></tr>`; }).join('')}</tbody></table></div>`;
+};
+
+// ---- dados da loja
+T.loja = () => `<div class="topo"><div><h1>Dados da loja</h1><div class="aviso-ex">Saem no cabeçalho de toda nota impressa. Confira no Cartão CNPJ.</div></div></div>
+  <form class="card f" id="fLoja">
+    <label>Razão social (nome empresarial)<input name="razao" value="${esc(LOJA.razao)}"></label><label>Nome fantasia<input name="fantasia" value="${esc(LOJA.fantasia)}"></label>
+    <label>CNPJ<input name="cnpj" value="${esc(LOJA.cnpj)}"></label><label>Inscrição estadual<input name="ie" value="${esc(LOJA.ie)}"></label>
+    <label>Endereço<input name="endereco" value="${esc(LOJA.endereco)}"></label><label>Cidade<input name="cidade" value="${esc(LOJA.cidade)}"></label><label>CEP<input name="cep" value="${esc(LOJA.cep)}"></label>
+    <label>Telefone / WhatsApp<input name="tel" value="${esc(LOJA.tel)}"></label><label>Instagram<input name="insta" value="${esc(LOJA.insta)}"></label><label>Garantia (dias)<input name="garantia" inputmode="numeric" value="${LOJA.garantia}"></label>
+    <button class="btn p" type="submit">Salvar dados</button></form>`;
+
 T.meu = () => { const b = balancoVend(euVendedor);
   return `<div class="topo"><div><h1>Minhas vendas</h1><div class="aviso-ex">${esc(b.ve.nome)} · últimos 30 dias</div></div><button class="btn s" data-notavend="${euVendedor}">Minha nota</button></div>
   <div class="grade"><div class="card kpi"><small>Vendi</small><b>${R(b.tot)}</b></div><div class="card kpi"><small>Vendas</small><b>${b.vs.length}</b></div><div class="card kpi"><small>Minha comissão</small><b>${R(b.com)}</b></div></div>
@@ -341,6 +426,8 @@ T.ia = () => {
     ${parados.map((c) => `<li>🚗 <b>${c.placa} (${esc(c.modelo)})</b> está há ${diasEntre(c.entrada, HOJE)} dias no pátio e ainda faltam ${R(custoCarro(c) - vendidoCarro(c.placa))} pra se pagar. Sugestão: anunciar as peças grandes dele no Mercado Livre e no Instagram.</li>`).join('')}
     <li>💰 <b>${melhor.c.placa} (${esc(melhor.c.modelo)})</b> foi o carro que mais deu lucro: ${R(melhor.l)}. Vale procurar esse modelo nos próximos leilões.</li>
     <li>🔧 O que mais vende é <b>${tipoTop[0]}</b> (${R(tipoTop[1])}). Peça desse tipo merece foto boa e destaque no balcão.</li>
+    <li>👷 Folha de pagamento: ${R(vendedores.filter((v) => v.ativo).reduce((s, v) => s + v.salario, 0))} por mês. Vendas dos últimos 30 dias: ${R(vendas.filter((v) => diasEntre(v.data, HOJE) <= 30).reduce((s, v) => s + v.valor, 0))}.</li>
+    <li>💸 Contas a pagar em aberto: ${R(contas.filter((c) => !c.paga).reduce((s, c) => s + c.valor, 0))}${contas.some((c) => !c.paga && diasEntre(HOJE, c.venc) < 0) ? ', com conta atrasada (juros!)' : ''}.</li>
     <li>🏆 Vendedor do mês: <b>${esc(top.ve.nome)}</b>, com ${R(top.tot)} em ${top.vs.length} venda${top.vs.length === 1 ? '' : 's'}.</li>
     <li>📄 Tem ${R(pendentes().reduce((s, p) => s + p.valor, 0))} pra receber a prazo, ${paraCobrar().length ? `e ${paraCobrar().length} nota(s) já pra cobrar` : 'nenhuma vencida'}.</li>
   </ul></div>
@@ -354,14 +441,42 @@ T.equipe = () => `<div class="topo"><div><h1>Equipe e acessos</h1><div class="av
 
 // ---------- modais ----------
 function modal(html) { const c = document.getElementById('camada'); c.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><div class="card">${html}</div></div>`; const fechar = () => c.innerHTML = ''; c.querySelector('.modal').onclick = (e) => { if (e.target.classList.contains('modal') || e.target.closest('[data-fechar]')) fechar(); }; c.querySelector('input,select,button')?.focus(); return c; }
+function extenso(v) {
+  const u = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+  const d = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+  const c = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+  const ate999 = (n) => { if (n === 100) return 'cem'; const p = []; if (n >= 100) { p.push(c[Math.floor(n / 100)]); n %= 100; } if (n >= 20) { p.push(d[Math.floor(n / 10)]); n %= 10; } if (n > 0) p.push(u[n]); return p.join(' e '); };
+  const inteiro = (n) => { if (n === 0) return 'zero'; const mi = Math.floor(n / 1e6), mil = Math.floor(n % 1e6 / 1000), r = n % 1000, p = [];
+    if (mi) p.push(mi === 1 ? 'um milhão' : ate999(mi) + ' milhões'); if (mil) p.push(mil === 1 ? 'mil' : ate999(mil) + ' mil'); if (r) p.push(ate999(r));
+    return p.length > 1 && (r < 100 || r % 100 === 0) && r ? p.slice(0, -1).join(' ') + ' e ' + p.at(-1) : p.join(' '); };
+  const re = Math.floor(v), ce = Math.round((v - re) * 100); let t = re ? `${inteiro(re)} ${re === 1 ? 'real' : 'reais'}` : '';
+  if (re >= 1e6 && re % 1e6 === 0) t = t.replace(/ (reais)$/, ' de reais');
+  if (ce) t += `${re ? ' e ' : ''}${inteiro(ce)} centavo${ce === 1 ? '' : 's'}`; return t || 'zero real';
+}
+function viaNota(v, p, cli, via) {
+  const ve = vendedores.find((x) => x.id === v.vend), carro = carros.find((x) => x.placa === v.placa), fimGar = new Date(v.data); fimGar.setDate(fimGar.getDate() + LOJA.garantia);
+  const L = LOJA;
+  return `<div class="nota"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="font-size:16px">${esc(L.fantasia)}</b><span style="font-size:11px;font-weight:700">${via}</span></div>
+  <span style="font-size:12px">${esc(L.razao)}<br>CNPJ ${esc(L.cnpj)} · ${esc(L.ie)}<br>${esc(L.endereco)} · ${esc(L.cidade)} · ${esc(L.cep)}<br>Tel./WhatsApp ${esc(L.tel)} · ${esc(L.insta)}</span><hr>
+  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>PEDIDO DE VENDA Nº ${String(v.id).padStart(6, '0')}</b><span>${fmtD(v.data)}</span></div>
+  <span style="font-size:11px;font-weight:700">DOCUMENTO SEM VALOR FISCAL</span>
+  <span><b>Cliente:</b> ${esc(v.cliente)}${cli ? `<br>${cli.tipo === 'PJ' ? 'CNPJ' : 'CPF'} ${esc(cli.doc)} · Tel. ${esc(cli.tel)}<br>${esc(cli.endereco)} · ${esc(cli.cidade)}` : ''}</span>
+  <span><b>Vendedor:</b> ${esc(ve.nome)}</span>
+  <table style="font-size:12px"><thead><tr><th>Cód.</th><th>Descrição</th><th class="n">Qtd</th><th class="n">Total</th></tr></thead><tbody>
+  <tr><td>${String(v.id).padStart(5, '0')}</td><td>${esc(v.peca)} (usada)<br><span style="color:#555">Veículo de origem: ${esc(carro?.modelo || '')} ${carro?.ano || ''} · placa ${esc(v.placa)}${v.etq ? `<br>Etiqueta Detran: ${esc(v.etq)}` : ''}</span></td><td class="n">1</td><td class="n">${R(v.valor)}</td></tr></tbody></table>
+  <div style="display:flex;justify-content:space-between"><b>TOTAL</b><b>${R(v.valor)}</b></div>
+  <span><b>Pagamento:</b> ${esc(v.forma)}${p ? ` · vencimento ${fmtD(p.venc)}` : ''}</span>
+  <span style="font-size:11px"><b>Garantia:</b> ${L.garantia} dias, de ${fmtD(v.data)} até ${fmtD(fimGar)}, contra defeito de funcionamento. Não cobre mau uso, instalação incorreta ou peça violada. Para acionar, apresente este pedido. Peça usada, vendida no estado.</span>
+  ${p ? `<hr><b style="text-align:center">NOTA PROMISSÓRIA Nº ${String(p.id).padStart(4, '0')} · Vencimento: ${fmtD(p.venc)} · ${R(p.valor)}</b>
+  <span style="font-size:12px">No dia ${fmtD(p.venc)}, pagarei por esta única via de NOTA PROMISSÓRIA a ${esc(L.razao)}, CNPJ ${esc(L.cnpj)}, ou à sua ordem, a quantia de ${R(p.valor)} (${extenso(p.valor)}), em moeda corrente, pagável em ${esc(L.cidade)}.</span>
+  <span style="font-size:12px"><b>Emitente:</b> ${esc(cli?.nome || v.cliente)} · ${cli ? `${cli.tipo === 'PJ' ? 'CNPJ' : 'CPF'} ${esc(cli.doc)}` : ''}<br>Endereço: ${esc(cli?.endereco || '')} · ${esc(cli?.cidade || '')}<br>Emitida em ${esc(L.cidade)}, ${fmtD(v.data)}.</span>
+  <div class="ass">Assinatura do emitente (cliente)</div>` : '<div class="ass">Assinatura do cliente</div>'}</div>`;
+}
 function notaVenda(id) {
-  const v = vendas.find((x) => x.id === id), p = aPrazo.find((x) => x.venda === id), ve = vendedores.find((x) => x.id === v.vend);
-  modal(`<h2>Nota de venda nº ${String(id).padStart(5, '0')}</h2><div class="nota"><b>VAREJÃO PEÇAS USADAS</b><span>Av. Castelo Branco - De Lourdes, Unaí-MG · (38) 99956-9604</span><hr>
-  <span>Cliente: <b>${esc(v.cliente)}</b>${p?.cli ? ` · ${esc(clientes.find((x) => x.id === p.cli).doc)} · ${esc(clientes.find((x) => x.id === p.cli).tel)}` : ''}</span><span>Peça: ${esc(v.peca)} · do carro ${v.placa}</span><span>Vendedor: ${esc(ve.nome)} · Data: ${fmtD(v.data)}</span>
-  <span>Valor: <b>${R(v.valor)}</b> · Pagamento: ${esc(v.forma)}${p ? ` · Vencimento: <b>${fmtD(p.venc)}</b>` : ''}</span><span>Garantia de 90 dias.</span>
-  ${p ? '<div class="ass">Assinatura do cliente</div>' : ''}</div>
+  const v = vendas.find((x) => x.id === id), p = aPrazo.find((x) => x.venda === id), cli = clientes.find((x) => x.id === (p?.cli ?? v.cli));
+  modal(`<h2>Pedido de venda nº ${String(id).padStart(6, '0')}</h2>${viaNota(v, p, cli, 'VIA DO CLIENTE')}${viaNota(v, p, cli, 'VIA DA LOJA')}
   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="imp">Imprimir (2 vias)</button><button class="btn s" data-fechar>Fechar</button></div>
-  <div class="aviso-ex">Nesta prévia o botão não imprime. Na versão final ele imprime a via do cliente e a via da loja.</div>`).querySelector('#imp').onclick = () => toast('Na versão final: imprime 2 vias');
+  <div class="aviso-ex">Nesta prévia o botão não imprime. Na versão final ele imprime as 2 vias em A4 ou na impressora térmica do balcão.</div>`).querySelector('#imp').onclick = () => toast('Na versão final: imprime 2 vias');
 }
 function notaVend(id) {
   const b = balancoVend(id);
@@ -398,8 +513,15 @@ function render() {
     (d) => { carros.unshift({ placa: d.get('placa').toUpperCase(), modelo: d.get('modelo'), ano: d.get('ano'), origem: d.get('origem') || '—', compra: num(d.get('compra')), despesas: num(d.get('desp')), entrada: new Date(HOJE) }); saidas.push({ data: new Date(HOJE), desc: `Compra ${d.get('modelo')}`, cat: 'Compra de carros', valor: num(d.get('compra')) }); toast('Carro lançado'); }));
   m.querySelector('#novaSaida')?.addEventListener('click', () => formSimples('Lançar saída', `<label>Descrição<input name="desc" required placeholder="Ex.: conta de luz"></label><label>Categoria<select name="cat">${['Insumos', 'Contas fixas', 'Funcionários', 'Combustível', 'Frete e guincho', 'Compra de carros', 'Outros'].map((c) => `<option>${c}</option>`).join('')}</select></label><label>Valor (R$)<input name="valor" inputmode="decimal" required></label>`,
     (d) => { saidas.push({ data: new Date(HOJE), desc: d.get('desc'), cat: d.get('cat'), valor: num(d.get('valor')) }); toast('Saída lançada'); }));
-  m.querySelector('#novoVend')?.addEventListener('click', () => formSimples('Cadastrar vendedor', `<label>Nome<input name="nome" required></label><label>CPF<input name="cpf" inputmode="numeric" required></label><label>Comissão (%)<input name="com" inputmode="decimal" value="3"></label>`,
-    (d) => { vendedores.push({ id: vendedores.length + 1, nome: d.get('nome'), cpf: d.get('cpf'), comissao: num(d.get('com')) }); toast('Vendedor cadastrado'); }));
+  m.querySelector('#novoVend')?.addEventListener('click', cadastroFunc);
+  m.querySelectorAll('[data-ffunc]').forEach((b) => b.onclick = () => fichaFunc(+b.dataset.ffunc));
+  m.querySelectorAll('[data-pagar]').forEach((b) => b.onclick = () => pagarFunc(+b.dataset.pagar));
+  m.querySelector('#novaConta')?.addEventListener('click', () => formSimples('Lançar conta a pagar', `<label>Descrição<input name="desc" required placeholder="Ex.: boleto do leilão"></label><label>Categoria<select name="cat">${['Contas fixas', 'Compra de carros', 'Insumos', 'Combustível', 'Frete e guincho', 'Impostos', 'Outros'].map((c) => `<option>${c}</option>`).join('')}</select></label><label>Valor (R$)<input name="valor" inputmode="decimal" required></label><label>Vencimento<input type="date" name="venc" required value="${iso(dia(7))}"></label>`,
+    (d) => { const [y, mo, da] = String(d.get('venc')).split('-').map(Number); contas.push({ id: contas.length + 1, desc: d.get('desc'), cat: d.get('cat'), valor: num(d.get('valor')), venc: new Date(y, mo - 1, da), paga: null }); toast('Conta lançada'); }));
+  m.querySelectorAll('[data-pconta]').forEach((b) => b.onclick = () => { const ct = contas.find((x) => x.id === +b.dataset.pconta);
+    const c = modal(`<h2>Pagar: ${esc(ct.desc)}</h2><p>Valor: <b>${R(ct.valor)}</b></p><label>Como foi pago?<select id="fpc"><option>Pix</option><option>Boleto</option><option>Dinheiro</option><option>Débito</option><option>Transferência</option></select></label><div style="display:flex;gap:10px"><button class="btn p" id="okc">Confirmar pagamento</button><button class="btn s" data-fechar>Cancelar</button></div>`);
+    c.querySelector('#okc').onclick = () => { ct.paga = { data: new Date(HOJE), forma: c.querySelector('#fpc').value }; saidas.push({ data: new Date(HOJE), desc: ct.desc, cat: ct.cat, valor: ct.valor }); c.innerHTML = ''; render(); toast('Conta paga: saiu do caixa'); }; });
+  m.querySelector('#fLoja')?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target); for (const k of Object.keys(LOJA)) if (d.has(k)) LOJA[k] = k === 'garantia' ? num(d.get(k)) : d.get(k); toast('Dados da loja salvos'); });
   m.querySelectorAll('[data-ficha]').forEach((b) => b.onclick = () => fichaCli(+b.dataset.ficha));
   m.querySelector('#novoCli')?.addEventListener('click', () => cadastroCli(() => render()));
   const bc = m.querySelector('#buscaCli'); if (bc) bc.oninput = () => { m.querySelector('#listaCli').innerHTML = linhasCli(bc.value); m.querySelectorAll('[data-ficha]').forEach((b) => b.onclick = () => fichaCli(+b.dataset.ficha)); };
@@ -424,7 +546,7 @@ function render() {
       if (forma === 'A prazo') { const tot = abertoCli(cli.id).reduce((s, p) => s + p.valor, 0) + num(d.get('valor')); if (tot > cli.limite && !confirmaLimite) { confirmaLimite = true; toast(`Passa do limite de ${R(cli.limite)}. Clique de novo pra confirmar.`); return; } }
       confirmaLimite = false;
       const nomeCli = cli ? cli.nome : (d.get('avulso') || 'Consumidor');
-      vendas.push({ id, data: new Date(HOJE), peca: d.get('peca'), placa: d.get('placa'), vend: +d.get('vend'), cliente: nomeCli, valor: num(d.get('valor')), forma });
+      vendas.push({ id, data: new Date(HOJE), peca: d.get('peca'), placa: d.get('placa'), vend: +d.get('vend'), cliente: nomeCli, cli: cli?.id, etq: d.get('etq'), valor: num(d.get('valor')), forma });
       if (forma === 'A prazo') { const [y, mo, da] = d.get('venc').split('-').map(Number); aPrazo.push({ id: aPrazo.length + 1, venda: id, cli: cli.id, cliente: cli.nome, tel: cli.tel, valor: num(d.get('valor')), venc: new Date(y, mo - 1, da), pago: null }); }
       toast('Venda lançada'); notaVenda(id); f.value = 'Dinheiro'; fv.reset(); sc.options[0].disabled = false; sc.value = ''; ajusta(); menu(); };
   }
