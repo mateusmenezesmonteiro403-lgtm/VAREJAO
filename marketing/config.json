@@ -44,5 +44,12 @@
   },
   "referencia": "Em frente ao viaduto da BR-251, ao lado da Grancar Pneus",
   "_endereco_obs": "Confirmado pela placa no portão (Street View jun/2026). No Google Maps a pista aparece como Av. Castelo Branco.",
-  "garantia": "90 dias (garantia legal do Código de Defesa do Consumidor, art. 26, para produto durável — vale também para usado)"
+  "garantia": "90 dias (garantia legal do Código de Defesa do Consumidor, art. 26, para produto durável — vale também para usado)",
+  "coordenadas": {
+    "lat": -16.371583,
+    "lng": -46.902722,
+    "dms": "16°22'17.7\"S 46°54'09.8\"W",
+    "google_maps": "https://www.google.com/maps/dir/?api=1&destination=-16.371583,-46.902722",
+    "waze": "https://waze.com/ul?ll=-16.371583,-46.902722&navigate=yes"
+  }
 }
