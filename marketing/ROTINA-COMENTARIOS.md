@@ -21,7 +21,7 @@ Pedido do dono: responder quem comenta perguntando de peça/preço e avisar a lo
    - **Reclamação, ofensa, spam ou algo delicado** → NÃO responda; avise o dono.
 5. Direct: **pule**. O Windsor.ai não tem permissão de mensagens do Instagram (erro em 07/12); o direct é com a loja.
 6. Anote cada id respondido (só o id, uma linha) em `comentarios-respondidos.txt`, commit e push.
-7. Se houve pergunta de peça, mande ao dono um resumo curto: quem, qual peça/carro, em qual post — para alguém da
+7. Tudo em português. Se houve pergunta de peça, mande ao dono um resumo curto: quem, qual peça/carro, em qual post — para alguém da
    loja chamar no direct. Se não houve nada novo, não mande mensagem.
 
 ## Nunca

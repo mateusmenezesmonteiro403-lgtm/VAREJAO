@@ -5,3 +5,4 @@
 - Ferramentas de arte: `marketing/design-kit/` (marca.css, render.js para HTML→PNG, revisar.py).
 - Regras de postagem: `marketing/REGRAS-POSTAGEM.md`. Dados da loja: `marketing/config.json`.
 - O repositório é público: nada confidencial aqui.
+- Toda mensagem ao dono/filho é em português, inclusive os avisos curtos das rotinas automáticas.
