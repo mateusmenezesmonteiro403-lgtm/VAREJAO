@@ -198,27 +198,35 @@ def pino():
 
 
 def cartao():
-    ouro = mat('ouro', (1.0, 0.72, 0.22), metal=1, rug=0.22)
-    chip = mat('chip', (0.85, 0.75, 0.45), metal=1, rug=0.3)
+    ouro = mat('ouro', (0.03, 0.05, 0.11), metal=0.3, rug=0.3, coat=0.8)
+    chip = mat('chip', (0.95, 0.72, 0.3), metal=1, rug=0.25)
     preto = mat('tarja', (0.05, 0.05, 0.05), rug=0.4)
-    nota = mat('nota', (0.38, 0.62, 0.42), rug=0.6)
+    nota = mat('nota', (0.18, 0.42, 0.24), rug=0.7)
     faixa = mat('faixa', (0.92, 0.9, 0.8), rug=0.6)
     grupo = []
     for k in range(4):  # maço de notas genéricas (sem desenho de moeda real)
         ob = caixa_(1.7, 0.8, 0.012, (0.35, 0.25 - k * 0.02, 0.02 + k * 0.014), rot=(0, 0, math.radians(-8 + k * 4)))
         grupo.append(suave(aplicar(ob, nota), 0.004))
     suave(aplicar(caixa_(0.3, 0.84, 0.07, (0.35, 0.2, 0.06)), faixa), 0.01)
-    c = caixa_(1.7, 1.07, 0.03, (-0.15, -0.25, 0.32), rot=(math.radians(62), 0, math.radians(-14)))
+    c = caixa_(1.7, 1.07, 0.03, (-0.15, -0.35, 0.62), rot=(math.radians(78), 0, math.radians(-12)))
     suave(aplicar(c, ouro), 0.06, 6)
-    ch = caixa_(0.26, 0.2, 0.012, (0, 0, 0))
-    aplicar(ch, chip)
-    ch.parent = c
-    ch.location = (-0.45, 0.12, 0.02)
+    for zz in (0.02, -0.02):
+        ch = caixa_(0.26, 0.2, 0.012, (0, 0, 0))
+        aplicar(ch, chip)
+        ch.parent = c
+        ch.location = (-0.45, 0.12, zz)
+        for k in range(4):
+            dg = caixa_(0.16, 0.06, 0.006, (0, 0, 0))
+            aplicar(dg, chip)
+            dg.parent = c
+            dg.location = (-0.5 + k * 0.22, -0.18, zz)
     tj = caixa_(1.2, 0.07, 0.005, (0, 0, 0))
     aplicar(tj, preto)
     tj.parent = c
     tj.location = (-0.1, -0.25, 0.017)
-    luzes_e_camera(alvo=(0, -0.1, 0.35), dist=4.6, alt=1.2, az=-10)
+    texto('CRÉDITO', 0.13, (0, 0, 0), (0, 0, 0), mat('tx', (0.95, 0.72, 0.3), metal=1, rug=0.3), prof=0.004, fonte=FONTE).parent = c
+    bpy.data.objects['Text'].location = (0.38, -0.36, 0.017)
+    luzes_e_camera(alvo=(0, -0.1, 0.45), dist=6.5, alt=1.4, az=-10)
 
 
 def caixa():

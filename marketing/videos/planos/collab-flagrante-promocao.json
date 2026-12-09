@@ -230,19 +230,12 @@
     "som": "whoosh"
    },
    {
-    "tipo": "lado",
+    "tipo": "frente",
     "ini": 2.95,
     "fim": 4.15,
-    "objs": [
-     "cartao"
-    ],
-    "pos": "esq",
-    "dx": 270,
-    "y": 1120,
-    "alt": 360,
-    "rotulo": "À VISTA OU PARCELADO",
-    "tam_rot": 46,
-    "som": ""
+    "txt": "PARCELADO",
+    "topo": "À VISTA OU",
+    "som": "caixa"
    },
    {
     "tipo": "objeto",
