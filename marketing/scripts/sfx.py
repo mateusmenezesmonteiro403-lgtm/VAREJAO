@@ -163,12 +163,23 @@ def tique(dur=0.06):
     return np.sin(2 * np.pi * 1600 * t) * np.exp(-t * 120)
 
 
+def sirene(dur=1.6):
+    """Sirene de dois tons (estilo viatura), com leve vibrato e entrada/saída suaves."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    f = np.where((t * 2.6) % 1 < 0.5, 960, 770) * (1 + 0.004 * np.sin(2 * np.pi * 6 * t))
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(fase) + 0.35 * np.sin(2 * fase) + 0.15 * np.sin(3 * fase)
+    a = np.clip(t / 0.08, 0, 1) * np.clip((dur - t) / 0.35, 0, 1)
+    return x * a
+
+
 if __name__ == '__main__':
     pasta = sys.argv[1]
     os.makedirs(pasta, exist_ok=True)
     for nome, fn in [('whoosh', whoosh), ('pop', pop), ('ding', ding), ('alerta', alerta), ('impacto', impacto),
                      ('riser', riser), ('swoosh_reverso', swoosh_reverso), ('clique', clique),
                      ('caixa', caixa_registradora), ('obturador', obturador), ('glitch', glitch),
-                     ('carimbo', carimbo), ('brilho', brilho), ('boom', boom), ('tique', tique)]:
+                     ('carimbo', carimbo), ('brilho', brilho), ('boom', boom), ('tique', tique), ('sirene', sirene)]:
         salvar(os.path.join(pasta, nome + '.wav'), fn())
         print(nome)

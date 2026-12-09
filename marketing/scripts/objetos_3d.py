@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""Modela e renderiza (Blender/bpy, Cycles) objetos 3D realistas com fundo transparente para os vídeos.
+
+Uso: python3 marketing/scripts/objetos_3d.py <pasta_saida> [nome ...]
+Objetos: sirene, pino, cartao, caixa, calendario, balao
+Cada um vira <nome>.png (RGBA, ~900 px), pronto para o render_institucional_v3.py (pasta videos/objetos).
+"""
+import math
+import os
+import sys
+
+import bpy
+from mathutils import Vector
+
+TAM = 900
+
+
+def limpar():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    cena = bpy.context.scene
+    cena.render.engine = 'CYCLES'
+    cena.cycles.device = 'CPU'
+    cena.cycles.samples = 96
+    cena.cycles.use_denoising = True
+    cena.render.film_transparent = True
+    cena.render.resolution_x = TAM
+    cena.render.resolution_y = TAM
+    cena.render.image_settings.file_format = 'PNG'
+    cena.render.image_settings.color_mode = 'RGBA'
+    cena.view_settings.view_transform = 'Standard'
+    cena.view_settings.look = 'Medium High Contrast'
+    mundo = bpy.data.worlds.new('mundo')
+    cena.world = mundo
+    mundo.use_nodes = True
+    bg = mundo.node_tree.nodes['Background']
+    bg.inputs[0].default_value = (0.9, 0.9, 0.92, 1)
+    bg.inputs[1].default_value = 0.3
+    return cena
+
+
+def mat(nome, cor, metal=0.0, rug=0.35, emis=None, forca=0.0, transm=0.0, coat=0.0):
+    m = bpy.data.materials.new(nome)
+    m.use_nodes = True
+    p = m.node_tree.nodes['Principled BSDF']
+    p.inputs['Base Color'].default_value = cor + (1,)
+    p.inputs['Metallic'].default_value = metal
+    p.inputs['Roughness'].default_value = rug
+    if transm:
+        p.inputs['Transmission Weight'].default_value = transm
+        p.inputs['IOR'].default_value = 1.45
+    if coat:
+        p.inputs['Coat Weight'].default_value = coat
+    if emis:
+        p.inputs['Emission Color'].default_value = emis + (1,)
+        p.inputs['Emission Strength'].default_value = forca
+    return m
+
+
+def mat_papelao():
+    m = bpy.data.materials.new('papelao')
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes['Principled BSDF']
+    ru = nt.nodes.new('ShaderNodeTexNoise')
+    ru.inputs['Scale'].default_value = 60
+    ru.inputs['Detail'].default_value = 8
+    rampa = nt.nodes.new('ShaderNodeValToRGB')
+    rampa.color_ramp.elements[0].color = (0.42, 0.27, 0.13, 1)
+    rampa.color_ramp.elements[1].color = (0.62, 0.43, 0.24, 1)
+    nt.links.new(ru.outputs['Fac'], rampa.inputs['Fac'])
+    nt.links.new(rampa.outputs['Color'], p.inputs['Base Color'])
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.08
+    nt.links.new(ru.outputs['Fac'], bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], p.inputs['Normal'])
+    p.inputs['Roughness'].default_value = 0.85
+    return m
+
+
+def aplicar(ob, m):
+    ob.data.materials.clear()
+    ob.data.materials.append(m)
+    return ob
+
+
+def suave(ob, bisel=0.0, seg=3):
+    if bisel:
+        md = ob.modifiers.new('bisel', 'BEVEL')
+        md.width = bisel
+        md.segments = seg
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    try:
+        bpy.ops.object.shade_smooth()
+    except RuntimeError:
+        pass
+    ob.select_set(False)
+    return ob
+
+
+def cilindro(r, h, z, seg=96, **kw):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, location=(0, 0, z + h / 2), vertices=seg, **kw)
+    return bpy.context.object
+
+
+def caixa_(sx, sy, sz, loc, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=loc, rotation=rot)
+    ob = bpy.context.object
+    ob.scale = (sx, sy, sz)
+    bpy.ops.object.transform_apply(scale=True)
+    return ob
+
+
+def texto(txt, tam, loc, rot, m, prof=0.01, alin='CENTER', fonte=None):
+    bpy.ops.object.text_add(location=loc, rotation=rot)
+    ob = bpy.context.object
+    ob.data.body = txt
+    ob.data.size = tam
+    ob.data.extrude = prof
+    ob.data.align_x = alin
+    ob.data.align_y = 'CENTER'
+    if fonte and os.path.exists(fonte):
+        ob.data.font = bpy.data.fonts.load(fonte)
+    ob.data.materials.append(m)
+    return ob
+
+
+def luzes_e_camera(alvo=(0, 0, 0.5), dist=4.2, alt=1.2, lente=100, az=-28):
+    cena = bpy.context.scene
+    a = math.radians(az)
+    pos = Vector((math.sin(a) * dist, -math.cos(a) * dist, alvo[2] + alt))
+    bpy.ops.object.camera_add(location=pos)
+    cam = bpy.context.object
+    cam.data.lens = lente
+    d = Vector(alvo) - pos
+    cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    cena.camera = cam
+    for loc, en, tam in (((-3, -3, 4), 900, 3), ((3.5, -1.5, 2.5), 450, 2.5), ((0.5, 3.5, 3.5), 700, 2)):
+        bpy.ops.object.light_add(type='AREA', location=loc)
+        lz = bpy.context.object
+        lz.data.energy = en
+        lz.data.size = tam
+        lz.rotation_euler = (Vector(alvo) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+
+
+FONTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fontes', 'Anton-Regular.ttf')
+
+
+def sirene():
+    preto = mat('base', (0.02, 0.02, 0.02), rug=0.3, coat=0.6)
+    cromo = mat('cromo', (0.9, 0.9, 0.92), metal=1, rug=0.12)
+    vidro = mat('vidro', (0.75, 0.0, 0.0), rug=0.1, transm=0.6, emis=(1, 0.02, 0.0), forca=0.5, coat=1.0)
+    nucleo = mat('nucleo', (1, 0.2, 0.1), emis=(1, 0.08, 0.02), forca=12)
+    suave(aplicar(cilindro(0.62, 0.28, 0), preto), 0.04)
+    suave(aplicar(cilindro(0.56, 0.06, 0.28), cromo), 0.015)
+    domo = cilindro(0.48, 0.62, 0.34)
+    aplicar(domo, vidro)
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='DESELECT')
+    bpy.ops.object.mode_set(mode='OBJECT')
+    # tampa arredondada
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.48, location=(0, 0, 0.96), segments=96, ring_count=48)
+    topo = bpy.context.object
+    topo.scale = (1, 1, 0.55)
+    suave(aplicar(topo, vidro))
+    suave(domo, 0.02)
+    # refletor interno (aletas espelhadas) e lâmpada
+    suave(aplicar(cilindro(0.08, 0.5, 0.38, seg=32), nucleo))
+    for k in range(2):
+        ob = caixa_(0.02, 0.6, 0.5, (0, 0, 0.66), rot=(0, 0, math.radians(90 * k + 20)))
+        aplicar(ob, cromo)
+    luzes_e_camera(alvo=(0, 0, 0.62), dist=4.6, alt=1.0)
+    bpy.ops.object.light_add(type='POINT', location=(0, 0, 0.7))
+    l_ = bpy.context.object
+    l_.data.energy = 12
+    l_.data.color = (1, 0.1, 0.05)
+
+
+def pino():
+    verm = mat('verm', (0.85, 0.03, 0.04), rug=0.18, coat=1.0)
+    branco = mat('branco', (0.95, 0.95, 0.95), rug=0.3)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.55, location=(0, 0, 1.25), segments=96, ring_count=48)
+    esf = suave(aplicar(bpy.context.object, verm))
+    bpy.ops.mesh.primitive_cone_add(radius1=0.47, radius2=0.0, depth=1.0, location=(0, 0, 0.62), vertices=96,
+                                    rotation=(math.pi, 0, 0))
+    cone = suave(aplicar(bpy.context.object, verm))
+    md = esf.modifiers.new('uniao', 'BOOLEAN')
+    md.operation = 'UNION'
+    md.object = cone
+    bpy.context.view_layer.objects.active = esf
+    bpy.ops.object.modifier_apply(modifier='uniao')
+    bpy.data.objects.remove(cone)
+    # furo branco na frente
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.22, depth=0.2, location=(0, -0.47, 1.3),
+                                        rotation=(math.pi / 2, 0, 0), vertices=64)
+    suave(aplicar(bpy.context.object, branco), 0.03)
+    luzes_e_camera(alvo=(0, 0, 0.95), dist=5.2, alt=0.5, az=0)
+
+
+def cartao():
+    ouro = mat('ouro', (1.0, 0.72, 0.22), metal=1, rug=0.22)
+    chip = mat('chip', (0.85, 0.75, 0.45), metal=1, rug=0.3)
+    preto = mat('tarja', (0.05, 0.05, 0.05), rug=0.4)
+    nota = mat('nota', (0.38, 0.62, 0.42), rug=0.6)
+    faixa = mat('faixa', (0.92, 0.9, 0.8), rug=0.6)
+    grupo = []
+    for k in range(4):  # maço de notas genéricas (sem desenho de moeda real)
+        ob = caixa_(1.7, 0.8, 0.012, (0.35, 0.25 - k * 0.02, 0.02 + k * 0.014), rot=(0, 0, math.radians(-8 + k * 4)))
+        grupo.append(suave(aplicar(ob, nota), 0.004))
+    suave(aplicar(caixa_(0.3, 0.84, 0.07, (0.35, 0.2, 0.06)), faixa), 0.01)
+    c = caixa_(1.7, 1.07, 0.03, (-0.15, -0.25, 0.32), rot=(math.radians(62), 0, math.radians(-14)))
+    suave(aplicar(c, ouro), 0.06, 6)
+    ch = caixa_(0.26, 0.2, 0.012, (0, 0, 0))
+    aplicar(ch, chip)
+    ch.parent = c
+    ch.location = (-0.45, 0.12, 0.02)
+    tj = caixa_(1.2, 0.07, 0.005, (0, 0, 0))
+    aplicar(tj, preto)
+    tj.parent = c
+    tj.location = (-0.1, -0.25, 0.017)
+    luzes_e_camera(alvo=(0, -0.1, 0.35), dist=4.6, alt=1.2, az=-10)
+
+
+def caixa():
+    pap = mat_papelao()
+    fita = mat('fita', (0.72, 0.58, 0.36), rug=0.25, coat=0.5)
+    b = caixa_(1.3, 1.0, 0.95, (0, 0, 0.475))
+    suave(aplicar(b, pap), 0.012)
+    suave(aplicar(caixa_(0.24, 1.012, 0.012, (0, 0, 0.952)), fita))
+    suave(aplicar(caixa_(0.24, 0.012, 0.4, (0, -0.506, 0.76)), fita))
+    suave(aplicar(caixa_(0.24, 0.012, 0.4, (0, 0.506, 0.76)), fita))
+    # vinco da tampa
+    suave(aplicar(caixa_(1.31, 0.006, 0.006, (0, 0, 0.955)), mat('vinco', (0.3, 0.2, 0.1))))
+    # símbolo "frágil/este lado" simples
+    seta = mat('seta', (0.12, 0.08, 0.05), rug=0.8)
+    for dx in (-0.12, 0.12):
+        aplicar(caixa_(0.05, 0.004, 0.18, (0.35 + dx, -0.502, 0.45)), seta)
+    luzes_e_camera(alvo=(0, 0, 0.45), dist=4.8, alt=1.6, az=-35)
+
+
+def calendario():
+    verm = mat('verm', (0.82, 0.04, 0.05), rug=0.3, coat=0.5)
+    papel = mat('papel', (0.97, 0.97, 0.96), rug=0.6)
+    preto = mat('preto', (0.04, 0.04, 0.04), rug=0.3)
+    aro = mat('aro', (0.75, 0.75, 0.78), metal=1, rug=0.2)
+    inc = math.radians(-14)
+    base = caixa_(1.3, 0.04, 1.35, (0, 0.18, 0.66), rot=(inc, 0, 0))
+    aplicar(base, preto)
+    pagina = caixa_(1.2, 0.03, 1.05, (0, 0.1, 0.55), rot=(inc, 0, 0))
+    suave(aplicar(pagina, papel), 0.01)
+    topo = caixa_(1.2, 0.035, 0.3, (0, 0.135, 1.16), rot=(inc, 0, 0))
+    suave(aplicar(topo, verm), 0.015)
+    for k in range(7):
+        x = -0.48 + k * 0.16
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.06, minor_radius=0.012, location=(x, 0.15, 1.33),
+                                         rotation=(0, math.pi / 2, 0))
+        aplicar(bpy.context.object, aro)
+    branco = mat('branco_t', (1, 1, 1), rug=0.4)
+    rot = (math.pi / 2 + inc, 0, 0)
+    texto('DEZ', 0.2, (0, 0.085, 1.16), rot, branco, prof=0.008, fonte=FONTE)
+    texto('14', 0.72, (0, 0.06, 0.52), rot, verm, prof=0.01, fonte=FONTE)
+    texto('SEGUNDA', 0.13, (0, 0.025, 0.16), rot, preto, prof=0.005, fonte=FONTE)
+    luzes_e_camera(alvo=(0, 0, 0.7), dist=5.0, alt=0.55, az=-22)
+
+
+def balao():
+    amar = mat('amar', (1.0, 0.78, 0.02), rug=0.16, coat=1.0)
+    preto = mat('pontos', (0.05, 0.05, 0.05), rug=0.3)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.8, location=(0, 0, 0.9), segments=96, ring_count=48)
+    b = bpy.context.object
+    b.scale = (1.25, 0.42, 0.85)
+    bpy.ops.object.transform_apply(scale=True)
+    bpy.ops.mesh.primitive_cone_add(radius1=0.22, radius2=0.0, depth=0.55, location=(-0.55, 0, 0.18),
+                                    rotation=(0, math.radians(200), 0), vertices=48)
+    cone = bpy.context.object
+    md = b.modifiers.new('u', 'BOOLEAN')
+    md.operation = 'UNION'
+    md.object = cone
+    bpy.context.view_layer.objects.active = b
+    bpy.ops.object.modifier_apply(modifier='u')
+    bpy.data.objects.remove(cone)
+    suave(aplicar(b, amar))
+    sub = b.modifiers.new('s', 'SUBSURF')
+    sub.levels = 1
+    for x in (-0.4, 0, 0.4):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, location=(x, -0.33, 0.92), segments=48, ring_count=24)
+        o = bpy.context.object
+        o.scale = (1, 0.5, 1)
+        suave(aplicar(o, preto))
+    luzes_e_camera(alvo=(0, 0, 0.8), dist=5.2, alt=0.4, az=-20)
+
+
+OBJETOS = dict(sirene=sirene, pino=pino, cartao=cartao, caixa=caixa, calendario=calendario, balao=balao)
+
+
+def recortar(png):
+    """Corta a margem transparente."""
+    from PIL import Image
+    im = Image.open(png)
+    bb = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
+    if bb:
+        m = 12
+        im.crop((max(bb[0] - m, 0), max(bb[1] - m, 0), min(bb[2] + m, im.width), min(bb[3] + m, im.height))).save(png)
+
+
+def main():
+    pasta = sys.argv[1]
+    os.makedirs(pasta, exist_ok=True)
+    nomes = sys.argv[2:] or list(OBJETOS)
+    for nome in nomes:
+        cena = limpar()
+        OBJETOS[nome]()
+        saida = os.path.abspath(os.path.join(pasta, nome + '.png'))
+        cena.render.filepath = saida
+        bpy.ops.render.render(write_still=True)
+        recortar(saida)
+        print('ok', saida, flush=True)
+
+
+if __name__ == '__main__':
+    main()

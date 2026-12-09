@@ -1,0 +1,407 @@
+{
+ "_obs": "Collab da promoção (repórter 'flagrou' o desmanche, gravado 09/12). Renderizador render_institucional_v3.py. Data falada '15 de dezembro' cortada: a promoção vai até segunda 14/12.",
+ "saida": "collab-flagrante-promocao.mp4",
+ "clipes": [
+  {
+   "id": "IMG_3989",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive3/IMG_3989.mov",
+   "ini": 1.75,
+   "fim": 5.75
+  },
+  {
+   "id": "IMG_3994",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive3/IMG_3994.mov",
+   "ini": 1.6,
+   "fim": 6.1
+  },
+  {
+   "id": "IMG_3995",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive3/IMG_3995.mov",
+   "ini": 0.8,
+   "fim": 10.2
+  },
+  {
+   "id": "IMG_3997",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive3/IMG_3997.mov",
+   "ini": 0.85,
+   "fim": 8.45
+  },
+  {
+   "id": "IMG_3999",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive3/IMG_3999.mov",
+   "ini": 1.2,
+   "fim": 10.25
+  },
+  {
+   "id": "IMG_4003",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive3/IMG_4003.mov",
+   "ini": 1.0,
+   "fim": 3.2
+  },
+  {
+   "id": "IMG_4004",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive3/IMG_4004.mov",
+   "ini": 1.4,
+   "fim": 6.4
+  }
+ ],
+ "enq": {
+  "IMG_3989": {
+   "z": [
+    1.08,
+    1.2
+   ],
+   "topo": 0.2
+  },
+  "IMG_3994": {
+   "z": [
+    1.12,
+    1.22
+   ],
+   "topo": 0.2
+  },
+  "IMG_3995": {
+   "z": [
+    1.02,
+    1.08
+   ],
+   "topo": 0.16
+  },
+  "IMG_3997": {
+   "z": [
+    1.02,
+    1.08
+   ],
+   "topo": 0.16
+  },
+  "IMG_3999": {
+   "z": [
+    1.15,
+    1.28
+   ],
+   "topo": 0.2
+  },
+  "IMG_4003": {
+   "z": [
+    1.05,
+    1.15
+   ],
+   "topo": 0.18
+  },
+  "IMG_4004": {
+   "z": [
+    1.08,
+    1.14
+   ],
+   "topo": 0.2
+  }
+ },
+ "eventos": {
+  "IMG_3989": [
+   {
+    "tipo": "plantao",
+    "ini": 1.8,
+    "fim": 5.75,
+    "tag": "URGENTE",
+    "txt": "OCORRÊNCIA AGORA EM UNAÍ",
+    "sub": "AV. CASTELO BRANCO · EM FRENTE AO VIADUTO",
+    "giroflex": true,
+    "som": ""
+   },
+   {
+    "tipo": "lado",
+    "ini": 2.0,
+    "fim": 3.55,
+    "objs": [
+     "sirene"
+    ],
+    "pos": "dir",
+    "dx": 290,
+    "y": 640,
+    "alt": 380,
+    "som": ""
+   },
+   {
+    "tipo": "lado",
+    "ini": 3.7,
+    "fim": 5.75,
+    "objs": [
+     "pino"
+    ],
+    "pos": "esq",
+    "dx": 300,
+    "y": 640,
+    "alt": 400,
+    "som": "whoosh"
+   }
+  ],
+  "IMG_3994": [
+   {
+    "tipo": "frente",
+    "ini": 2.55,
+    "fim": 3.3,
+    "txt": "FLAGRADO!",
+    "topo": "UM DESMANCHE FOI",
+    "som": "carimbo",
+    "carimbo": true,
+    "cor": "vermelho",
+    "flash": true
+   },
+   {
+    "tipo": "frente",
+    "ini": 3.32,
+    "fim": 4.75,
+    "txt": "30%",
+    "topo": "DANDO",
+    "rodape": "DE DESCONTO",
+    "som": "carimbo",
+    "carimbo": true,
+    "cor": "vermelho"
+   },
+   {
+    "tipo": "atras",
+    "ini": 4.78,
+    "fim": 6.1,
+    "txt": "LOJA",
+    "topo": "EM TODA A",
+    "pal": [
+     "em",
+     "toda",
+     "a",
+     "loja."
+    ],
+    "som": "boom"
+   }
+  ],
+  "IMG_3995": [
+   {
+    "tipo": "placa",
+    "ini": 3.35,
+    "fim": 4.8,
+    "txt": "CLAUDENIR",
+    "sub": "PROPRIETÁRIO",
+    "som": "pop"
+   },
+   {
+    "tipo": "frente",
+    "ini": 4.85,
+    "fim": 5.65,
+    "txt": "CONFESSOU!",
+    "som": "carimbo",
+    "carimbo": true,
+    "cor": "vermelho",
+    "flash": true
+   },
+   {
+    "tipo": "objeto",
+    "ini": 8.1,
+    "fim": 9.08,
+    "objs": [
+     "motor",
+     "cambio"
+    ],
+    "rotulo": "MOTOR E CAIXA",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "frente",
+    "ini": 9.1,
+    "fim": 10.2,
+    "txt": "15%",
+    "topo": "COM",
+    "rodape": "DE DESCONTO",
+    "som": "carimbo",
+    "carimbo": true,
+    "cor": "vermelho"
+   }
+  ],
+  "IMG_3997": [
+   {
+    "tipo": "atras",
+    "ini": 0.9,
+    "fim": 2.35,
+    "txt": "MAIS",
+    "topo": "E TEM",
+    "pal": [
+     "e",
+     "tem",
+     "mais,"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "lado",
+    "ini": 2.95,
+    "fim": 4.15,
+    "objs": [
+     "cartao"
+    ],
+    "pos": "esq",
+    "dx": 270,
+    "y": 1120,
+    "alt": 360,
+    "rotulo": "À VISTA OU PARCELADO",
+    "tam_rot": 46,
+    "som": ""
+   },
+   {
+    "tipo": "objeto",
+    "ini": 4.3,
+    "fim": 5.8,
+    "objs": [
+     "escudo"
+    ],
+    "rotulo": "GARANTIA DE 90 DIAS",
+    "som": "brilho"
+   },
+   {
+    "tipo": "lado",
+    "ini": 5.9,
+    "fim": 8.45,
+    "objs": [
+     "caixa"
+    ],
+    "pos": "dir",
+    "dx": 260,
+    "y": 1120,
+    "alt": 360,
+    "rotulo": "ENVIAMOS PRA TODO O BRASIL",
+    "tam_rot": 42,
+    "som": ""
+   }
+  ],
+  "IMG_3999": [
+   {
+    "tipo": "atras",
+    "ini": 1.4,
+    "fim": 3.1,
+    "txt": "FÁCIL",
+    "topo": "É MUITO",
+    "pal": [
+     "para",
+     "garantir",
+     "o",
+     "desconto",
+     "é",
+     "muito",
+     "fácil,"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "celular",
+    "ini": 3.2,
+    "fim": 5.4,
+    "troca": 4.3,
+    "topo": "SIGA O PERFIL",
+    "baixo": "@VAREJAO_PECAS_USADAS",
+    "baixo_ini": 4.5,
+    "som": "pop"
+   },
+   {
+    "tipo": "frente",
+    "ini": 5.5,
+    "fim": 6.6,
+    "txt": "PRINT",
+    "topo": "OU TIRA O",
+    "rodape": "E MANDA NO WHATSAPP",
+    "som": "clique"
+   },
+   {
+    "tipo": "frente",
+    "ini": 9.2,
+    "fim": 10.25,
+    "txt": "GARANTIDO!",
+    "som": "carimbo",
+    "carimbo": true
+   }
+  ],
+  "IMG_4003": [
+   {
+    "tipo": "atras",
+    "ini": 1.05,
+    "fim": 1.95,
+    "txt": "CORRE!",
+    "pal": [
+     "mas",
+     "corre",
+     "meu",
+     "filho,"
+    ],
+    "som": "boom"
+   },
+   {
+    "tipo": "lado",
+    "ini": 1.95,
+    "fim": 3.2,
+    "objs": [
+     "calendario"
+    ],
+    "pos": "dir",
+    "dx": 290,
+    "y": 700,
+    "alt": 400,
+    "rotulo": "SÓ ATÉ SEGUNDA!",
+    "som": "tique"
+   }
+  ],
+  "IMG_4004": [
+   {
+    "tipo": "lado",
+    "ini": 1.7,
+    "fim": 4.0,
+    "objs": [
+     "balao"
+    ],
+    "pos": "dir",
+    "dx": 290,
+    "y": 700,
+    "alt": 330,
+    "rotulo": "COMENTA A PEÇA!",
+    "som": ""
+   },
+   {
+    "tipo": "placa",
+    "ini": 4.7,
+    "fim": 6.4,
+    "txt": "CLAUDENIR",
+    "sub": "JÁ SEPARA PRA VOCÊ",
+    "som": "pop"
+   }
+  ]
+ },
+ "destaque": [
+  "VAREJÃO",
+  "URGENTE",
+  "FLAGRADO",
+  "DESCONTO",
+  "LOJA",
+  "GARANTIA",
+  "PARCELADO",
+  "BRASIL",
+  "FÁCIL",
+  "PERFIL",
+  "PRINT",
+  "WHATSAPP",
+  "GARANTIDO",
+  "SEGUNDA-FEIRA",
+  "PEÇA",
+  "30%",
+  "15%",
+  "UNAÍ"
+ ],
+ "troca_texto": {
+  "30": "30%",
+  "15": "15%",
+  "%": "",
+  "UNAI": "UNAÍ",
+  "UNAÍ,": "UNAÍ",
+  "AVISTA": "À VISTA",
+  "WHATSAPP,": "WHATSAPP"
+ },
+ "cartao_linhas": [
+  "30% EM TODA A LOJA",
+  "MOTOR E CÂMBIO 15%"
+ ],
+ "cartao_rodape": "SÓ ATÉ SEGUNDA (14/12)! VENDEU, ACABOU!"
+}

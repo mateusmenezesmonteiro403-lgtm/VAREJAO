@@ -608,8 +608,45 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
         if e['som'] == 'tique':  # contador 1..5 discreto
             pass
 
+    # ------------- objeto 3D de lado (sem desfocar nem tampar a pessoa)
+    for e in evento_ativo(c, t, ('lado',)):
+        dt, rest = t - e['ini'], e['fim'] - t
+        a = ease_out(dt / 0.3) * ease_out(rest / 0.2)
+        dirx = 1 if e.get('pos', 'dir') == 'dir' else -1
+        alt = e.get('alt', 400)
+        cx = W / 2 + dirx * e.get('dx', 300)
+        cy = e.get('y', 760) + math.sin(dt * 2.1) * 12
+        n = len(e['objs'])
+        for k, nome in enumerate(e['objs']):
+            dk = dt - 0.12 * k
+            if dk <= 0:
+                continue
+            ang = (1 - ease_out(dk / 0.7)) * math.pi * 0.9 * dirx + math.sin(dk * 1.7 + k) * 0.28
+            g = girar_y(objeto(nome, alt if n == 1 else int(alt * 0.8)), ang)
+            ox = cx + (k - (n - 1) / 2) * alt * 0.55
+            oy = cy + (k - (n - 1) / 2) * alt * 0.35
+            esc = (0.5 + 0.5 * ease_back(dk / 0.45)) * (1 - 0.3 * (1 - ease_out(rest / 0.2)))
+            ent = (1 - ease_out(dk / 0.4)) * 380 * dirx
+            colar(fr, halo(int(alt * 0.62)), ox + ent, oy, escala=esc, alpha=a * 0.8)
+            if g is not None:
+                colar(fr, g, ox + ent, oy, escala=esc, alpha=ease_out(dk / 0.15) * ease_out(rest / 0.15))
+        if e.get('rotulo'):
+            ar = ease_out((dt - 0.3) / 0.25) * ease_out(rest / 0.15)
+            if ar > 0:
+                rot = texto_simples(e['rotulo'], F_BLACK, e.get('tam_rot', 50), PRETO, contorno=0, sombra=False)
+                chip = Image.new('RGBA', (rot.width + 56, rot.height + 30), (0, 0, 0, 0))
+                ImageDraw.Draw(chip).rounded_rectangle((0, 0, chip.width - 1, chip.height - 1), radius=22,
+                                                        fill=AMARELO + (255,))
+                chip.alpha_composite(rot, (28, 15))
+                rx = min(max(cx, chip.width / 2 + 30), W - chip.width / 2 - 30)
+                colar(fr, chip, rx + (1 - ar) * 60 * dirx, cy + alt * 0.62, alpha=ar)
+
     # ------------- legenda pequena (não aparece junto com rodapé de palavra gigante: ficariam sobrepostos)
     if any(e.get('rodape') for e in evento_ativo(c, t, ('atras',))):
+        legenda_ok = False
+    if any(e.get('txt') for e in evento_ativo(c, t, ('plantao',))):
+        legenda_ok = False
+    if any(e.get('rotulo') and not e.get('com_legenda') for e in evento_ativo(c, t, ('lado',))):
         legenda_ok = False
     # 'silencio': esconde a legenda (para não tampar um objeto/placa na cena) e mostra um texto no alto
     for e in evento_ativo(c, t, ('silencio',)):
@@ -659,6 +696,45 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
         x = 40 + pl.width / 2 - (1 - ease_out(dt / 0.35)) * (pl.width + 80) - (1 - ease_out(rest / 0.25)) * (pl.width + 80)
         y = min(max(queixo + 520, 1250), 1560)
         colar(fr, pl, x, y)
+
+    # ------------- plantão de TV: giroflex vermelho/azul nas bordas + tarja "URGENTE"
+    for e in evento_ativo(c, t, ('plantao',)):
+        dt, rest = t - e['ini'], e['fim'] - t
+        a = ease_out(dt / 0.25) * ease_out(rest / 0.25)
+        if e.get('giroflex', True):
+            fase = (dt * 2.6) % 1
+            rgb = fr.convert('RGB')
+            luz = Image.new('RGB', (W // 4, H // 4), (0, 0, 0))
+            dl = ImageDraw.Draw(luz)
+            for lado_, cor, on in ((0, (255, 20, 20), fase < 0.5), (1, (30, 90, 255), fase >= 0.5)):
+                if on:
+                    x_ = 0 if lado_ == 0 else W // 4
+                    dl.ellipse((x_ - 170, -150, x_ + 170, 190), fill=cor)
+                    dl.ellipse((x_ - 120, H // 4 - 170, x_ + 120, H // 4 + 110), fill=tuple(v // 2 for v in cor))
+            luz = luz.filter(ImageFilter.GaussianBlur(40)).resize((W, H), Image.BILINEAR)
+            forca = 0.85 * a * (0.75 + 0.25 * math.sin(dt * 33))
+            luz = Image.eval(luz, lambda v: int(v * forca))
+            fr = ImageChops.screen(rgb, luz).convert('RGBA')
+        if e.get('txt'):
+            y0 = e.get('y', 1490)
+            ent = (1 - ease_out(dt / 0.35)) * W
+            sai = (1 - ease_out(rest / 0.25)) * W
+            tag = texto_simples(e.get('tag', 'URGENTE'), F_ANTON, 64, BRANCO, contorno=0, sombra=False)
+            txt = texto_simples(e['txt'], F_BLACK, 50, PRETO, contorno=0, sombra=False)
+            tw = tag.width + 50
+            barra = Image.new('RGBA', (W - 80, 104), (0, 0, 0, 0))
+            db = ImageDraw.Draw(barra)
+            pisca = 255 if (dt * 2.2) % 1 < 0.75 else 205
+            db.rectangle((0, 0, tw, 103), fill=(pisca, 20, 25, 255))
+            db.rectangle((tw, 0, barra.width - 1, 103), fill=BRANCO + (245,))
+            barra.alpha_composite(tag, (25, (104 - tag.height) // 2))
+            barra.alpha_composite(txt, (tw + 28, (104 - txt.height) // 2))
+            colar(fr, barra, W / 2 - ent + sai, y0, alpha=a)
+            if e.get('sub'):
+                sb = texto_simples(e['sub'], F_BOLD, 40, BRANCO, contorno=0, sombra=False)
+                fx = Image.new('RGBA', (W - 80, 64), (15, 15, 18, 235))
+                fx.alpha_composite(sb, (28, (64 - sb.height) // 2))
+                colar(fr, fx, W / 2 + ent - sai, y0 + 84, alpha=ease_out((dt - 0.2) / 0.25) * a)
 
     # selinho da logo (sobre amarelo) a partir do 2º clipe
     # (some enquanto há palavra gigante atrás, para não ficar por cima dela)
@@ -757,7 +833,9 @@ def render_faixa(args):
             # flash curto nas palavras na frente / objeto
             for e in c['eventos']:
                 d = t - e['ini']
-                if e['tipo'] in ('frente', 'objeto', 'celular') and 0 <= d < 0.08:
+                if e.get('flash') and 0 <= d < 0.22:
+                    fr = Image.blend(fr, Image.new('RGB', (W, H), BRANCO), 0.9 * (1 - d / 0.22) ** 1.5)
+                elif e['tipo'] in ('frente', 'objeto', 'celular') and 0 <= d < 0.08:
                     fr = Image.blend(fr, Image.new('RGB', (W, H), BRANCO), 0.35 * (1 - d / 0.08))
             # transição final para o cartão: zoom blur forte
             d = t - dur
@@ -867,13 +945,20 @@ def montar_audio(plano, clipes, dur, total, rnn):
                 ev.append(('riser', e['ini'] - 0.5, 0.2))
                 ev.append(('clique', e['troca'], 0.55))
                 ev.append(('ding', e['troca'] + 0.08, 0.3))
+            if e['tipo'] == 'plantao' and e.get('giroflex', True):
+                ev.append(('sirene', e['ini'] - 0.05, e.get('vol_sirene', 0.22)))
+            if e.get('flash'):
+                ev.append(('obturador', e['ini'], 0.5))
+            if e['tipo'] == 'lado':
+                ev.append(('pop', e['ini'] + 0.12, 0.3))
             if e['tipo'] == 'objeto':
                 ev.append(('riser', e['ini'] - 0.5, 0.22))
                 ev.append(('pop', e['ini'] + 0.15, 0.3))
             dl = 0.0 if e['som'] in ('boom', 'pop') else 0.12
             if e.get('carimbo'):
                 dl = 0.14
-            ev.append((e['som'], e['ini'] + dl, vols.get(e['som'], 0.38)))
+            if e.get('som'):
+                ev.append((e['som'], e['ini'] + dl, vols.get(e['som'], 0.38)))
             if e['som'] == 'tique':
                 ev += [('tique', e['ini'] + 0.12 + 0.11 * j, 0.28) for j in range(1, 5)]
     ev += [('riser', dur - 1.0, 0.25), ('boom', dur, 0.45), ('ding', dur + 0.62, 0.35), ('pop', dur + 0.32, 0.3)]
