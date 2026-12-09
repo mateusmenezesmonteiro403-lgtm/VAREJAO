@@ -680,8 +680,9 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
                         grupo.insert(0, ant)
                 ws = [g['w'].strip(',.?!').upper() for g in grupo]
                 ws = [TROCA_TEXTO.get(w, w) for w in ws]
+                ws = [w for w in ws if w.strip()] or ['']
                 txt = ' '.join(ws)
-                img = legenda_img(txt, any(w.split()[-1] in DESTAQUE for w in ws))
+                img = legenda_img(txt, any((w.split() or [''])[-1] in DESTAQUE for w in ws))
                 d = t - grupo[-1]['s'] if grupo[-1] is p else t - p['s']
                 d = t - p['s']
                 bl = 9 * (1 - ease_out(d / 0.12))
