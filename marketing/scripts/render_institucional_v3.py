@@ -720,8 +720,12 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
             ent = (1 - ease_out(dt / 0.35)) * W
             sai = (1 - ease_out(rest / 0.25)) * W
             tag = texto_simples(e.get('tag', 'URGENTE'), F_ANTON, 64, BRANCO, contorno=0, sombra=False)
-            txt = texto_simples(e['txt'], F_BLACK, 50, PRETO, contorno=0, sombra=False)
             tw = tag.width + 50
+            tam_t = 50
+            txt = texto_simples(e['txt'], F_BLACK, tam_t, PRETO, contorno=0, sombra=False)
+            while txt.width > W - 80 - tw - 20 and tam_t > 28:
+                tam_t -= 2
+                txt = texto_simples(e['txt'], F_BLACK, tam_t, PRETO, contorno=0, sombra=False)
             barra = Image.new('RGBA', (W - 80, 104), (0, 0, 0, 0))
             db = ImageDraw.Draw(barra)
             pisca = 255 if (dt * 2.2) % 1 < 0.75 else 205
@@ -731,7 +735,11 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
             barra.alpha_composite(txt, (tw + 28, (104 - txt.height) // 2))
             colar(fr, barra, W / 2 - ent + sai, y0, alpha=a)
             if e.get('sub'):
-                sb = texto_simples(e['sub'], F_BOLD, 40, BRANCO, contorno=0, sombra=False)
+                tam_s = 40
+                sb = texto_simples(e['sub'], F_BOLD, tam_s, BRANCO, contorno=0, sombra=False)
+                while sb.width > W - 100 and tam_s > 24:
+                    tam_s -= 2
+                    sb = texto_simples(e['sub'], F_BOLD, tam_s, BRANCO, contorno=0, sombra=False)
                 fx = Image.new('RGBA', (W - 80, 64), (15, 15, 18, 235))
                 fx.alpha_composite(sb, (28, (64 - sb.height) // 2))
                 colar(fr, fx, W / 2 + ent - sai, y0 + 84, alpha=ease_out((dt - 0.2) / 0.25) * a)

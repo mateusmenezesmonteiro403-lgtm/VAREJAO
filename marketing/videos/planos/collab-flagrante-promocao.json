@@ -129,9 +129,9 @@
      "pino"
     ],
     "pos": "esq",
-    "dx": 300,
-    "y": 640,
-    "alt": 400,
+    "dx": 330,
+    "y": 560,
+    "alt": 340,
     "som": "whoosh"
    }
   ],
@@ -352,14 +352,6 @@
     "alt": 330,
     "rotulo": "COMENTA A PEÇA!",
     "som": ""
-   },
-   {
-    "tipo": "placa",
-    "ini": 4.7,
-    "fim": 6.4,
-    "txt": "CLAUDENIR",
-    "sub": "JÁ SEPARA PRA VOCÊ",
-    "som": "pop"
    }
   ]
  },
