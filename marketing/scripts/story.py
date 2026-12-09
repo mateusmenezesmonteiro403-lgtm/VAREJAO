@@ -155,8 +155,9 @@ def promocao(cfg, data, p):
     pct = p.get('destaque', '30%')
     f_pct = fonte('Anton-Regular.ttf', 400)
     x = (W - d.textlength(pct, font=f_pct)) / 2
-    d.text((x + 10, y + 10), pct, font=f_pct, fill=(200, 150, 0))
-    d.text((x, y), pct, font=f_pct, fill=PRETO)
+    ypct = y - 55  # sobe o número pra não encostar no "EM TODA A LOJA"
+    d.text((x + 10, ypct + 10), pct, font=f_pct, fill=(200, 150, 0))
+    d.text((x, ypct), pct, font=f_pct, fill=PRETO)
     y += 440
     y = texto_centro(d, y, p.get('linha2', 'EM TODA A LOJA'), fonte('Anton-Regular.ttf', 110), PRETO) + 50
     y = texto_centro(d, y, p.get('linha3', 'MOTORES 15% · À VISTA OU PARCELADO'), fonte('InterDisplay-Black.otf', 50), GRAFITE) + 30
