@@ -16,7 +16,10 @@ O dono do Varejão autorizou que o Story seja postado sem aprovação prévia.
 6. Poste com o Windsor.ai: `execute_action`, connector `instagram`, account `17841451361143076`,
    action `create_story`, params `{"image_url": "<URL do passo 5>"}`.
 7. **Confirme que saiu**: o Windsor deve devolver um Media id. Se der erro ou a sessão cair, avise o dono na hora.
-8. Termine com uma linha: data, modo, e o resultado do Windsor (id da mídia ou erro).
+8. Poste a mesma imagem no Story da Página do Facebook: `execute_action`, connector `facebook_organic`,
+   account `1385141564691869`, action `create_photo_story`, params `{"image_url": "<URL do passo 5>"}`
+   (regra do filho do dono, 10/12: tudo que sobe no Instagram sobe no Facebook).
+9. Termine com uma linha: data, modo, e o resultado do Windsor nos dois (ids ou erro).
 
 ## Regras
 - Poste no máximo **um** Story por dia. Antes de postar, se já existir commit "Story <data de hoje>" e o

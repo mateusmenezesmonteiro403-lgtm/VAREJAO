@@ -17,9 +17,16 @@
 - Exceção (02/12): o vídeo institucional do Claudenir vai **só no Reel**, sem Story automático. O dono reposta no
   Story à noite por conta própria (quem vê no Story nem sempre assiste o vídeo inteiro quando aparece no feed).
 
-- **Facebook (02/12):** tudo que for postado no Instagram também vai para a Página do Facebook do Varejão
-  (mesmo vídeo/arte e mesma legenda; Story também). Conector `facebook_organic` do Windsor — aguardando o dono conectar
-  a Página. Enquanto não estiver conectado, postar só no Instagram e lembrar o dono.
+- **Facebook (02/12, reforçado pelo filho do dono em 10/12): TUDO que subir num, sobe no outro.** Página
+  "Varejão Peças Usadas" conectada em 10/12 (Windsor `facebook_organic`, account `1385141564691869`).
+  - Reel/vídeo → `create_reel` (3 a 90 s, 9:16; acima de 90 s use `create_video_post`), com a mesma legenda.
+  - Foto/arte → `create_photo_post`; carrossel → `create_multi_photo_post`.
+  - Story de imagem → `create_photo_story`; Story de vídeo → `create_video_story` (até 60 s).
+  - Na legenda do Facebook, troque "SIGA O @varejao_pecas_usadas" por "SEGUE A PÁGINA DO VAREJÃO" e escreva os
+    parceiros pelo nome (o @ do Instagram não vira link no Facebook). O resto fica igual.
+  - Postar no Facebook logo depois do Instagram (mesmo horário ou até 30 min depois). Reels do Facebook não podem ser
+    agendados pela API: use um lembrete (send_later) para postar na hora.
+  - Horários bons no Facebook (pesquisa 10/12): ter–qui, 12h–14h e 17h–20h; fim de semana rende menos.
 - Carrossel da corda (03/12): só no feed, sem Story (pedido do usuário). Carrosséis: confirmar com o usuário se vão pro Story.
 - Sábado: vídeo do Zé Pistão desejando feliz fim de semana, sempre com uma pergunta simples pra comentar (pedido do dono, 05/12). Plano: videos/planos/fdsNN.json.
 - Toda legenda leva uma pergunta pra comentar (os primeiros comentários vieram assim, 03/12).
