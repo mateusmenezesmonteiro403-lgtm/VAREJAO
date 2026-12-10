@@ -1,0 +1,28 @@
+{
+  "fonte": "marketing/videos/fontes/dica05-motor-fundir-veo.mp4",
+  "saida": "marketing/videos/prontos/dica05-motor-fundir.mp4",
+  "manter": [{"a": 0, "b": 10.0, "recorte": [0, 0, 1020, 1813]}],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.0, "fim": 1.25, "texto": "CUIDADO!", "destaque": true, "tam": 120, "y": 1010},
+    {"ini": 1.3, "fim": 2.25, "texto": "1. LUZ DO ÓLEO", "destaque": true},
+    {"ini": 2.25, "fim": 3.3, "texto": "2. BATIDA NO MOTOR", "destaque": true},
+    {"ini": 3.3, "fim": 4.3, "texto": "3. FUMAÇA AZUL", "destaque": true},
+    {"ini": 4.3, "fim": 6.1, "texto": "SEU MOTOR TÁ PEDINDO SOCORRO!"},
+    {"ini": 6.1, "fim": 8.0, "texto": "SE JÁ ERA... VEM PRO VAREJÃO!", "tam": 80, "y": 60},
+    {"ini": 8.0, "fim": 10.0, "texto": "MOTOR COM 15% OFF! SÓ ATÉ SEGUNDA!", "destaque": true, "tam": 80, "y": 60}
+  ],
+  "chamada": {"ini": 6.1, "fim": 10.0},
+  "sfx": [
+    {"t": 0.0, "som": "impacto", "vol": 0.45},
+    {"t": 1.3, "som": "pop", "vol": 0.3},
+    {"t": 2.25, "som": "pop", "vol": 0.3},
+    {"t": 3.3, "som": "pop", "vol": 0.3},
+    {"t": 4.3, "som": "tique", "vol": 0.3},
+    {"t": 6.1, "som": "whoosh", "vol": 0.3},
+    {"t": 8.0, "som": "brilho", "vol": 0.35},
+    {"t": 9.95, "som": "whoosh", "vol": 0.45},
+    {"t": 10.15, "som": "impacto", "vol": 0.4}
+  ]
+}
