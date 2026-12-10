@@ -250,6 +250,23 @@ def objeto(nome, alt):
     return _cache[key]
 
 
+def quadro_giro(nome, alt, dt, voltas_por_s=0.45):
+    """Quadro do giro 3D real (objetos/<nome>_giro/NNN.png, feito pelo objetos_3d.py) no instante dt."""
+    pasta = os.path.join(OBJ, nome + '_giro')
+    if not os.path.isdir(pasta):
+        return None
+    arqs = _cache.get(('giro_lista', nome))
+    if arqs is None:
+        arqs = sorted(f for f in os.listdir(pasta) if f.endswith('.png'))
+        _cache[('giro_lista', nome)] = arqs
+    k = int(dt * voltas_por_s * len(arqs)) % len(arqs)
+    key = ('giro', nome, alt, k)
+    if key not in _cache:
+        im = Image.open(os.path.join(pasta, arqs[k])).convert('RGBA')
+        _cache[key] = im.resize((int(im.width * alt / im.height), alt), Image.LANCZOS)
+    return _cache[key]
+
+
 def girar_y(img, ang):
     """Giro no eixo Y: largura pelo cosseno + perspectiva (lado mais perto fica maior)."""
     c = math.cos(ang)
@@ -621,8 +638,11 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
             dk = dt - 0.12 * k
             if dk <= 0:
                 continue
-            ang = (1 - ease_out(dk / 0.7)) * math.pi * 0.9 * dirx + math.sin(dk * 1.7 + k) * 0.28
-            g = girar_y(objeto(nome, alt if n == 1 else int(alt * 0.8)), ang)
+            alt_k = alt if n == 1 else int(alt * 0.8)
+            g = quadro_giro(nome, alt_k, dk)
+            if g is None:  # sem giro renderizado: imagem parada girada por perspectiva
+                ang = (1 - ease_out(dk / 0.7)) * math.pi * 0.9 * dirx + math.sin(dk * 1.7 + k) * 0.28
+                g = girar_y(objeto(nome, alt_k), ang)
             ox = cx + (k - (n - 1) / 2) * alt * 0.55
             oy = cy + (k - (n - 1) / 2) * alt * 0.35
             esc = (0.5 + 0.5 * ease_back(dk / 0.45)) * (1 - 0.3 * (1 - ease_out(rest / 0.2)))

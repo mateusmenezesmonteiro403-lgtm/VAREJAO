@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Modela e renderiza (Blender/bpy, Cycles) objetos 3D realistas com fundo transparente para os vídeos.
 
-Uso: python3 marketing/scripts/objetos_3d.py <pasta_saida> [nome ...]
+Uso: python3 marketing/scripts/objetos_3d.py <pasta_saida> [nome ...] [--giro=36]
+(--giro: gira o objeto e salva <nome>_giro/000.png... para o objeto girar de verdade no vídeo)
 Objetos: sirene, pino, cartao, caixa, calendario, balao
 Cada um vira <nome>.png (RGBA, ~900 px), pronto para o render_institucional_v3.py (pasta videos/objetos).
 """
@@ -311,13 +312,56 @@ def recortar(png):
         im.crop((max(bb[0] - m, 0), max(bb[1] - m, 0), min(bb[2] + m, im.width), min(bb[3] + m, im.height))).save(png)
 
 
+BALANCO = {'calendario': 40, 'balao': 35}  # estes balançam (frente bonita); os outros dão a volta inteira
+
+
+def giro(cena, nome, pasta, n):
+    """Gira o objeto (todas as peças juntas) em volta do eixo vertical e salva n quadros com o mesmo recorte."""
+    from PIL import Image
+    piv = bpy.data.objects.new('pivo', None)
+    cena.collection.objects.link(piv)
+    for ob in list(cena.objects):
+        if ob.type in ('MESH', 'FONT') and ob.parent is None:
+            ob.parent = piv
+    cena.render.resolution_x = cena.render.resolution_y = 520
+    cena.cycles.samples = 28
+    destino = os.path.join(pasta, nome + '_giro')
+    os.makedirs(destino, exist_ok=True)
+    arqs = []
+    for k in range(n):
+        if nome in BALANCO:
+            ang = math.radians(BALANCO[nome]) * math.sin(2 * math.pi * k / n)
+        else:
+            ang = 2 * math.pi * k / n
+        piv.rotation_euler = (0, 0, ang)
+        f = os.path.abspath(os.path.join(destino, f'{k:03d}.png'))
+        cena.render.filepath = f
+        bpy.ops.render.render(write_still=True)
+        arqs.append(f)
+    caixa = None
+    for f in arqs:
+        bb = Image.open(f).getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
+        if bb:
+            caixa = bb if caixa is None else (min(caixa[0], bb[0]), min(caixa[1], bb[1]),
+                                              max(caixa[2], bb[2]), max(caixa[3], bb[3]))
+    for f in arqs:
+        im = Image.open(f)
+        im.crop((max(caixa[0] - 6, 0), max(caixa[1] - 6, 0), min(caixa[2] + 6, im.width),
+                 min(caixa[3] + 6, im.height))).save(f)
+    print('ok giro', destino, flush=True)
+
+
 def main():
     pasta = sys.argv[1]
     os.makedirs(pasta, exist_ok=True)
-    nomes = sys.argv[2:] or list(OBJETOS)
+    op = [a for a in sys.argv[2:] if a.startswith('--giro=')]
+    nomes = [a for a in sys.argv[2:] if not a.startswith('--')] or list(OBJETOS)
     for nome in nomes:
         cena = limpar()
         OBJETOS[nome]()
+        if op:
+            giro(cena, nome, pasta, int(op[0].split('=')[1]))
+            continue
         saida = os.path.abspath(os.path.join(pasta, nome + '.png'))
         cena.render.filepath = saida
         bpy.ops.render.render(write_still=True)

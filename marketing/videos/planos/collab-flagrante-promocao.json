@@ -116,9 +116,9 @@
      "sirene"
     ],
     "pos": "dir",
-    "dx": 290,
-    "y": 640,
-    "alt": 380,
+    "dx": 340,
+    "y": 560,
+    "alt": 240,
     "som": ""
    },
    {
@@ -129,9 +129,9 @@
      "pino"
     ],
     "pos": "esq",
-    "dx": 330,
+    "dx": 340,
     "y": 560,
-    "alt": 340,
+    "alt": 230,
     "som": "whoosh"
    }
   ],
@@ -255,9 +255,9 @@
      "caixa"
     ],
     "pos": "dir",
-    "dx": 260,
-    "y": 1120,
-    "alt": 360,
+    "dx": 350,
+    "y": 1240,
+    "alt": 220,
     "rotulo": "ENVIAMOS PRA TODO O BRASIL",
     "tam_rot": 42,
     "som": ""
@@ -331,9 +331,9 @@
      "calendario"
     ],
     "pos": "dir",
-    "dx": 290,
-    "y": 700,
-    "alt": 400,
+    "dx": 340,
+    "y": 620,
+    "alt": 250,
     "rotulo": "SÓ ATÉ SEGUNDA!",
     "som": "tique"
    }
@@ -347,9 +347,9 @@
      "balao"
     ],
     "pos": "dir",
-    "dx": 290,
-    "y": 700,
-    "alt": 330,
+    "dx": 340,
+    "y": 620,
+    "alt": 210,
     "rotulo": "COMENTA A PEÇA!",
     "som": ""
    }
