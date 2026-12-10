@@ -3,7 +3,7 @@
 
 Uso: python3 marketing/scripts/objetos_3d.py <pasta_saida> [nome ...] [--giro=36]
 (--giro: gira o objeto e salva <nome>_giro/000.png... para o objeto girar de verdade no vídeo)
-Objetos: sirene, pino, cartao, caixa, calendario, balao
+Objetos: sirene, pino, cartao, caixa, calendario, balao, porta
 Cada um vira <nome>.png (RGBA, ~900 px), pronto para o render_institucional_v3.py (pasta videos/objetos).
 """
 import math
@@ -11,7 +11,7 @@ import os
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 TAM = 900
 
@@ -299,7 +299,75 @@ def balao():
     luzes_e_camera(alvo=(0, 0, 0.8), dist=5.2, alt=0.4, az=-20)
 
 
-OBJETOS = dict(sirene=sirene, pino=pino, cartao=cartao, caixa=caixa, calendario=calendario, balao=balao)
+def prisma(pts, esp, nome):
+    """Polígono no plano XZ extrudado em Y (espessura esp)."""
+    import bmesh
+    me = bpy.data.meshes.new(nome)
+    ob = bpy.data.objects.new(nome, me)
+    bpy.context.scene.collection.objects.link(ob)
+    bm = bmesh.new()
+    vs = [bm.verts.new((x, 0, z)) for x, z in pts]
+    f = bm.faces.new(vs)
+    r = bmesh.ops.extrude_face_region(bm, geom=[f])
+    for v in r['geom']:
+        if isinstance(v, bmesh.types.BMVert):
+            v.co.y += esp
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    return ob
+
+
+def porta():
+    """Porta dianteira de carro usada (lataria), prata, vista de fora."""
+    tinta = mat('tinta', (0.95, 0.66, 0.0), metal=0.55, rug=0.32, coat=1.0)
+    preto = mat('preto', (0.03, 0.03, 0.03), rug=0.5)
+    vidro = mat('vidro', (0.10, 0.13, 0.16), metal=0.2, rug=0.05, coat=1.0)
+    borracha = mat('borracha', (0.02, 0.02, 0.02), rug=0.85)
+    fora = [(0.0, 0.0), (1.02, 0.0), (1.10, 0.10), (1.12, 0.62), (1.06, 0.66), (0.62, 1.10),
+            (0.06, 1.12), (0.0, 1.06)]
+    pele = aplicar(prisma(fora, 0.07, 'pele'), tinta)
+    furo = prisma([(0.08, 0.68), (0.98, 0.68), (0.60, 1.04), (0.10, 1.05)], 0.3, 'furo')
+    furo.location.y = -0.1
+    b = pele.modifiers.new('furo', 'BOOLEAN')
+    b.object = furo
+    b.operation = 'DIFFERENCE'
+    bpy.context.view_layer.objects.active = pele
+    bpy.ops.object.modifier_apply(modifier='furo')
+    bpy.data.objects.remove(furo)
+    suave(pele, bisel=0.012, seg=4)
+    pele.modifiers['bisel'].limit_method = 'ANGLE'
+    # vidro levemente recuado e borracha da linha de cintura
+    v = aplicar(prisma([(0.08, 0.68), (0.98, 0.68), (0.60, 1.04), (0.10, 1.05)], 0.006, 'vidro'), vidro)
+    v.location.y = 0.035
+    aplicar(caixa_(0.92, 0.02, 0.025, (0.53, -0.002, 0.665)), borracha)
+    # vinco da lateral
+    vinco = aplicar(caixa_(1.06, 0.012, 0.018, (0.56, -0.004, 0.47)), tinta)
+    suave(vinco, bisel=0.006)
+    # maçaneta e base do retrovisor
+    mac = aplicar(caixa_(0.17, 0.035, 0.035, (0.16, -0.02, 0.56)), tinta)
+    suave(mac, bisel=0.015)
+    aplicar(caixa_(0.09, 0.02, 0.06, (0.08, -0.008, 0.56)), preto)
+    aplicar(prisma([(0.86, 0.66), (1.04, 0.66), (0.90, 0.80)], 0.06, 'retro'), preto).location.y = -0.04
+    piv = bpy.data.objects.new('pivo_porta', None)
+    bpy.context.scene.collection.objects.link(piv)
+    for ob in list(bpy.context.scene.objects):
+        if ob.type == 'MESH':
+            # curvatura da lataria (em todas as peças, para maçaneta e vinco acompanharem)
+            mw = ob.matrix_world.copy()
+            for vtx in ob.data.vertices:
+                w = mw @ vtx.co
+                xx = w.x / 0.56 - 1
+                w.y -= 0.05 * (1 - xx * xx) + 0.03 * (1 - ((w.z - 0.45) / 0.6) ** 2)
+                w.x -= 0.56
+                vtx.co = w
+            ob.matrix_world = Matrix()
+            ob.parent = piv
+    bpy.context.scene.world.node_tree.nodes['Background'].inputs[1].default_value = 0.12
+    luzes_e_camera(alvo=(0, 0, 0.56), dist=3.6, alt=0.35, lente=80, az=-36)
+
+
+OBJETOS = dict(sirene=sirene, pino=pino, cartao=cartao, caixa=caixa, calendario=calendario, balao=balao, porta=porta)
 
 
 def recortar(png):
