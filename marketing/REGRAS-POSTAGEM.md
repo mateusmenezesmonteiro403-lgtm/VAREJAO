@@ -28,6 +28,7 @@
 ## Horários (definido pelo dono em 06/12)
 - **Vídeos do Claudenir: meio-dia (12h)**. Só Reels; o dono reposta no Story.
 - **Zé Pistão: vídeo TODO DIA às 18h** (seg–sáb), no Reels e no Story. Sábado é o "feliz fim de semana".
+- **Essência do Zé Pistão (filho do dono, 10/12):** o Zé é DICA do dia a dia com o carro. O vídeo inteiro é gancho + dica útil (sinal de defeito, cuidado, cilada); a promoção ou a loja entram SÓ no final, em uma frase. Vídeo do Zé que é só propaganda foge da proposta.
 - Semana de campanha da promoção 30% (07–14/12, estendida por causa do feriado de 08/12): ver `campanhas/2026-12-promo30.md`.
 
 ## Mensagens de preço pro cliente (direct/WhatsApp, pedido do dono 07/12)
