@@ -647,7 +647,12 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
             oy = cy + (k - (n - 1) / 2) * alt * 0.35
             esc = (0.5 + 0.5 * ease_back(dk / 0.45)) * (1 - 0.3 * (1 - ease_out(rest / 0.2)))
             ent = (1 - ease_out(dk / 0.4)) * 380 * dirx
-            colar(fr, halo(int(alt * 0.62)), ox + ent, oy, escala=esc, alpha=a * 0.8)
+            if nome == 'sirene':  # luz de viatura piscando
+                pis = 0.55 + 0.45 * max(0.0, math.sin(dk * 2 * math.pi * 2.6))
+                colar(fr, halo(int(alt * 0.95), cor=(255, 30, 20)), ox + ent, oy - alt * 0.1, escala=esc,
+                      alpha=a * pis)
+            else:
+                colar(fr, halo(int(alt * 0.62)), ox + ent, oy, escala=esc, alpha=a * 0.8)
             if g is not None:
                 colar(fr, g, ox + ent, oy, escala=esc, alpha=ease_out(dk / 0.15) * ease_out(rest / 0.15))
         if e.get('rotulo'):

@@ -269,7 +269,7 @@ def calendario():
     texto('DEZ', 0.2, (0, 0.085, 1.16), rot, branco, prof=0.008, fonte=FONTE)
     texto('14', 0.72, (0, 0.06, 0.52), rot, verm, prof=0.01, fonte=FONTE)
     texto('SEGUNDA', 0.13, (0, 0.025, 0.16), rot, preto, prof=0.005, fonte=FONTE)
-    luzes_e_camera(alvo=(0, 0, 0.7), dist=5.0, alt=0.55, az=-22)
+    luzes_e_camera(alvo=(0, 0, 0.7), dist=5.0, alt=0.55, az=-8)
 
 
 def balao():
@@ -312,7 +312,7 @@ def recortar(png):
         im.crop((max(bb[0] - m, 0), max(bb[1] - m, 0), min(bb[2] + m, im.width), min(bb[3] + m, im.height))).save(png)
 
 
-BALANCO = {'calendario': 40, 'balao': 35}  # estes balançam (frente bonita); os outros dão a volta inteira
+BALANCO = {'calendario': 18, 'balao': 30}  # estes balançam (frente bonita); os outros dão a volta inteira
 
 
 def giro(cena, nome, pasta, n):
