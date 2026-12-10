@@ -27,3 +27,4 @@ Promoção 30% **PAUSADA** até o dono liberar o lançamento. Stories seguem com
 | Dia | 7h30 Story | 12h | 18h (Reel + Story) |
 |---|---|---|---|
 | Ter 08/12 (feriado) | Bom dia feriado + "estendemos até segunda" (auto) · 7h Zé feriado ✅ (Reel 18104216867197390 + Story 18424236280086660) | — | Zé: motor (agendado) |
+| Qui 10/12 | Story promoção ✅ (18031677926869592) | Collab "Desmanche flagrado" com @gleitonsantanaoficial e @adsumusnasestradas, agendado pelo dono no app (não postar pelo Windsor) | — |
