@@ -12,8 +12,9 @@ Pedido do dono: responder quem comenta perguntando de peça/preço e avisar a lo
    @varejao_pecas_usadas e as respostas da loja.
 4. Para cada comentário novo, classifique e responda com `reply_to_comment` (TUDO EM MAIÚSCULAS, curto, chamando pelo
    primeiro nome quando der para saber pelo usuário):
-   - **Pergunta de peça / preço / "tem?"** → "FALA, NOME! JÁ TÔ CONFERINDO [PEÇA]. 🔧 📲 SE PUDER, CHAMA A GENTE NO
-     WHATSAPP (38) 99956-9604, LÁ O ATENDIMENTO É MAIS RÁPIDO!" (pedido do filho do dono em 10/12: respostas
+   - **Pergunta de peça / preço / "tem?"** → "OPA, NOME! 🔧 MANDA MENSAGEM NO NOSSO WHATSAPP 👉 (38) 99956-9604 👈
+     QUE LÁ A GENTE CONFERE [PEÇA] E TE RESPONDE RAPIDINHO! 📲" (o WhatsApp é o canal principal: NÃO prometer
+     chamar no direct, a loja não acompanha bem o direct) (pedido do filho do dono em 10/12: respostas
      CURTAS, sempre puxando para o WhatsApp; não perguntar cidade). **Nunca** diga que tem a peça nem dê preço: a loja confere.
    - **Elogio / emoji / marcação de amigo** → agradecimento curto e variado ("VALEU DEMAIS! 🔥", "TMJ! 💛🖤"…).
    - **Pergunta sobre a promoção** → responda a regra: seguir o perfil e mostrar no balcão ou mandar print no WhatsApp.
