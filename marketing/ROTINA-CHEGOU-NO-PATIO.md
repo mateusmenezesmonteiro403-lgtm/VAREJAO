@@ -3,11 +3,11 @@
 Aprovada pelo filho do dono em 11/12/2026. Objetivo: vender peças específicas e qualificar compradores
 (quem procura aquele carro/aquela peça), com anúncio pequeno (R$9/dia por 2–3 dias).
 
-## A. Chegou carro no pátio
+## A. Chegou carro no pátio (leilão, inteiro ou batido — não precisa falar da batida)
 ### O que a loja manda (pelo chat, de uma vez)
 1. Vídeo de 20–40 s com o Claudenir andando em volta do carro (celular em pé, sem música).
 2. 6 a 10 fotos: frente, traseira, laterais, motor (capô aberto), painel/interior, rodas, lanternas/faróis.
-3. Dados: modelo, ano, motor (ex.: 1.0 8V flex), câmbio (manual/automático), cor, o que está bom e o que bateu.
+3. Dados: modelo, ano, motor (ex.: 1.0 8V flex), câmbio (manual/automático), cor e o que está bom (vale para carro de leilão, inteiro ou batido).
 4. Número de peças de alto valor do carro (motor, câmbio, módulo, painel) — sem preço no post.
 
 ### O que o Claude entrega
