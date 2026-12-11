@@ -4,4 +4,4 @@
 - Formato: Story 1080x1920, postar no Instagram e na página do Facebook.
 - Mensagem: 1.000 SEGUIDORES! MIL VEZES OBRIGADO! + 30% EM TUDO SÓ ATÉ SEGUNDA (14/12).
 - Composição: raios de explosão amarelos, logo grande no topo, "1.000" 3D gigante inclinado com linhas de velocidade,
-  pincelada "SEGUIDORES!", Claudenir de braços abertos no pátio (estoque atrás), agradecimento 3D e selo da promo.
+  pincelada "SEGUIDORES!", Claudenir de braços abertos na frente das prateleiras de portas (foto escolhida pelo dono), agradecimento 3D e selo da promo.
