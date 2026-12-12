@@ -299,6 +299,56 @@ def balao():
     luzes_e_camera(alvo=(0, 0, 0.8), dist=5.2, alt=0.4, az=-20)
 
 
+def svg_solido(arq, esp, m, nome, larg=1.6, ref=None):
+    """Importa um SVG como curva, ajusta para a largura larg (m), extruda esp (m) e deixa de pé no plano XZ.
+    ref: (escala, centro) de outro SVG do mesmo viewBox, para as camadas ficarem alinhadas."""
+    antes = set(bpy.data.objects)
+    bpy.ops.import_curve.svg(filepath=arq)
+    novos = [o for o in bpy.data.objects if o not in antes and o.type == 'CURVE']
+    ob = novos[0]
+    for o in novos[1:]:
+        bpy.data.objects.remove(o)
+    pts = [ob.matrix_world @ p.co for sp in ob.data.splines for p in sp.bezier_points]
+    xs = [p.x for p in pts]
+    ys = [p.y for p in pts]
+    if ref is None:
+        k = larg / (max(xs) - min(xs))
+        c = ((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2)
+    else:
+        k, c = ref
+    ob.data.dimensions = '2D'
+    ob.data.fill_mode = 'BOTH'
+    ob.data.extrude = esp / k
+    ob.data.bevel_depth = esp * 0.3 / k
+    ob.data.bevel_resolution = 4
+    ob.data.resolution_u = 24
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.convert(target='MESH')
+    ob = bpy.context.object
+    ob.name = nome
+    for v in ob.data.vertices:
+        w = ob.matrix_world @ v.co
+        v.co = ((w.x - c[0]) * k, -w.z * k, (w.y - c[1]) * k)
+    ob.matrix_world = Matrix.Identity(4)
+    return suave(aplicar(ob, m)), (k, c)
+
+
+def whatsapp():
+    """Ícone do WhatsApp em 3D: corpo verde (#25D366) e símbolo branco em relevo na frente."""
+    obj = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'videos', 'objetos')
+    verde = mat('verde', (0.008, 0.36, 0.07), rug=0.2, coat=1.0)
+    branco = mat('branco', (0.78, 0.78, 0.78), rug=0.3, coat=0.5)
+    corpo, ref = svg_solido(os.path.join(obj, 'whatsapp-contorno.svg'), 0.12, verde, 'corpo')
+    simb, _ = svg_solido(os.path.join(obj, 'whatsapp-simbolo.svg'), 0.06, branco, 'simbolo', ref=ref)
+    for o in (corpo, simb):
+        o.location = (0, 0, 0.9)
+    simb.location.y = -0.21
+    luzes_e_camera(alvo=(0, 0, 0.9), dist=6.4, alt=0.35, az=-18)
+
+
 def prisma(pts, esp, nome):
     """Polígono no plano XZ extrudado em Y (espessura esp)."""
     import bmesh
@@ -367,7 +417,7 @@ def porta():
     luzes_e_camera(alvo=(0, 0, 0.56), dist=3.6, alt=0.35, lente=80, az=-36)
 
 
-OBJETOS = dict(sirene=sirene, pino=pino, cartao=cartao, caixa=caixa, calendario=calendario, balao=balao, porta=porta)
+OBJETOS = dict(sirene=sirene, pino=pino, cartao=cartao, caixa=caixa, calendario=calendario, balao=balao, porta=porta, whatsapp=whatsapp)
 
 
 def recortar(png):
@@ -380,7 +430,7 @@ def recortar(png):
         im.crop((max(bb[0] - m, 0), max(bb[1] - m, 0), min(bb[2] + m, im.width), min(bb[3] + m, im.height))).save(png)
 
 
-BALANCO = {'calendario': 18, 'balao': 30}  # estes balançam (frente bonita); os outros dão a volta inteira
+BALANCO = {'calendario': 18, 'balao': 30, 'whatsapp': 35}  # estes balançam (frente bonita); os outros dão a volta inteira
 
 
 def giro(cena, nome, pasta, n):
