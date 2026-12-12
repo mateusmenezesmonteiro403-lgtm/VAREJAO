@@ -191,12 +191,23 @@ const MODELO_DESMONTE = [
 ];
 let pecas = [];
 const carroDe = (pl) => carros.find((c) => c.placa === pl);
+const MONTADORAS = { Chevrolet: ['Onix', 'Prisma', 'Celta', 'Corsa', 'Classic', 'Cobalt', 'Spin', 'S10', 'Montana', 'Agile', 'Cruze', 'Tracker', 'Vectra', 'Astra', 'Kadett', 'Monza', 'Chevette', 'Opala', 'Blazer'],
+  Fiat: ['Uno', 'Mille', 'Palio', 'Siena', 'Strada', 'Punto', 'Idea', 'Doblò', 'Fiorino', 'Toro', 'Argo', 'Cronos', 'Mobi', 'Grand Siena', 'Weekend', 'Tempra', 'Marea', 'Stilo'],
+  Volkswagen: ['Gol', 'Voyage', 'Saveiro', 'Parati', 'Fox', 'CrossFox', 'Polo', 'Up', 'Golf', 'Jetta', 'Santana', 'Kombi', 'Amarok', 'T-Cross', 'Virtus', 'Fusca', 'Passat'],
+  Ford: ['Ka', 'Fiesta', 'Focus', 'EcoSport', 'Ranger', 'Courier', 'Escort', 'Corcel', 'Del Rey', 'F-1000', 'Fusion'],
+  Renault: ['Clio', 'Sandero', 'Logan', 'Duster', 'Kwid', 'Symbol', 'Mégane', 'Scénic', 'Oroch', 'Master'],
+  Honda: ['Civic', 'Fit', 'City', 'HR-V', 'WR-V', 'CR-V'], Toyota: ['Corolla', 'Etios', 'Yaris', 'Hilux', 'SW4', 'Bandeirante'],
+  Hyundai: ['HB20', 'HB20S', 'Creta', 'Tucson', 'ix35', 'i30', 'HR'], Nissan: ['March', 'Versa', 'Sentra', 'Kicks', 'Livina', 'Frontier'],
+  Peugeot: ['206', '207', '208', '307', '2008', 'Partner', 'Hoggar'], 'Citroën': ['C3', 'C4', 'Xsara Picasso', 'Aircross', 'Berlingo'],
+  Mitsubishi: ['L200', 'Pajero', 'Lancer', 'ASX'], Jeep: ['Renegade', 'Compass'], Kia: ['Picanto', 'Cerato', 'Sportage', 'Soul'], Outra: [] };
+const descVeic = (v) => v ? [v.marca !== 'Outra' ? v.marca : '', v.modelo, v.versao, v.ano].filter(Boolean).join(' ') : '';
+const descPeca = (p) => carroDe(p.placa) ? descCarro(p.placa) : (descVeic(p.veic) || 'Estoque antigo');
 const descCarro = (pl) => { const c = carroDe(pl); return c ? `${c.modelo} ${c.ano}` : 'Estoque antigo'; };
 let loteImpressao = [];
 
 function etiquetaHTML(p) {
   return `<div class="etq"><div class="etq-top"><b>VAREJÃO</b><span>${fmtCod(p.cod)}</span></div>
-  <div class="etq-nome">${esc(p.nome)}</div><div class="etq-info">${esc(descCarro(p.placa))}${carroDe(p.placa) ? ' · ' + esc(p.placa) : ''}</div>
+  <div class="etq-nome">${esc(p.nome)}</div><div class="etq-info">${esc(descPeca(p))}${carroDe(p.placa) ? ' · ' + esc(p.placa) : (p.veic?.cor ? ' · ' + esc(p.veic.cor) : '')}</div>
   <div class="etq-info">📍 ${esc(p.local || '—')}${p.etq ? ' · Detran ' + esc(p.etq) : ''}</div><div class="etq-bar">${barras(p.cod)}</div></div>`;
 }
 function imprimirEtiquetas(lista) {
@@ -217,6 +228,13 @@ T.desmonte = () => `<div class="topo"><div><h1>Desmontar e etiquetar</h1><div cl
       <label>Onde vai guardar<input name="local" placeholder="Ex.: Galpão A · Prateleira 3"></label>
       <label>Estado<select name="estado"><option>Bom</option><option>Com detalhe</option><option>Para recuperar</option></select></label>
     </div>
+    <fieldset class="grupo" id="veicAntigo" hidden><legend>De qual carro é a peça?</legend><div class="aviso-ex" style="margin-bottom:10px">Peça que já estava no pátio, sem carro lançado: diga de qual carro ela é, para sair na etiqueta e na busca.</div>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end">
+      <label>Montadora<select name="marca">${Object.keys(MONTADORAS).map((m) => `<option>${m}</option>`).join('')}</select></label>
+      <label>Modelo<input name="modelo" list="listaModelos" placeholder="Ex.: Gol" autocomplete="off"></label><datalist id="listaModelos"></datalist>
+      <label>Ano<input name="anoV" inputmode="numeric" placeholder="Ex.: 2010 ou 2008 a 2012"></label>
+      <label>Versão / motor<input name="versao" placeholder="Ex.: G5 1.0, 4 portas"></label>
+      <label>Cor<input name="cor" placeholder="Opcional"></label></div></fieldset>
     ${MODELO_DESMONTE.map(([g, itens]) => `<fieldset class="grupo"><legend>${g}</legend><div class="ckgrade">${itens.map((it) => { const [nome, l] = it.split('|');
       return l ? `<div class="ckl"><span>${nome}</span><label class="ck mini"><input type="checkbox" name="p" value="${nome} lado esquerdo">E</label><label class="ck mini"><input type="checkbox" name="p" value="${nome} lado direito">D</label></div>`
         : `<label class="ck"><input type="checkbox" name="p" value="${nome}">${nome}</label>`; }).join('')}</div></fieldset>`).join('')}
@@ -235,10 +253,10 @@ T.estoque = () => { const disp = pecas.filter((p) => !p.vendida);
 function linhasEst(q, f) {
   q = q.trim().toLowerCase(); const cod = achaPeca(q);
   let l = pecas.filter((p) => f === 't' || (f === 'v' ? p.vendida : !p.vendida));
-  if (q) l = cod && /^(vj)?-?\d+$/.test(q.replace(/\s/g, '')) ? [cod] : l.filter((p) => `${p.cod} ${p.nome} ${descCarro(p.placa)} ${p.placa} ${p.local}`.toLowerCase().includes(q));
+  if (q) l = cod && /^(vj)?-?\d+$/.test(q.replace(/\s/g, '')) ? [cod] : l.filter((p) => `${p.cod} ${p.nome} ${descPeca(p)} ${p.placa} ${p.local}`.toLowerCase().includes(q));
   if (!l.length) return '<div class="vazio">Nenhuma peça encontrada</div>';
   return `<table class="stack"><thead><tr><th>Código</th><th>Peça</th><th>Carro</th><th>Onde está</th><th>Situação</th><th></th></tr></thead><tbody>${l.slice().reverse().map((p) => `<tr>
-    <td><b style="font-family:monospace;white-space:nowrap">${fmtCod(p.cod)}</b></td><td>${esc(p.nome)}${p.estado !== 'Bom' ? ` <span class="tag av">${esc(p.estado)}</span>` : ''}</td><td>${esc(descCarro(p.placa))}</td><td>${esc(p.local || '—')}</td>
+    <td><b style="font-family:monospace;white-space:nowrap">${fmtCod(p.cod)}</b></td><td>${esc(p.nome)}${p.estado !== 'Bom' ? ` <span class="tag av">${esc(p.estado)}</span>` : ''}</td><td>${esc(descPeca(p))}</td><td>${esc(p.local || '—')}</td>
     <td>${p.vendida ? `<span class="tag cinza">Vendida ${fmtD(p.vendida)}</span>` : '<span class="tag ok">No pátio</span>'}</td>
     <td><div style="display:flex;gap:6px;flex-wrap:wrap">${p.vendida ? '' : `<button class="btn s" data-vender="${p.cod}">Vender</button>`}<button class="btn s" data-reimpr="${p.cod}">🏷️ Etiqueta</button>${perfil === 'Chefe' ? `<button class="btn s" data-excluir="${p.cod}" style="color:var(--ruim)" aria-label="Excluir peça ${fmtCod(p.cod)}" title="Excluir peça">🗑️</button>` : ''}</div></td></tr>`).join('')}</tbody></table>`;
 }
@@ -265,17 +283,22 @@ function bindDesmonte(m) {
   const fm = m.querySelector('#fDesm'); if (!fm) return;
   const conta = () => { const n = fm.querySelectorAll('input[name=p]:checked').length + fm.outras.value.split('\n').filter((s) => s.trim()).length; m.querySelector('#contaDesm').textContent = `${n} peça${n === 1 ? '' : 's'} marcada${n === 1 ? '' : 's'}`; };
   fm.oninput = conta;
+  const va = m.querySelector('#veicAntigo'), dl = m.querySelector('#listaModelos');
+  const mostraVeic = () => { const antigo = !fm.placa.value; va.hidden = !antigo; fm.modelo.required = antigo; fm.anoV.required = antigo; };
+  const modelos = () => { dl.innerHTML = MONTADORAS[fm.marca.value].map((x) => `<option value="${x}">`).join(''); };
+  fm.placa.onchange = mostraVeic; fm.marca.onchange = () => { modelos(); fm.modelo.value = ''; }; mostraVeic(); modelos();
   fm.onsubmit = (e) => { e.preventDefault(); const d = new FormData(fm);
     const nomes = [...d.getAll('p'), ...String(d.get('outras')).split('\n').map((s) => s.trim()).filter(Boolean)];
     if (!nomes.length) { toast('Marque pelo menos uma peça'); return; }
-    const novas = nomes.map((nome) => ({ cod: codPeca(pecas.length + 1), nome, placa: d.get('placa'), local: d.get('local'), estado: d.get('estado'), etq: '', entrada: new Date(HOJE), vendida: null }));
+    const novas = nomes.map((nome) => ({ cod: codPeca(pecas.length + 1), nome, placa: d.get('placa'), local: d.get('local'), estado: d.get('estado'), etq: '', entrada: new Date(HOJE), vendida: null,
+      veic: d.get('placa') ? null : { marca: d.get('marca'), modelo: d.get('modelo').trim(), ano: d.get('anoV').trim(), versao: d.get('versao').trim(), cor: d.get('cor').trim() } }));
     novas.forEach((p, i) => { p.cod = codPeca(pecas.length + 1); pecas.push(p); });
     toast(`${novas.length} peças lançadas no estoque`); tela = 'estoque'; render(); imprimirEtiquetas(novas); };
 }
 let codVenda = '';
 function excluirPeca(cod) {
   if (perfil !== 'Chefe') return; const p = pecas.find((x) => x.cod === cod); if (!p) return;
-  const c = modal(`<h2>Excluir peça ${fmtCod(p.cod)}?</h2><p><b>${esc(p.nome)}</b> · ${esc(descCarro(p.placa))}</p><p class="aviso-ex">Ela sai do estoque e o código não volta a ser usado. Só o dono pode excluir.</p>
+  const c = modal(`<h2>Excluir peça ${fmtCod(p.cod)}?</h2><p><b>${esc(p.nome)}</b> · ${esc(descPeca(p))}</p><p class="aviso-ex">Ela sai do estoque e o código não volta a ser usado. Só o dono pode excluir.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="okEx" style="background:var(--ruim);color:#fff;border-color:var(--ruim)">Sim, excluir</button><button class="btn s" data-fechar>Cancelar</button></div>`);
   c.querySelector('#okEx').onclick = () => { pecas.splice(pecas.indexOf(p), 1); c.innerHTML = ''; render(); toast(`Peça excluída: ${fmtCod(p.cod)} ${p.nome}`); };
 }
@@ -818,7 +841,7 @@ function render() {
     const lerCod = () => { const p = achaPeca(cv.value); if (!cv.value.trim()) { ic.textContent = ''; return; }
       if (!p) { ic.innerHTML = '<b style="color:var(--ruim)">Código não encontrado no estoque</b>'; return; }
       if (p.vendida) { ic.innerHTML = `<b style="color:var(--ruim)">${fmtCod(p.cod)} já foi vendida em ${fmtD(p.vendida)}</b>`; return; }
-      fv.peca.value = p.nome; fv.placa.value = carroDe(p.placa) ? p.placa : ''; if (p.etq) fv.etq.value = p.etq; ic.innerHTML = `✓ <b>${fmtCod(p.cod)}</b> · ${esc(p.nome)} · ${esc(descCarro(p.placa))} · 📍 ${esc(p.local || '—')}`; };
+      fv.peca.value = p.nome; fv.placa.value = carroDe(p.placa) ? p.placa : ''; if (p.etq) fv.etq.value = p.etq; ic.innerHTML = `✓ <b>${fmtCod(p.cod)}</b> · ${esc(p.nome)} · ${esc(descPeca(p))} · 📍 ${esc(p.local || '—')}`; };
     cv.oninput = lerCod; cv.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); lerCod(); fv.valor.focus(); } }; lerCod(); codVenda = '';
     if (fv.querySelector('#cadNaVenda')) fv.querySelector('#cadNaVenda').onclick = () => cadastroCli((novo) => { const o = new Option(`${novo.nome} · ${novo.doc}`, novo.id); sc.add(o); sc.value = novo.id; ajusta(); });
     fv.onsubmit = (e) => { e.preventDefault(); const d = new FormData(fv), id = vendas.length + 1, forma = d.get('forma') === 'Crédito parcelado' ? `Crédito ${d.get('parc')}x` : d.get('forma');
