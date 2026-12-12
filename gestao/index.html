@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varejão Gestão</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Protótipo clicável do sistema de gestão de um desmanche de peças usadas: carros comprados lançados pela placa com barra mostrando se já se pagaram, vendas de peças com vendedor e forma de pagamento, notas a prazo com aviso de cobrança e baixa, caixa de entradas e saídas, balanço por vendedor e uma análise automática dos gastos. Visual amarelo e preto, com troca de perfil entre chefe, financeiro e vendedor. Parecido com um ERP ou PDV de loja.">
+<style>
+/* VOICE: balcão de desmanche — direto, números grandes, poucas palavras.
+   IDEA: o caderno do balcão virando tela: cada carro é uma ficha, cada venda uma notinha.
+   PICTURE: no Início, a fila de carros com a barra "já se pagou?" e os avisos de cobrança.
+   COLOUR and TYPE: amarelo #FCD106 e preto da marca; Inter Display Black Italic nos títulos.
+   LAYOUT: menu lateral (embaixo no celular), conteúdo em cartões que empilham abaixo de 600px. */
+@font-face{font-family:"ID";font-weight:900;font-style:italic;src:url("fontes/InterDisplay-BlackItalic.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"IB";font-weight:800;src:url("fontes/Inter-ExtraBold.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light dark;--am:#FCD106;--pr:#111;--bg:light-dark(#f4f2ea,#0e0e0f);--card:light-dark(#fff,#1a1a1c);--ink:light-dark(#151515,#f1f1f1);--mut:light-dark(#6b6b6b,#a3a3a3);--lin:light-dark(#e6e2d6,#2c2c30);--ok:#1f9d55;--ruim:#d62f2f;--av:#e28a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"ID","Arial Black",sans-serif;font-style:italic;font-weight:900;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px}h3{font-size:17px}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+nav{background:var(--pr);color:#fff;padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}nav>*{flex:none}
+nav img{width:120px;border-radius:12px;margin:0 0 14px 6px}
+nav button{display:flex;align-items:center;gap:10px;background:none;border:0;color:#d8d8d8;text-align:left;padding:11px 12px;border-radius:12px;cursor:pointer;font-family:"IB",system-ui;font-weight:800;font-size:15px;min-height:44px}
+nav button:hover{background:#222}nav button.on{background:var(--am);color:var(--pr)}
+nav .bolha{margin-left:auto;background:var(--ruim);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+nav .perfil{margin-top:auto;border-top:1px solid #2a2a2a;padding-top:12px;font-size:13px;color:#aaa}
+nav .perfil select{width:100%;margin-top:6px;background:#1c1c1c;border:1px solid #333;border-radius:10px;padding:9px;color:#fff}
+main{padding:clamp(16px,3vw,36px);display:grid;gap:22px;align-content:start;max-width:1240px;width:100%}
+.topo{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.aviso-ex{font-size:13px;color:var(--mut)}
+.grade{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--lin);border-radius:18px;padding:18px}
+.kpi small{display:block;color:var(--mut);font-size:13px}.kpi b{font:900 italic clamp(24px,3vw,32px)/1.1 "ID",sans-serif;white-space:nowrap}
+.kpi .d{font-size:13px;margin-top:4px}
+.alerta{background:#fff1c2;color:#3b2a00;border:2px solid var(--am);border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.btn{background:var(--am);color:var(--pr);border:2px solid var(--pr);border-radius:999px;padding:10px 18px;font-family:"IB",system-ui;font-weight:800;cursor:pointer;min-height:44px;white-space:nowrap}
+.btn.s{background:transparent;color:var(--ink);border-color:var(--lin)}.btn.p{background:var(--pr);color:var(--am)}
+.btn:hover{filter:brightness(1.05)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--lin)}
+td{padding:11px 10px;border-bottom:1px solid var(--lin);vertical-align:middle}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.barra{height:12px;background:var(--lin);border-radius:99px;overflow:hidden}.barra i{display:block;height:100%;background:var(--am);border-radius:99px}
+.barra.ok i{background:var(--ok)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.ok{background:#d9f5e4;color:#11603a}.tag.ruim{background:#fde0e0;color:#8f1c1c}.tag.av{background:#ffeccc;color:#7a4a00}.tag.cinza{background:var(--lin);color:var(--ink)}
+form.f{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end}
+label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+input,select{background:var(--bg);border:2px solid var(--lin);border-radius:12px;padding:11px 12px;min-height:46px;font-size:16px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--am)}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.carros{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.carro{cursor:pointer;display:grid;gap:10px}.carro:hover{border-color:var(--am)}
+.placa{display:inline-block;font:800 15px/1 "IB",monospace;letter-spacing:.08em;background:#fff;color:#111;border:2px solid #111;border-radius:6px;padding:5px 8px;border-top:6px solid #1747a6}
+.lin{display:flex;justify-content:space-between;gap:10px;font-size:14px}.lin span{color:var(--mut)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}#resPeca .lin,#resCompat .lin{flex-wrap:wrap;align-items:center}#resPeca .tag,#resCompat .tag{flex:none}
+label.ck{display:flex;gap:12px;align-items:center;padding:8px 0;font-weight:600;color:var(--pr)}label.ck input{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--pr)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.modal .card{width:min(560px,100%);max-height:90vh;overflow:auto;display:grid;gap:14px}
+.nota{background:#fff;color:#111;border:1px dashed #999;border-radius:12px;padding:18px;font-size:14px;display:grid;gap:8px}
+.nota .ass{margin-top:26px;border-top:1px solid #111;padding-top:4px;text-align:center;font-size:12px}
+.ia p{margin:0}.ia li{margin:6px 0}
+.cat{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.vazio{color:var(--mut);text-align:center;padding:24px}
+.toast{position:fixed;bottom:20px;left:50%;translate:-50% 0;background:var(--pr);color:var(--am);padding:12px 20px;border-radius:999px;font-weight:700;z-index:10}
+@media(max-width:860px){.app{grid-template-columns:1fr}nav{position:fixed;bottom:0;top:auto;height:auto;overflow-y:visible;width:100%;flex-direction:row;overflow-x:auto;padding:8px;z-index:5;gap:4px}
+nav img,nav .perfil{display:none}nav button{flex:none;font-size:13px;padding:8px 12px}main{padding-bottom:110px}.trocaperfil{display:block!important}}
+.trocaperfil{display:none}
+@media(max-width:600px){.cat{grid-template-columns:100px minmax(0,1fr) 90px}
+[data-carro]{grid-template-columns:1fr!important}[data-carro] .n{text-align:left}
+.toast{bottom:84px}
+table.stack thead{display:none}table.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--lin)}
+table.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+table.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}
+table.stack td:empty{display:none}table.stack .n{text-align:start}}
+@media(prefers-reduced-motion:no-preference){.card,.btn{transition:border-color .15s,transform .15s}.btn:active{transform:scale(.97)}}
+fieldset.grupo{border:1px solid var(--lin);border-radius:14px;padding:6px 14px 10px;margin:0}fieldset.grupo legend{font-family:"IB",system-ui;font-weight:800;padding:0 6px}
+.ckgrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 16px}.ckgrade label.ck{color:var(--ink);font-weight:500}
+.ckl{display:flex;align-items:center;gap:10px;padding:4px 0}.ckl span{flex:1;font-size:13px;font-weight:500}label.ck.mini{padding:4px 8px;border:2px solid var(--lin);border-radius:10px;gap:6px;color:var(--ink)}
+textarea{background:var(--bg);border:2px solid var(--lin);border-radius:12px;padding:11px 12px;font:inherit;color:inherit;width:100%}
+.etqs-prev{display:flex;flex-wrap:wrap;gap:10px;max-height:50vh;overflow:auto}
+.etq{width:50mm;height:30mm;background:#fff;color:#000;border:1px dashed #999;border-radius:2mm;padding:1.6mm 2mm;display:flex;flex-direction:column;gap:.4mm;font:7pt/1.15 Arial,sans-serif;overflow:hidden;flex:none}
+.etq-top{display:flex;justify-content:space-between;align-items:baseline}.etq-top b{font:900 italic 7pt Arial Black,Arial,sans-serif}.etq-top span{font:700 10pt monospace}
+.etq-nome{font-weight:700;font-size:8pt;line-height:1.1;max-height:2.2em;overflow:hidden}.etq-info{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etq-bar{margin-top:auto;height:8mm}.etq-bar svg{width:100%;height:100%;display:block}
+#impressao{display:none}
+@page{size:A4;margin:10mm}@page etiqueta{size:50mm 30mm;margin:0}
+@media print{body>*:not(#impressao){display:none!important}#impressao{display:block}#impressao .etq{page:etiqueta;border:0;border-radius:0;break-after:page}#impressao .folha{break-inside:avoid;margin-bottom:6mm}#impressao .nota{border:1px dashed #999;font-size:9.5pt;padding:10px;gap:4px}}
+#status{position:fixed;right:12px;bottom:12px;z-index:8;font-size:12px;padding:5px 10px;border-radius:999px;background:var(--card);border:1px solid var(--lin);color:var(--mut)}#status.erro{background:#fde0e0;color:#8f1c1c;border-color:#f3b4b4}
+@media(max-width:860px){#status{bottom:76px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav id="menu" aria-label="Menu"></nav>
+  <main id="tela"><h1>Carregando…</h1></main>
+</div>
+<div id="camada"></div>
+<div id="impressao" aria-hidden="true"></div>
+<div id="status" hidden></div>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script>
+async function app(sb, eu) {
+const HOJE = new Date(); HOJE.setHours(0, 0, 0, 0);
+const dia = (d) => { const x = new Date(HOJE); x.setDate(x.getDate() + d); return x; };
+const fmtD = (d) => d.toLocaleDateString('pt-BR');
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const R = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const so = (s) => String(s || '').replace(/\D/g, '');
+function cpfOk(c) { c = so(c); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false; for (const t of [9, 10]) { let s = 0; for (let i = 0; i < t; i++) s += +c[i] * (t + 1 - i); if ((s * 10 % 11) % 10 !== +c[t]) return false; } return true; }
+function cnpjOk(c) { c = so(c); if (c.length !== 14 || /^(\d)\1+$/.test(c)) return false; const calc = (n) => { const w = n === 12 ? [5,4,3,2,9,8,7,6,5,4,3,2] : [6,5,4,3,2,9,8,7,6,5,4,3,2]; let s = 0; for (let i = 0; i < n; i++) s += +c[i] * w[i]; const r = s % 11; return r < 2 ? 0 : 11 - r; }; return calc(12) === +c[12] && calc(13) === +c[13]; }
+function fmtDoc(c) { c = so(c); return c.length === 11 ? c.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') : c.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5'); }
+const abertoCli = (id) => aPrazo.filter((p) => p.cli === id && !p.pago);
+const meiaNoite = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
+const diasEntre = (a, b) => Math.round((meiaNoite(b) - meiaNoite(a)) / 864e5);
+
+// ---------- dados de exemplo ----------
+const FUNCOES = ['Dono', 'Gerente', 'Vendedor', 'Financeiro / caixa', 'Desmontador', 'Mecânico', 'Motorista', 'Auxiliar de pátio'];
+const VENDEM = ['Dono', 'Gerente', 'Vendedor'];
+const vendedores = []; // todos os funcionários (o nome ficou "vendedores" no código)
+let pagamentos = [];
+const LOJA = { razao: 'RAZÃO SOCIAL DA EMPRESA (conferir no Cartão CNPJ)', fantasia: 'VAREJÃO PEÇAS USADAS', cnpj: '42.144.194/0001-49', ie: 'Inscrição estadual: (preencher)', endereco: 'Av. Castelo Branco, S/N - De Lourdes', cidade: 'Unaí-MG', cep: 'CEP (preencher)', tel: '(38) 99956-9604', insta: '@varejao_pecas_usadas', garantia: 90 };
+let contas = [];
+const carros = [];
+let vendas = [];
+const clientes = [];
+let aPrazo = [];
+let saidas = [];
+const usuarios = [];
+
+// ---------- perfis ----------
+const PERFIS = {
+  Chefe: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'atividade', 'ia', 'equipe', 'loja'],
+  Financeiro: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
+  Vendedor: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'meu'],
+};
+const TELAS = { inicio: 'Início', venda: 'Nova venda', desmonte: 'Desmontar e etiquetar', estoque: 'Estoque de peças', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', compat: 'Compatibilidade', anunciar: 'Anunciar (ML e Shopee)', atividade: 'O que cada um fez' };
+let confirmaLimite = false;
+let perfil = eu.perfil, tela = 'inicio', placaAberta = null, euVendedor = 0;
+
+const recebidoDaVenda = (v) => v.forma === 'A prazo' ? (aPrazo.find((p) => p.venda === v.id)?.pago ? v.valor : 0) : v.valor;
+const vendidoCarro = (pl) => vendas.filter((v) => v.placa === pl).reduce((s, v) => s + v.valor, 0);
+const custoCarro = (c) => c.compra + c.despesas;
+const pendentes = () => aPrazo.filter((p) => !p.pago);
+const contasHoje = () => contas.filter((c) => !c.paga && diasEntre(HOJE, c.venc) <= 2);
+const paraCobrar = () => pendentes().filter((p) => diasEntre(HOJE, p.venc) <= 0);
+const entradas = () => [
+  ...vendas.filter((v) => v.forma !== 'A prazo').map((v) => ({ data: v.data, desc: `${v.peca} (${v.placa})`, forma: v.forma, valor: v.valor })),
+  ...aPrazo.filter((p) => p.pago).map((p) => ({ data: p.pago.data, desc: `Baixa nota a prazo: ${p.cliente}`, forma: p.pago.forma, valor: p.valor })),
+];
+
+const QUEM = { Chefe: 'Claudenir', Financeiro: 'Financeiro', Vendedor: 'Balcão' };
+const atividades = [];
+let relogio = new Date();
+function registra(o) { relogio = new Date(); atividades.push({ quando: new Date(relogio), quem: eu.nome || eu.email, perfil, o }); }
+function toast(t) { if (!/^(Agora você|Na versão|Nesta prévia|Sem conexão|Não deu certo)/.test(t)) registra(t); agendarSync(); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2200); }
+
+// ---------- menu ----------
+function menu() {
+  agendarSync();
+  const m = document.getElementById('menu');
+  m.innerHTML = `<img src="logo.webp" alt="Varejão Peças Usadas">` +
+    PERFIS[perfil].map((k) => `<button data-t="${k}" class="${k === tela ? 'on' : ''}">${TELAS[k]}${k === 'prazo' && paraCobrar().length ? `<span class="bolha">${paraCobrar().length}</span>` : ''}${k === 'pagar' && contasHoje().length ? `<span class="bolha">${contasHoje().length}</span>` : ''}${k === 'equipe' && perfisDb.filter((x) => x.status === 'pendente').length ? `<span class="bolha">${perfisDb.filter((x) => x.status === 'pendente').length}</span>` : ''}</button>`).join('') +
+    `<div class="perfil"><b style="color:#fff">${esc(eu.nome || eu.email)}</b><br>${esc(perfil)}<button class="btn s" id="sair" style="width:100%;margin-top:8px;color:#fff;border-color:#444">Sair</button></div>`;
+  m.querySelectorAll('button[data-t]').forEach((b) => b.onclick = () => { tela = b.dataset.t; placaAberta = null; render(); });
+  m.querySelector('#sair').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+}
+function trocaPerfil(p) { perfil = p; if (!PERFIS[p].includes(tela)) tela = 'inicio'; placaAberta = null; render(); toast(`Agora você está vendo como: ${p}`); }
+
+// ---------- telas ----------
+const T = {};
+
+// ---------- estoque peça por peça (etiqueta com código de barras) ----------
+const C128 = '11011001100 11001101100 11001100110 10010011000 10010001100 10001001100 10011001000 10011000100 10001100100 11001001000 11001000100 11000100100 10110011100 10011011100 10011001110 10111001100 10011101100 10011100110 11001110010 11001011100 11001001110 11011100100 11001110100 11101101110 11101001100 11100101100 11100100110 11101100100 11100110100 11100110010 11011011000 11011000110 11000110110 10100011000 10001011000 10001000110 10110001000 10001101000 10001100010 11010001000 11000101000 11000100010 10110111000 10110001110 10001101110 10111011000 10111000110 10001110110 11101110110 11010001110 11000101110 11011101000 11011100010 11011101110 11101011000 11101000110 11100010110 11101101000 11101100010 11100011010 11101111010 11001000010 11110001010 10100110000 10100001100 10010110000 10010000110 10000101100 10000100110 10110010000 10110000100 10011010000 10011000010 10000110100 10000110010 11000010010 11001010000 11110111010 11000010100 10001111010 10100111100 10010111100 10010011110 10111100100 10011110100 10011110010 11110100100 11110010100 11110010010 11011011110 11011110110 11110110110 10101111000 10100011110 10001011110 10111101000 10111100010 11110101000 11110100010 10111011110 10111101110 11101011110 11110101110 11010000100 11010010000 11010011100'.split(' ');
+function barras(txt) { // Code 128 B, lido por leitor USB de balcão e pela câmera do celular
+  const v = [104, ...[...txt].map((ch) => ch.charCodeAt(0) - 32)]; let soma = 104; v.slice(1).forEach((x, i) => soma += x * (i + 1));
+  const bits = [...v, soma % 103].map((x) => C128[x]).join('') + '1100011101011', q = 10, W = bits.length + 2 * q; let r = '';
+  for (let i = 0; i < bits.length; i++) if (bits[i] === '1') { let j = i; while (bits[j + 1] === '1') j++; r += `<rect x="${i + q}" y="0" width="${j - i + 1}" height="40"/>`; i = j; }
+  return `<svg viewBox="0 0 ${W} 40" preserveAspectRatio="none" role="img" aria-label="Código de barras ${esc(txt)}">${r}</svg>`;
+}
+const codPeca = (n) => 'VJ' + String(n).padStart(5, '0');
+const fmtCod = (c) => c.replace(/^VJ/, 'VJ-');
+const achaPeca = (s) => { const d = so(s); return d ? pecas.find((p) => +so(p.cod) === +d) : null; };
+const MODELO_DESMONTE = [
+  ['Motor e câmbio', ['Motor completo', 'Câmbio', 'Cabeçote', 'Alternador', 'Motor de arranque', 'Radiador', 'Compressor do ar', 'Módulo de injeção', 'Bomba de combustível', 'Corpo de borboleta']],
+  ['Lataria', ['Capô', 'Porta dianteira|L', 'Porta traseira|L', 'Para-choque dianteiro', 'Para-choque traseiro', 'Para-lama|L', 'Tampa traseira', 'Retrovisor|L', 'Grade dianteira']],
+  ['Iluminação', ['Farol|L', 'Lanterna traseira|L', 'Farol de milha|L']],
+  ['Interior', ['Painel completo', 'Banco do motorista', 'Banco do passageiro', 'Banco traseiro', 'Forro de porta (jogo)', 'Volante', 'Rádio / multimídia', 'Quadro de instrumentos', 'Chave de seta']],
+  ['Suspensão e rodas', ['Roda (jogo)', 'Amortecedor dianteiro (par)', 'Amortecedor traseiro (par)', 'Bandeja|L', 'Caixa de direção', 'Manga de eixo|L']],
+  ['Vidros', ['Para-brisa', 'Vidro da porta|L', 'Vidro traseiro', 'Máquina de vidro|L']],
+];
+let pecas = [];
+const carroDe = (pl) => carros.find((c) => c.placa === pl);
+const MONTADORAS = { Chevrolet: ['Onix', 'Prisma', 'Celta', 'Corsa', 'Classic', 'Cobalt', 'Spin', 'S10', 'Montana', 'Agile', 'Cruze', 'Tracker', 'Vectra', 'Astra', 'Kadett', 'Monza', 'Chevette', 'Opala', 'Blazer'],
+  Fiat: ['Uno', 'Mille', 'Palio', 'Siena', 'Strada', 'Punto', 'Idea', 'Doblò', 'Fiorino', 'Toro', 'Argo', 'Cronos', 'Mobi', 'Grand Siena', 'Weekend', 'Tempra', 'Marea', 'Stilo'],
+  Volkswagen: ['Gol', 'Voyage', 'Saveiro', 'Parati', 'Fox', 'CrossFox', 'Polo', 'Up', 'Golf', 'Jetta', 'Santana', 'Kombi', 'Amarok', 'T-Cross', 'Virtus', 'Fusca', 'Passat'],
+  Ford: ['Ka', 'Fiesta', 'Focus', 'EcoSport', 'Ranger', 'Courier', 'Escort', 'Corcel', 'Del Rey', 'F-1000', 'Fusion'],
+  Renault: ['Clio', 'Sandero', 'Logan', 'Duster', 'Kwid', 'Symbol', 'Mégane', 'Scénic', 'Oroch', 'Master'],
+  Honda: ['Civic', 'Fit', 'City', 'HR-V', 'WR-V', 'CR-V'], Toyota: ['Corolla', 'Etios', 'Yaris', 'Hilux', 'SW4', 'Bandeirante'],
+  Hyundai: ['HB20', 'HB20S', 'Creta', 'Tucson', 'ix35', 'i30', 'HR'], Nissan: ['March', 'Versa', 'Sentra', 'Kicks', 'Livina', 'Frontier'],
+  Peugeot: ['206', '207', '208', '307', '2008', 'Partner', 'Hoggar'], 'Citroën': ['C3', 'C4', 'Xsara Picasso', 'Aircross', 'Berlingo'],
+  Mitsubishi: ['L200', 'Pajero', 'Lancer', 'ASX'], Jeep: ['Renegade', 'Compass'], Kia: ['Picanto', 'Cerato', 'Sportage', 'Soul'], Outra: [] };
+const descVeic = (v) => v ? [v.marca !== 'Outra' ? v.marca : '', v.modelo, v.versao, v.ano].filter(Boolean).join(' ') : '';
+const descPeca = (p) => carroDe(p.placa) ? descCarro(p.placa) : (descVeic(p.veic) || 'Estoque antigo');
+const descCarro = (pl) => { const c = carroDe(pl); return c ? `${c.modelo} ${c.ano}` : 'Estoque antigo'; };
+let loteImpressao = [];
+
+function etiquetaHTML(p) {
+  return `<div class="etq"><div class="etq-top"><b>VAREJÃO</b><span>${fmtCod(p.cod)}</span></div>
+  <div class="etq-nome">${esc(p.nome)}</div><div class="etq-info">${esc(descPeca(p))}${carroDe(p.placa) ? ' · ' + esc(p.placa) : (p.veic?.cor ? ' · ' + esc(p.veic.cor) : '')}</div>
+  <div class="etq-info">📍 ${esc(p.local || '—')}${p.etq ? ' · Detran ' + esc(p.etq) : ''}</div><div class="etq-bar">${barras(p.cod)}</div></div>`;
+}
+function imprimirEtiquetas(lista) {
+  loteImpressao = lista;
+  const c = modal(`<h2>${lista.length} etiqueta${lista.length > 1 ? 's' : ''} pronta${lista.length > 1 ? 's' : ''}</h2>
+  <div class="aviso-ex">Tamanho 50 × 30 mm, uma por adesivo. Na impressora de etiqueta, escolha esse tamanho de papel e margem zero.</div>
+  <div class="etqs-prev">${lista.map(etiquetaHTML).join('')}</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="imprEtq">🖨️ Imprimir etiquetas</button><button class="btn s" data-fechar>Fechar</button></div>
+  <div class="aviso-ex" id="dicaImpr"></div>`);
+  c.querySelector('#imprEtq').onclick = () => { const box = document.getElementById('impressao'); box.innerHTML = lista.map(etiquetaHTML).join('');
+    try { window.print(); } catch { c.querySelector('#dicaImpr').textContent = 'Nesta prévia o navegador não deixou abrir a impressão. No sistema de verdade sai direto na impressora de etiqueta.'; } };
+}
+
+T.desmonte = () => `<div class="topo"><div><h1>Desmontar e etiquetar</h1><div class="aviso-ex">Marque as peças que saíram do carro. Cada uma ganha um código e uma etiqueta adesiva com código de barras.</div></div></div>
+  <form class="card" id="fDesm" style="display:grid;gap:16px">
+    <div class="f" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end">
+      <label>Carro<select name="placa">${carros.map((c) => `<option value="${c.placa}">${c.placa} · ${esc(c.modelo)} ${c.ano}</option>`).join('')}<option value="">Estoque antigo (peça sem carro lançado)</option></select></label>
+      <label>Onde vai guardar<input name="local" placeholder="Ex.: Galpão A · Prateleira 3"></label>
+      <label>Estado<select name="estado"><option>Bom</option><option>Com detalhe</option><option>Para recuperar</option></select></label>
+    </div>
+    <fieldset class="grupo" id="veicAntigo" hidden><legend>De qual carro é a peça?</legend><div class="aviso-ex" style="margin-bottom:10px">Peça que já estava no pátio, sem carro lançado: diga de qual carro ela é, para sair na etiqueta e na busca.</div>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end">
+      <label>Montadora<select name="marca">${Object.keys(MONTADORAS).map((m) => `<option>${m}</option>`).join('')}</select></label>
+      <label>Modelo<input name="modelo" list="listaModelos" placeholder="Ex.: Gol" autocomplete="off"></label><datalist id="listaModelos"></datalist>
+      <label>Ano<input name="anoV" inputmode="numeric" placeholder="Ex.: 2010 ou 2008 a 2012"></label>
+      <label>Versão / motor<input name="versao" placeholder="Ex.: G5 1.0, 4 portas"></label>
+      <label>Cor<input name="cor" placeholder="Opcional"></label></div></fieldset>
+    ${MODELO_DESMONTE.map(([g, itens]) => `<fieldset class="grupo"><legend>${g}</legend><div class="ckgrade">${itens.map((it) => { const [nome, l] = it.split('|');
+      return l ? `<div class="ckl"><span>${nome}</span><label class="ck mini"><input type="checkbox" name="p" value="${nome} lado esquerdo">E</label><label class="ck mini"><input type="checkbox" name="p" value="${nome} lado direito">D</label></div>`
+        : `<label class="ck"><input type="checkbox" name="p" value="${nome}">${nome}</label>`; }).join('')}</div></fieldset>`).join('')}
+    <label>Outras peças (uma por linha)<textarea name="outras" rows="3" placeholder="Ex.: Chicote do motor&#10;Tanque de combustível"></textarea></label>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn p" type="submit">🏷️ Lançar e gerar etiquetas</button><span class="aviso-ex" id="contaDesm">0 peças marcadas</span></div>
+  </form>`;
+
+T.estoque = () => { const disp = pecas.filter((p) => !p.vendida);
+  return `<div class="topo"><div><h1>Estoque de peças</h1><div class="aviso-ex">${disp.length} peças no pátio com etiqueta · ${pecas.length - disp.length} vendidas</div></div><button class="btn" data-ir="desmonte">+ Desmontar carro</button></div>
+  <div class="card" style="display:grid;gap:12px"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+    <label style="flex:1 1 260px">Procurar (código, peça ou carro)<input id="buscaEst" placeholder="Passe o leitor na etiqueta ou digite: VJ-00007, farol, onix…" autocomplete="off"></label>
+    <button class="btn s" id="camEst" type="button">📷 Ler com a câmera</button>
+    <label style="flex:0 1 170px">Mostrar<select id="filtroEst"><option value="d">No pátio</option><option value="v">Vendidas</option><option value="t">Todas</option></select></label></div>
+    <div class="aviso-ex" id="dicaCam"></div>
+    <div class="scroll" id="listaEst">${linhasEst('', 'd')}</div></div>`; };
+function linhasEst(q, f) {
+  q = q.trim().toLowerCase(); const cod = achaPeca(q);
+  let l = pecas.filter((p) => f === 't' || (f === 'v' ? p.vendida : !p.vendida));
+  if (q) l = cod && /^(vj)?-?\d+$/.test(q.replace(/\s/g, '')) ? [cod] : l.filter((p) => `${p.cod} ${p.nome} ${descPeca(p)} ${p.placa} ${p.local}`.toLowerCase().includes(q));
+  if (!l.length) return '<div class="vazio">Nenhuma peça encontrada</div>';
+  return `<table class="stack"><thead><tr><th>Código</th><th>Peça</th><th>Carro</th><th>Onde está</th><th>Situação</th><th></th></tr></thead><tbody>${l.slice().reverse().map((p) => `<tr>
+    <td><b style="font-family:monospace;white-space:nowrap">${fmtCod(p.cod)}</b></td><td>${esc(p.nome)}${p.estado !== 'Bom' ? ` <span class="tag av">${esc(p.estado)}</span>` : ''}</td><td>${esc(descPeca(p))}</td><td>${esc(p.local || '—')}</td>
+    <td>${p.vendida ? `<span class="tag cinza">Vendida ${fmtD(p.vendida)}</span>` : '<span class="tag ok">No pátio</span>'}</td>
+    <td><div style="display:flex;gap:6px;flex-wrap:wrap">${p.vendida ? '' : `<button class="btn s" data-vender="${p.cod}">Vender</button>`}<button class="btn s" data-reimpr="${p.cod}">🏷️ Etiqueta</button>${perfil === 'Chefe' ? `<button class="btn s" data-excluir="${p.cod}" style="color:var(--ruim)" aria-label="Excluir peça ${fmtCod(p.cod)}" title="Excluir peça">🗑️</button>` : ''}</div></td></tr>`).join('')}</tbody></table>`;
+}
+function bindEstoque(m) {
+  const b = m.querySelector('#buscaEst'), f = m.querySelector('#filtroEst'), lista = m.querySelector('#listaEst');
+  const liga = () => { lista.querySelectorAll('[data-reimpr]').forEach((x) => x.onclick = () => imprimirEtiquetas([pecas.find((p) => p.cod === x.dataset.reimpr)]));
+    lista.querySelectorAll('[data-excluir]').forEach((x) => x.onclick = () => excluirPeca(x.dataset.excluir));
+    lista.querySelectorAll('[data-vender]').forEach((x) => x.onclick = () => { codVenda = x.dataset.vender; tela = 'venda'; render(); }); };
+  const atual = () => { lista.innerHTML = linhasEst(b.value, f.value); liga(); };
+  b.oninput = atual; f.onchange = atual; b.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); atual(); b.select(); } }; liga();
+  m.querySelector('#camEst').onclick = () => lerCamera((txt) => { b.value = txt; f.value = 't'; atual(); }, m.querySelector('#dicaCam'));
+}
+async function lerCamera(pronto, dica) {
+  if (!('BarcodeDetector' in window)) { dica.textContent = 'Este navegador não lê código pela câmera. No celular Android use o Chrome; no balcão, o leitor USB lê direto no campo.'; return; }
+  let st; try { st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { dica.textContent = 'Sem permissão para a câmera.'; return; }
+  const c = modal('<h2>Aponte para a etiqueta</h2><video autoplay playsinline muted style="width:100%;border-radius:12px;background:#000"></video><button class="btn s" data-fechar>Cancelar</button>');
+  const v = c.querySelector('video'); v.srcObject = st; const det = new BarcodeDetector({ formats: ['code_128'] }); let vivo = true;
+  const parar = () => { vivo = false; st.getTracks().forEach((t) => t.stop()); };
+  c.querySelector('[data-fechar]').addEventListener('click', parar);
+  const loop = async () => { if (!vivo || !document.body.contains(v)) return parar(); try { const r = await det.detect(v); if (r[0]) { parar(); c.innerHTML = ''; pronto(r[0].rawValue); return; } } catch {} requestAnimationFrame(loop); };
+  v.onloadeddata = loop;
+}
+function bindDesmonte(m) {
+  const fm = m.querySelector('#fDesm'); if (!fm) return;
+  const conta = () => { const n = fm.querySelectorAll('input[name=p]:checked').length + fm.outras.value.split('\n').filter((s) => s.trim()).length; m.querySelector('#contaDesm').textContent = `${n} peça${n === 1 ? '' : 's'} marcada${n === 1 ? '' : 's'}`; };
+  fm.oninput = conta;
+  const va = m.querySelector('#veicAntigo'), dl = m.querySelector('#listaModelos');
+  const mostraVeic = () => { const antigo = !fm.placa.value; va.hidden = !antigo; fm.modelo.required = antigo; fm.anoV.required = antigo; };
+  const modelos = () => { dl.innerHTML = MONTADORAS[fm.marca.value].map((x) => `<option value="${x}">`).join(''); };
+  fm.placa.onchange = mostraVeic; fm.marca.onchange = () => { modelos(); fm.modelo.value = ''; }; mostraVeic(); modelos();
+  fm.onsubmit = async (e) => { e.preventDefault(); if (fm.dataset.enviando) return; const d = new FormData(fm);
+    const nomes = [...d.getAll('p'), ...String(d.get('outras')).split('\n').map((s) => s.trim()).filter(Boolean)];
+    if (!nomes.length) { toast('Marque pelo menos uma peça'); return; }
+    fm.dataset.enviando = '1'; let cods; try { cods = await reservarCodigos(nomes.length); } catch (err) { delete fm.dataset.enviando; toast('Sem conexão: as peças não foram lançadas. Tente de novo.'); return; } delete fm.dataset.enviando;
+    const novas = nomes.map((nome, i) => ({ cod: codPeca(cods[i]), nome, placa: d.get('placa'), local: d.get('local'), estado: d.get('estado'), etq: '', entrada: new Date(HOJE), vendida: null,
+      veic: d.get('placa') ? null : { marca: d.get('marca'), modelo: d.get('modelo').trim(), ano: d.get('anoV').trim(), versao: d.get('versao').trim(), cor: d.get('cor').trim() } }));
+    novas.forEach((p) => pecas.push(p));
+    toast(`${novas.length} peças lançadas no estoque`); tela = 'estoque'; render(); imprimirEtiquetas(novas); };
+}
+let codVenda = '';
+function excluirPeca(cod) {
+  if (perfil !== 'Chefe') return; const p = pecas.find((x) => x.cod === cod); if (!p) return;
+  const c = modal(`<h2>Excluir peça ${fmtCod(p.cod)}?</h2><p><b>${esc(p.nome)}</b> · ${esc(descPeca(p))}</p><p class="aviso-ex">Ela sai do estoque e o código não volta a ser usado. Só o dono pode excluir.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="okEx" style="background:var(--ruim);color:#fff;border-color:var(--ruim)">Sim, excluir</button><button class="btn s" data-fechar>Cancelar</button></div>`);
+  c.querySelector('#okEx').onclick = () => { pecas.splice(pecas.indexOf(p), 1); c.innerHTML = ''; render(); toast(`Peça excluída: ${fmtCod(p.cod)} ${p.nome}`); };
+}
+function excluirCarro(placa) {
+  if (perfil !== 'Chefe') return; const car = carroDe(placa); if (!car) return;
+  const noPatio = pecas.filter((p) => p.placa === placa && !p.vendida).length, vs = vendas.filter((v) => v.placa === placa).length;
+  const c = modal(`<h2>Excluir ${esc(car.placa)}?</h2><p><b>${esc(car.modelo)} ${esc(car.ano)}</b></p>
+    <ul class="aviso-ex" style="margin:0;padding-left:18px">${noPatio ? `<li>As <b>${noPatio} peça(s) dele no estoque</b> também serão excluídas.</li>` : ''}${vs ? `<li>As ${vs} venda(s) dele continuam no histórico e no caixa.</li>` : ''}<li>O que já saiu no caixa (compra do carro) continua lá.</li><li>Só o dono pode excluir.</li></ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="okEx" style="background:var(--ruim);color:#fff;border-color:var(--ruim)">Sim, excluir carro</button><button class="btn s" data-fechar>Cancelar</button></div>`);
+  c.querySelector('#okEx').onclick = () => { carros.splice(carros.indexOf(car), 1); pecas = pecas.filter((p) => !(p.placa === placa && !p.vendida)); placaAberta = null; c.innerHTML = ''; render(); toast(`Carro excluído: ${car.placa} ${car.modelo}`); };
+}
+
+T.inicio = () => {
+  if (perfil === 'Vendedor') {
+    const bv = balancoVend(euVendedor), hoje = bv.vs.filter((v) => diasEntre(v.data, HOJE) === 0);
+    return `<div class="topo"><div><h1>Bom dia, ${esc(bv.ve.nome.split(' ')[0])}!</h1><div class="aviso-ex">Hoje é ${fmtD(HOJE)} · comece lançando seus dados</div></div><button class="btn" data-ir="venda">+ Nova venda</button></div>
+    <div class="grade"><div class="card kpi"><small>Vendi nos últimos 30 dias</small><b>${R(bv.tot)}</b><div class="d">${bv.vs.length} venda${bv.vs.length === 1 ? '' : 's'}</div></div>
+    <div class="card kpi"><small>Minha comissão (30 dias)</small><b style="color:var(--ok)">${R(bv.com)}</b><div class="d">${bv.ve.comissao}% sobre o que vendo</div></div>
+    <div class="card kpi"><small>Vendi hoje</small><b>${R(hoje.reduce((s, v) => s + v.valor, 0))}</b></div></div>
+    <div class="alerta"><span>📷 <b>Cliente pediu uma peça e você não conhece?</b> Tire uma foto ou fale o nome da peça.</span><button class="btn p" data-ir="peca">Identificar peça</button></div>
+    <div class="card scroll"><h2 style="margin-bottom:8px">Minhas últimas vendas</h2><table class="stack"><thead><tr><th>Data</th><th>Peça</th><th class="n">Valor</th></tr></thead><tbody>${bv.vs.slice(-5).reverse().map((v) => `<tr><td>${fmtD(v.data)}</td><td>${esc(v.peca)}</td><td class="n">${R(v.valor)}</td></tr>`).join('') || '<tr><td colspan="3">Nenhuma ainda</td></tr>'}</tbody></table></div>`;
+  }
+
+  const mes = vendas.filter((v) => diasEntre(v.data, HOJE) <= 30);
+  const fin = perfil !== 'Vendedor';
+  const ent30 = entradas().filter((e) => diasEntre(e.data, HOJE) <= 30).reduce((s, e) => s + e.valor, 0);
+  const sai30 = saidas.filter((s) => diasEntre(s.data, HOJE) <= 30).reduce((s, x) => s + x.valor, 0);
+  const cob = paraCobrar();
+  return `<div class="topo"><div><h1>Bom dia!</h1><div class="aviso-ex">Hoje é ${fmtD(HOJE)} · comece lançando seus dados</div></div><button class="btn" data-ir="venda">+ Nova venda</button></div>
+  ${fin && cob.length ? `<div class="alerta"><span>🔔 <b>${cob.length} nota${cob.length > 1 ? 's' : ''} a prazo pra cobrar hoje</b> (${cob.map((c) => esc(c.cliente)).join(', ')})</span><button class="btn p" data-ir="prazo">Ver e cobrar</button></div>` : ''}
+  ${fin && contasHoje().length ? `<div class="alerta"><span>💸 <b>${contasHoje().length} conta${contasHoje().length > 1 ? 's' : ''} a pagar vencendo</b> (${contasHoje().map((c) => esc(c.desc)).join(', ')})</span><button class="btn p" data-ir="pagar">Ver contas</button></div>` : ''}
+  <div class="grade">
+    <div class="card kpi"><small>Vendido nos últimos 30 dias</small><b>${R(mes.reduce((s, v) => s + v.valor, 0))}</b><div class="d">${mes.length} vendas</div></div>
+    ${fin ? `<div class="card kpi"><small>Entrou no caixa (30 dias)</small><b style="color:var(--ok)">${R(ent30)}</b></div>
+    <div class="card kpi"><small>Saiu do caixa (30 dias)</small><b style="color:var(--ruim)">${R(sai30)}</b></div>
+    <div class="card kpi"><small>A receber (a prazo)</small><b>${R(pendentes().reduce((s, p) => s + p.valor, 0))}</b><div class="d">${pendentes().length} notas abertas</div></div>` :
+    `<div class="card kpi"><small>Minhas vendas (30 dias)</small><b>${R(mes.filter((v) => v.vend === euVendedor).reduce((s, v) => s + v.valor, 0))}</b></div>`}
+  </div>
+  <div class="card"><h2 style="margin-bottom:12px">Carros: já se pagaram?</h2>${carros.map(linhaCarro).join('') || '<div class="vazio">Nenhum carro lançado ainda. Vá em <b>Carros → + Lançar carro</b>.</div>'}</div>`;
+};
+function linhaCarro(c) {
+  const v = vidoOuZero(c), p = Math.min(100, Math.round(v / custoCarro(c) * 100)), ok = v >= custoCarro(c);
+  return `<div style="display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--lin);cursor:pointer" data-carro="${c.placa}">
+    <div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><span class="placa">${c.placa}</span><b>${esc(c.modelo)} ${c.ano}</b>${ok ? '<span class="tag ok">Já se pagou ✓</span>' : `<span class="tag av">Faltam ${R(custoCarro(c) - v)}</span>`}</div>
+    <div class="barra ${ok ? 'ok' : ''}"><i style="width:${p}%"></i></div></div><div class="n"><b>${p}%</b><div class="aviso-ex">${R(v)} de ${R(custoCarro(c))}</div></div></div>`;
+}
+const vidoOuZero = (c) => vendidoCarro(c.placa);
+
+T.carros = () => {
+  if (placaAberta) return fichaCarro(carros.find((c) => c.placa === placaAberta));
+  return `<div class="topo"><h1>Carros</h1><button class="btn" id="novoCarro">+ Lançar carro</button></div>
+  <div class="carros">${carros.map((c) => { const v = vendidoCarro(c.placa), p = Math.min(100, Math.round(v / custoCarro(c) * 100)), ok = v >= custoCarro(c);
+    return `<div class="card carro" data-carro="${c.placa}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="placa">${c.placa}</span>${ok ? '<span class="tag ok">Pagou ✓</span>' : `<span class="tag av">${p}%</span>`}</div>
+    <h3>${esc(c.modelo)} ${c.ano}</h3><div class="lin"><span>Origem</span>${esc(c.origem)}</div><div class="lin"><span>No pátio há</span>${diasEntre(c.entrada, HOJE)} dias</div>
+    ${perfil !== 'Vendedor' ? `<div class="lin"><span>Custo total</span>${R(custoCarro(c))}</div><div class="lin"><span>Já vendido</span><b>${R(v)}</b></div><div class="barra ${ok ? 'ok' : ''}"><i style="width:${p}%"></i></div>` : `<div class="lin"><span>Peças vendidas</span>${vendas.filter((x) => x.placa === c.placa).length}</div>`}</div>`; }).join('')}</div>`;
+};
+function fichaCarro(c) {
+  const vs = vendas.filter((v) => v.placa === c.placa), tot = vs.reduce((s, v) => s + v.valor, 0), lucro = tot - custoCarro(c), fin = perfil !== 'Vendedor';
+  return `<div class="topo"><div><button class="btn s" id="voltar">← Carros</button></div>${perfil === 'Chefe' ? `<button class="btn s" id="excluirCarro" data-placa="${esc(c.placa)}" style="color:var(--ruim);border-color:var(--ruim)">🗑️ Excluir carro</button>` : ''}</div>
+  <div class="card" style="display:grid;gap:12px"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="placa" style="font-size:20px">${c.placa}</span><h1>${esc(c.modelo)} ${c.ano}</h1></div>
+  <div class="aviso-ex">${esc(c.origem)} · entrou em ${fmtD(c.entrada)} (${diasEntre(c.entrada, HOJE)} dias no pátio)</div>
+  ${fin ? `<div class="grade"><div class="kpi"><small>Pagou no carro</small><b>${R(c.compra)}</b></div><div class="kpi"><small>Despesas (guincho, documentos)</small><b>${R(c.despesas)}</b></div>
+  <div class="kpi"><small>Já vendeu dele</small><b>${R(tot)}</b></div><div class="kpi"><small>${lucro >= 0 ? 'Lucro até agora' : 'Falta pra se pagar'}</small><b style="color:${lucro >= 0 ? 'var(--ok)' : 'var(--av)'}">${R(Math.abs(lucro))}</b></div></div>
+  <div class="barra ${lucro >= 0 ? 'ok' : ''}"><i style="width:${Math.min(100, tot / custoCarro(c) * 100)}%"></i></div>` : ''}</div>
+  <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Peças dele no pátio: ${pecas.filter((p) => p.placa === c.placa && !p.vendida).length}</h2><button class="btn s" data-ir="estoque">Ver no estoque</button></div>
+  <div class="aviso-ex" style="margin-top:6px">${pecas.filter((p) => p.placa === c.placa && !p.vendida).map((p) => `${fmtCod(p.cod)} ${esc(p.nome)}`).join(' · ') || 'Nenhuma peça etiquetada ainda'}</div></div>
+  <div class="card"><h2 style="margin-bottom:10px">Peças que saíram deste carro</h2><div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Peça</th><th>Vendedor</th><th>Pagamento</th><th class="n">Valor</th></tr></thead><tbody>
+  ${vs.map((v) => `<tr><td>${fmtD(v.data)}</td><td>${esc(v.peca)}</td><td>${esc(vendedores.find((x) => x.id === v.vend).nome)}</td><td>${esc(v.forma)}</td><td class="n">${R(v.valor)}</td></tr>`).join('') || '<tr><td colspan="5" class="vazio">Nenhuma peça vendida ainda</td></tr>'}</tbody></table></div></div>`;
+}
+
+T.venda = () => `<div class="topo"><h1>Nova venda</h1></div>
+  <form class="card f" id="fVenda">
+    <label style="grid-column:1/-1">Código da etiqueta (passe o leitor ou digite)<input name="cod" id="codVenda" value="${esc(codVenda)}" placeholder="VJ-00007" autocomplete="off"></label><div id="infoCod" class="aviso-ex" style="grid-column:1/-1"></div>
+    <label>Peça<input name="peca" required placeholder="Ex.: farol esquerdo"></label>
+    <label>Saiu do carro (placa)<select name="placa">${carros.map((c) => `<option value="${c.placa}">${c.placa} · ${esc(c.modelo)}</option>`).join('')}<option value="">Estoque antigo / sem carro</option></select></label>
+    <label>Vendedor que atendeu<select name="vend">${vendedores.filter((v) => v.ativo && VENDEM.includes(v.funcao)).map((v) => `<option value="${v.id}" ${perfil === 'Vendedor' && v.id === euVendedor ? 'selected' : ''}>${esc(v.nome)}</option>`).join('')}</select></label>
+    <label>Cliente cadastrado<select name="cli" id="selCli"><option value="">— Cliente sem cadastro (só à vista) —</option>${clientes.map((c) => `<option value="${c.id}">${esc(c.nome)} · ${esc(c.doc)}</option>`).join('')}</select></label>
+    <label id="lAvulso">Nome do cliente (sem cadastro)<input name="avulso" placeholder="Opcional"></label>
+    <div id="infoCli" class="aviso-ex" style="grid-column:1/-1"></div>
+    <label>Etiqueta Detran (rastreabilidade)<input name="etq" placeholder="Nº da etiqueta da peça"></label>
+    <label>Valor (R$)<input name="valor" required inputmode="decimal" placeholder="0,00"></label>
+    <label>Forma de pagamento<select name="forma" id="forma"><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito à vista</option><option>Crédito parcelado</option><option>A prazo</option></select></label>
+    <label id="lParc" hidden>Parcelas<select name="parc">${[2, 3, 4, 5, 6, 8, 10, 12].map((n) => `<option>${n}</option>`).join('')}</select></label>
+    <label id="lVenc" hidden>Vencimento<input type="date" name="venc" value="${iso(dia(30))}"></label>
+    <div id="avisoPrazo" class="alerta" style="grid-column:1/-1" hidden><span>🔒 <b>A prazo só para cliente cadastrado.</b> Escolha o cliente acima${perfil === 'Vendedor' ? '' : ' ou cadastre agora'}.</span>${perfil === 'Vendedor' ? '<span class="aviso-ex">Cliente novo: peça ao financeiro ou ao dono pra cadastrar.</span>' : '<button class="btn p" type="button" id="cadNaVenda">+ Cadastrar cliente</button>'}</div>
+    <button class="btn p" type="submit">Lançar venda</button>
+  </form>`;
+
+T.clientes = () => `<div class="topo"><div><h1>Clientes</h1><div class="aviso-ex">Venda a prazo só para quem tem cadastro completo.</div></div><button class="btn" id="novoCli">+ Cadastrar cliente</button></div>
+  <label style="max-width:420px">Buscar<input id="buscaCli" placeholder="Nome, CPF ou CNPJ"></label>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Cliente</th><th>CPF / CNPJ</th><th>Telefone</th><th>Contato</th><th class="n">Em aberto</th><th></th></tr></thead><tbody id="listaCli">${linhasCli('')}</tbody></table></div>`;
+function linhasCli(q) {
+  q = q.toLowerCase(); const qd = so(q);
+  return clientes.filter((c) => !q || c.nome.toLowerCase().includes(q) || (qd && so(c.doc).includes(qd))).map((c) => { const ab = abertoCli(c.id), tot = ab.reduce((s, p) => s + p.valor, 0), venc = ab.some((p) => diasEntre(HOJE, p.venc) < 0);
+    return `<tr><td><b>${esc(c.nome)}</b><div class="aviso-ex">${c.tipo === 'PJ' ? 'Empresa' : 'Pessoa física'} · ${esc(c.cidade)}</div></td><td>${esc(c.doc)}</td><td>${esc(c.tel)}</td><td>${esc(c.contato || '—')}${c.telContato ? `<div class="aviso-ex">${esc(c.telContato)}</div>` : ''}</td>
+    <td class="n">${tot ? `${R(tot)} ${venc ? '<span class="tag ruim">vencida</span>' : ''}` : '<span class="tag ok">nada</span>'}</td><td class="n"><button class="btn s" data-ficha="${c.id}">Ficha</button></td></tr>`; }).join('') || '<tr><td colspan="6" class="vazio">Nenhum cliente encontrado</td></tr>';
+}
+function fichaCli(id) {
+  const c = clientes.find((x) => x.id === id), notas = aPrazo.filter((p) => p.cli === id), ab = abertoCli(id).reduce((s, p) => s + p.valor, 0);
+  modal(`<h2>${esc(c.nome)}</h2><div class="aviso-ex">${c.tipo === 'PJ' ? 'CNPJ' : 'CPF'} ${esc(c.doc)}</div>
+  <div class="lin"><span>Telefone</span>${esc(c.tel)}</div><div class="lin"><span>Contato</span>${esc(c.contato || '—')} ${esc(c.telContato)}</div><div class="lin"><span>E-mail</span>${esc(c.email || '—')}</div>
+  <div class="lin"><span>Endereço</span>${esc(c.endereco)} · ${esc(c.cidade)}</div><div class="lin"><span>Limite a prazo</span>${R(c.limite)}</div><div class="lin"><span>Em aberto</span><b>${R(ab)}</b></div>${c.obs ? `<div class="lin"><span>Observação</span>${esc(c.obs)}</div>` : ''}
+  <h3>Notas a prazo</h3>${notas.map((p) => `<div class="lin"><span>${fmtD(p.venc)} · ${esc(vendas.find((v) => v.id === p.venda)?.peca)}</span>${R(p.valor)} ${p.pago ? '<span class="tag ok">paga</span>' : diasEntre(HOJE, p.venc) < 0 ? '<span class="tag ruim">vencida</span>' : '<span class="tag av">aberta</span>'}</div>`).join('') || '<div class="aviso-ex">Nenhuma ainda</div>'}
+  <button class="btn s" data-fechar>Fechar</button>`);
+}
+function cadastroCli(aoSalvar) {
+  const c = modal(`<h2>Cadastrar cliente</h2><form class="f" id="fCli" novalidate>
+    <label>Tipo<select name="tipo" id="tipoCli"><option value="PJ">Empresa (CNPJ)</option><option value="PF">Pessoa física (CPF)</option></select></label>
+    <label><span id="lNome">Razão social</span><input name="nome" required></label>
+    <label><span id="lDoc">CNPJ</span><input name="doc" required inputmode="numeric" placeholder="00.000.000/0000-00"></label>
+    <label>Telefone<input name="tel" required inputmode="tel" placeholder="(38) 9 ...."></label>
+    <label id="lCont">Nome do contato<input name="contato" placeholder="Quem responde pela empresa"></label>
+    <label>Telefone do contato<input name="telContato" inputmode="tel"></label>
+    <label>E-mail<input name="email" type="email" placeholder="opcional"></label>
+    <label>Endereço<input name="endereco" required placeholder="Rua, número, bairro"></label>
+    <label>Cidade<input name="cidade" required value="Unaí-MG"></label>
+    <label>Limite a prazo (R$)<input name="limite" inputmode="decimal" value="2000"></label>
+    <label style="grid-column:1/-1">Observação<input name="obs" placeholder="Ex.: paga dia 10"></label>
+    <div id="erroCli" style="grid-column:1/-1;color:var(--ruim);font-weight:700"></div>
+    <button class="btn p" type="submit">Salvar cliente</button></form><button class="btn s" data-fechar>Cancelar</button>`);
+  const f = c.querySelector('#fCli'), tipo = f.querySelector('#tipoCli');
+  const troca = () => { const pj = tipo.value === 'PJ'; c.querySelector('#lNome').textContent = pj ? 'Razão social' : 'Nome completo'; c.querySelector('#lDoc').textContent = pj ? 'CNPJ' : 'CPF'; f.doc.placeholder = pj ? '00.000.000/0000-00' : '000.000.000-00'; c.querySelector('#lCont').hidden = !pj; };
+  tipo.onchange = troca; troca();
+  f.onsubmit = (e) => { e.preventDefault(); const d = new FormData(f), pj = d.get('tipo') === 'PJ', err = [];
+    for (const [k, n] of [['nome', pj ? 'razão social' : 'nome'], ['tel', 'telefone'], ['endereco', 'endereço'], ['cidade', 'cidade']]) if (!String(d.get(k)).trim()) err.push(`Falta ${n}.`);
+    if (!(pj ? cnpjOk(d.get('doc')) : cpfOk(d.get('doc')))) err.push(`${pj ? 'CNPJ' : 'CPF'} inválido: confira os números.`);
+    if (pj && !String(d.get('contato')).trim()) err.push('Falta o nome do contato da empresa.');
+    if (clientes.some((x) => so(x.doc) === so(d.get('doc')))) err.push('Já existe cliente com esse documento.');
+    if (err.length) { c.querySelector('#erroCli').innerHTML = err.map(esc).join('<br>'); return; }
+    const novo = { id: novoId(), tipo: d.get('tipo'), nome: d.get('nome').trim(), doc: fmtDoc(d.get('doc')), tel: d.get('tel'), contato: d.get('contato'), telContato: d.get('telContato'), email: d.get('email'), endereco: d.get('endereco'), cidade: d.get('cidade'), limite: num(d.get('limite')), obs: d.get('obs') };
+    clientes.push(novo); c.innerHTML = ''; toast('Cliente cadastrado'); aoSalvar(novo); };
+}
+
+T.prazo = () => {
+  const ps = [...aPrazo].sort((a, b) => (!!a.pago - !!b.pago) || a.venc - b.venc);
+  return `<div class="topo"><div><h1>Notas a prazo</h1><div class="aviso-ex">Avisa no dia do vencimento. Dê baixa quando o cliente pagar.</div></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Cliente</th><th>Peça</th><th>Vencimento</th><th>Situação</th><th class="n">Valor</th><th></th></tr></thead><tbody>
+  ${ps.map((p) => { const v = vendas.find((x) => x.id === p.venda), d = diasEntre(HOJE, p.venc);
+    const sit = p.pago ? `<span class="tag ok">Recebido ${fmtD(p.pago.data)} · ${esc(p.pago.forma)}</span>` : d < 0 ? `<span class="tag ruim">Vencida há ${-d} dia${d < -1 ? 's' : ''}</span>` : d === 0 ? '<span class="tag ruim">Vence hoje: cobrar</span>' : `<span class="tag av">Vence em ${d} dia${d > 1 ? 's' : ''}</span>`;
+    return `<tr><td><b>${esc(p.cliente)}</b><div class="aviso-ex">${esc(p.tel)}</div></td><td>${esc(v?.peca)}<div class="aviso-ex">${esc(v?.placa)}</div></td><td>${fmtD(p.venc)}</td><td>${sit}</td><td class="n">${R(p.valor)}</td>
+    <td class="n">${p.pago ? '' : `<button class="btn" data-baixa="${p.id}">Dar baixa</button> `}<button class="btn s" data-nota="${p.venda}">Nota</button></td></tr>`; }).join('')}</tbody></table></div>`;
+};
+
+T.caixa = () => {
+  const ent = entradas(), te = ent.reduce((s, e) => s + e.valor, 0), ts = saidas.reduce((s, x) => s + x.valor, 0);
+  const porForma = {}; ent.forEach((e) => porForma[e.forma] = (porForma[e.forma] || 0) + e.valor);
+  const mov = [...ent.map((e) => ({ ...e, tipo: 'e' })), ...saidas.map((s) => ({ ...s, tipo: 's', forma: s.cat }))].sort((a, b) => b.data - a.data);
+  return `<div class="topo"><h1>Caixa</h1><button class="btn" id="novaSaida">+ Lançar saída</button></div>
+  <div class="grade"><div class="card kpi"><small>Entradas</small><b style="color:var(--ok)">${R(te)}</b></div><div class="card kpi"><small>Saídas</small><b style="color:var(--ruim)">${R(ts)}</b></div>
+  <div class="card kpi"><small>Saldo</small><b>${R(te - ts)}</b></div></div>
+  <div class="card"><h2 style="margin-bottom:8px">Como o dinheiro entrou</h2>${Object.entries(porForma).sort((a, b) => b[1] - a[1]).map(([f, v]) => `<div class="cat"><span>${esc(f)}</span><div class="barra"><i style="width:${v / te * 100}%"></i></div><span class="n">${R(v)}</span></div>`).join('')}</div>
+  <div class="card scroll"><h2 style="margin-bottom:8px">Movimentos</h2><table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th>Forma / categoria</th><th class="n">Valor</th></tr></thead><tbody>
+  ${mov.map((m) => `<tr><td>${fmtD(m.data)}</td><td>${esc(m.desc)}</td><td>${esc(m.forma)}</td><td class="n" style="color:${m.tipo === 'e' ? 'var(--ok)' : 'var(--ruim)'}">${m.tipo === 'e' ? '+' : '−'} ${R(m.valor)}</td></tr>`).join('')}</tbody></table></div>`;
+};
+
+function balancoVend(id) { const vs = vendas.filter((v) => v.vend === id && diasEntre(v.data, HOJE) <= 30), tot = vs.reduce((s, v) => s + v.valor, 0), ve = vendedores.find((x) => x.id === id) || { nome: eu.nome || 'Você', comissao: 0, cpf: '' }; return { vs, tot, com: tot * ve.comissao / 100, ve }; }
+T.vendedores = () => {
+  const ativos = vendedores.filter((v) => v.ativo), folha = ativos.reduce((s, v) => s + v.salario, 0), coms = ativos.reduce((s, v) => s + balancoVend(v.id).com, 0);
+  const pagoMes = pagamentos.filter((p) => diasEntre(p.data, HOJE) <= 30).reduce((s, p) => s + p.salario + p.comissao + p.extra, 0);
+  const rank = ativos.filter((v) => VENDEM.includes(v.funcao)).map((v) => balancoVend(v.id)).sort((a, b) => b.tot - a.tot), max = Math.max(...rank.map((l) => l.tot), 1);
+  const podeEditar = perfil === 'Chefe';
+  return `<div class="topo"><div><h1>Funcionários</h1><div class="aviso-ex">Cadastro, salário, comissão e pagamentos</div></div>${podeEditar ? '<button class="btn" id="novoVend">+ Cadastrar funcionário</button>' : ''}</div>
+  <div class="grade"><div class="card kpi"><small>Folha mensal (salários)</small><b>${R(folha)}</b><div class="d">${ativos.length} funcionários ativos</div></div>
+  <div class="card kpi"><small>Comissões dos últimos 30 dias</small><b>${R(coms)}</b></div><div class="card kpi"><small>Pago nos últimos 30 dias</small><b>${R(pagoMes)}</b></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Funcionário</th><th>Função</th><th>Telefone</th><th class="n">Salário</th><th class="n">Comissão</th><th></th></tr></thead><tbody>
+  ${vendedores.map((v) => `<tr style="${v.ativo ? '' : 'opacity:.5'}"><td><b>${esc(v.nome)}</b><div class="aviso-ex">CPF ${esc(v.cpf)} · desde ${fmtD(v.admissao)}${v.ativo ? '' : ' · desligado'}</div></td><td><span class="tag cinza">${esc(v.funcao)}</span></td><td>${esc(v.tel)}</td><td class="n">${R(v.salario)}</td><td class="n">${v.comissao ? v.comissao + '%' : '—'}</td>
+  <td class="n"><button class="btn s" data-ffunc="${v.id}">Ficha</button> ${podeEditar && v.ativo && v.salario + v.comissao > 0 ? `<button class="btn" data-pagar="${v.id}">Pagar</button>` : ''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card scroll"><h2 style="margin-bottom:8px">Ranking de vendas (30 dias)</h2><table class="stack"><thead><tr><th>#</th><th>Vendedor</th><th>Vendas</th><th style="width:30%">Total vendido</th><th class="n">Comissão</th><th></th></tr></thead><tbody>
+  ${rank.map((l, i) => `<tr><td><b>${i + 1}º</b></td><td><b>${esc(l.ve.nome)}</b></td><td>${l.vs.length}</td><td><div class="barra"><i style="width:${l.tot / max * 100}%"></i></div><span class="aviso-ex">${R(l.tot)}</span></td><td class="n">${R(l.com)}</td><td class="n"><button class="btn s" data-notavend="${l.ve.id}">Nota do vendedor</button></td></tr>`).join('')}</tbody></table></div>`;
+};
+function fichaFunc(id) {
+  const v = vendedores.find((x) => x.id === id), ps = pagamentos.filter((p) => p.func === id), b = balancoVend(id);
+  const c = modal(`<h2>${esc(v.nome)}</h2><div class="aviso-ex">${esc(v.funcao)} · ${v.ativo ? 'ativo' : 'desligado'}</div>
+  <div class="lin"><span>CPF</span>${esc(v.cpf)}</div><div class="lin"><span>Telefone</span>${esc(v.tel)}</div><div class="lin"><span>Admissão</span>${fmtD(v.admissao)}</div>
+  <div class="lin"><span>Salário</span>${R(v.salario)}</div><div class="lin"><span>Comissão</span>${v.comissao}%</div><div class="lin"><span>Chave Pix</span>${esc(v.pix)}</div>
+  ${VENDEM.includes(v.funcao) ? `<div class="lin"><span>Vendeu (30 dias)</span><b>${R(b.tot)}</b> · comissão ${R(b.com)}</div>` : ''}
+  <h3>Pagamentos recebidos</h3>${ps.map((p) => `<div class="lin"><span>${fmtD(p.data)} · ref. ${esc(p.ref)} · ${esc(p.forma)}</span><b>${R(p.salario + p.comissao + p.extra)}</b></div>`).join('') || '<div class="aviso-ex">Nenhum ainda</div>'}
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${perfil === 'Chefe' && v.ativo ? '<button class="btn s" id="deslig">Desligar funcionário</button>' : ''}<button class="btn s" data-fechar>Fechar</button></div>`);
+  c.querySelector('#deslig')?.addEventListener('click', () => { v.ativo = false; c.innerHTML = ''; render(); toast('Funcionário desligado (o histórico fica guardado)'); });
+}
+function pagarFunc(id) {
+  const v = vendedores.find((x) => x.id === id), com = Math.round(balancoVend(id).com), ref = `${String(HOJE.getMonth() + 1).padStart(2, '0')}/${HOJE.getFullYear()}`;
+  const c = modal(`<h2>Pagar ${esc(v.nome)}</h2><form class="f" id="fPag">
+    <label>Mês de referência<input name="ref" value="${ref}"></label><label>Salário (R$)<input name="sal" inputmode="decimal" value="${v.salario}"></label>
+    <label>Comissão (R$)<input name="com" inputmode="decimal" value="${com}"></label><label>Extra ou desconto (R$)<input name="extra" inputmode="decimal" value="0" placeholder="vale = negativo"></label>
+    <label>Forma<select name="forma"><option>Pix</option><option>Dinheiro</option><option>Transferência</option></select></label>
+    <div id="totPag" style="grid-column:1/-1;font-weight:800"></div><button class="btn p" type="submit">Registrar pagamento</button></form><button class="btn s" data-fechar>Cancelar</button>`);
+  const f = c.querySelector('#fPag'), val = (n) => { const x = String(f[n].value).trim(); return (x.startsWith('-') ? -1 : 1) * num(x.replace('-', '')); };
+  const tot = () => c.querySelector('#totPag').textContent = `Total a pagar: ${R(val('sal') + val('com') + val('extra'))}`; f.oninput = tot; tot();
+  f.onsubmit = (e) => { e.preventDefault(); const p = { func: id, data: new Date(HOJE), ref: f.ref.value, salario: val('sal'), comissao: val('com'), extra: val('extra'), forma: f.forma.value };
+    pagamentos.push(p); saidas.push({ data: new Date(HOJE), desc: `Pagamento ${v.nome} (${p.ref})`, cat: 'Funcionários', valor: p.salario + p.comissao + p.extra }); c.innerHTML = ''; render(); toast('Pagamento registrado e lançado no caixa'); };
+}
+function cadastroFunc() {
+  const c = modal(`<h2>Cadastrar funcionário</h2><form class="f" id="fFunc">
+    <label>Nome completo<input name="nome" required></label><label>CPF<input name="cpf" required inputmode="numeric" placeholder="000.000.000-00"></label>
+    <label>Telefone<input name="tel" required inputmode="tel"></label><label>Função<select name="funcao" id="fFuncao">${FUNCOES.map((x) => `<option ${x === 'Vendedor' ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+    <label>Salário mensal (R$)<input name="sal" inputmode="decimal" required></label><label id="lCom">Comissão sobre vendas (%)<input name="com" inputmode="decimal" value="3"></label>
+    <label>Data de admissão<input type="date" name="adm" value="${iso(HOJE)}"></label><label>Chave Pix pra pagamento<input name="pix" placeholder="CPF, celular ou e-mail"></label>
+    <div id="erroFunc" style="grid-column:1/-1;color:var(--ruim);font-weight:700"></div><button class="btn p" type="submit">Salvar funcionário</button></form><button class="btn s" data-fechar>Cancelar</button>`);
+  const f = c.querySelector('#fFunc'), fn = c.querySelector('#fFuncao'), ajusta = () => c.querySelector('#lCom').hidden = !VENDEM.includes(fn.value); fn.onchange = ajusta; ajusta();
+  f.onsubmit = (e) => { e.preventDefault(); const d = new FormData(f), err = [];
+    if (!String(d.get('nome')).trim()) err.push('Falta o nome.'); if (!cpfOk(d.get('cpf'))) err.push('CPF inválido: confira os números.'); if (!String(d.get('tel')).trim()) err.push('Falta o telefone.');
+    if (err.length) { c.querySelector('#erroFunc').innerHTML = err.map(esc).join('<br>'); return; }
+    const [y, mo, da] = String(d.get('adm')).split('-').map(Number);
+    vendedores.push({ id: novoId(), nome: d.get('nome').trim(), cpf: fmtDoc(d.get('cpf')), funcao: d.get('funcao'), salario: num(d.get('sal')), comissao: VENDEM.includes(d.get('funcao')) ? num(d.get('com')) : 0, tel: d.get('tel'), admissao: new Date(y, mo - 1, da), pix: d.get('pix') || '—', ativo: true });
+    c.innerHTML = ''; render(); toast('Funcionário cadastrado'); };
+}
+
+// ---- contas a pagar
+T.pagar = () => {
+  const cs = [...contas].sort((a, b) => (!!a.paga - !!b.paga) || a.venc - b.venc), aberto = contas.filter((c) => !c.paga).reduce((s, c) => s + c.valor, 0);
+  return `<div class="topo"><div><h1>Contas a pagar</h1><div class="aviso-ex">Avisa 2 dias antes do vencimento.</div></div><button class="btn" id="novaConta">+ Lançar conta</button></div>
+  <div class="grade"><div class="card kpi"><small>Em aberto</small><b>${R(aberto)}</b><div class="d">${contas.filter((c) => !c.paga).length} contas</div></div>
+  <div class="card kpi"><small>Vence nos próximos 7 dias</small><b>${R(contas.filter((c) => !c.paga && diasEntre(HOJE, c.venc) <= 7).reduce((s, c) => s + c.valor, 0))}</b></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Conta</th><th>Categoria</th><th>Vencimento</th><th>Situação</th><th class="n">Valor</th><th></th></tr></thead><tbody>
+  ${cs.map((c) => { const d = diasEntre(HOJE, c.venc), sit = c.paga ? `<span class="tag ok">Paga ${fmtD(c.paga.data)} · ${esc(c.paga.forma)}</span>` : d < 0 ? `<span class="tag ruim">Atrasada ${-d} dia${d < -1 ? 's' : ''}</span>` : d === 0 ? '<span class="tag ruim">Vence hoje</span>' : `<span class="tag av">Vence em ${d} dia${d > 1 ? 's' : ''}</span>`;
+    return `<tr><td><b>${esc(c.desc)}</b></td><td>${esc(c.cat)}</td><td>${fmtD(c.venc)}</td><td>${sit}</td><td class="n">${R(c.valor)}</td><td class="n">${c.paga ? '' : `<button class="btn" data-pconta="${c.id}">Pagar</button>`}</td></tr>`; }).join('')}</tbody></table></div>`;
+};
+
+// ---- dados da loja
+T.loja = () => `<div class="topo"><div><h1>Dados da loja</h1><div class="aviso-ex">Saem no cabeçalho de toda nota impressa. Confira no Cartão CNPJ.</div></div></div>
+  <form class="card f" id="fLoja">
+    <label>Razão social (nome empresarial)<input name="razao" value="${esc(LOJA.razao)}"></label><label>Nome fantasia<input name="fantasia" value="${esc(LOJA.fantasia)}"></label>
+    <label>CNPJ<input name="cnpj" value="${esc(LOJA.cnpj)}"></label><label>Inscrição estadual<input name="ie" value="${esc(LOJA.ie)}"></label>
+    <label>Endereço<input name="endereco" value="${esc(LOJA.endereco)}"></label><label>Cidade<input name="cidade" value="${esc(LOJA.cidade)}"></label><label>CEP<input name="cep" value="${esc(LOJA.cep)}"></label>
+    <label>Telefone / WhatsApp<input name="tel" value="${esc(LOJA.tel)}"></label><label>Instagram<input name="insta" value="${esc(LOJA.insta)}"></label><label>Garantia (dias)<input name="garantia" inputmode="numeric" value="${LOJA.garantia}"></label>
+    <button class="btn p" type="submit">Salvar dados</button></form>
+  ${perfil === 'Chefe' ? `<div class="card" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h2>Cópia de segurança</h2><div class="aviso-ex">Baixa um arquivo com tudo do sistema. Faça uma vez por semana e guarde no computador e num pen drive.</div></div><button class="btn" id="backup" type="button">⬇️ Baixar cópia</button></div>` : ''}`;
+
+T.meu = () => { const b = balancoVend(euVendedor);
+  return `<div class="topo"><div><h1>Minhas vendas</h1><div class="aviso-ex">${esc(b.ve.nome)} · últimos 30 dias</div></div><button class="btn s" data-notavend="${euVendedor}">Minha nota</button></div>
+  <div class="grade"><div class="card kpi"><small>Vendi</small><b>${R(b.tot)}</b></div><div class="card kpi"><small>Vendas</small><b>${b.vs.length}</b></div><div class="card kpi"><small>Minha comissão</small><b>${R(b.com)}</b></div></div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Data</th><th>Peça</th><th>Carro</th><th class="n">Valor</th></tr></thead><tbody>${b.vs.map((v) => `<tr><td>${fmtD(v.data)}</td><td>${esc(v.peca)}</td><td>${v.placa}</td><td class="n">${R(v.valor)}</td></tr>`).join('')}</tbody></table></div>`; };
+
+const semAc = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const PALAVRAS = ['de', 'do', 'da', 'dos', 'das', 'o', 'a', 'e', 'pra', 'para', 'com', 'tal', 'como', 'que', 'um', 'uma', 'lado', 'carro', 'peca'];
+function noPatio(q) { const t = semAc(q).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !PALAVRAS.includes(w));
+  return carros.filter((c) => semAc(c.modelo).split(/[^a-z0-9]+/).some((m) => m.length > 2 && t.includes(m))); }
+let ultimaBusca = '';
+T.peca = () => `<div class="topo"><div><h1>Identificar peça</h1><div class="aviso-ex">O cliente falou o nome e você não conhece? Fale, escreva ou tire uma foto.</div></div></div>
+  <div class="card"><form class="f" id="fPeca"><label style="grid-column:1/-1">Que peça o cliente quer?<input name="q" id="qPeca" value="${esc(ultimaBusca)}" placeholder="Ex.: farol do Gol G5 lado do motorista" autocomplete="off"></label>
+  <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" type="submit">🔎 Ver como é</button><button class="btn" type="button" id="falar">🎤 Falar</button>
+  <label class="btn s" style="display:inline-flex;cursor:pointer">📷 Tirar foto da peça<input type="file" accept="image/*" capture="environment" id="fotoPeca" hidden></label></div></form>
+  <div class="aviso-ex" id="dicaFala" style="margin-top:8px">No celular também dá pra tocar no 🎤 do teclado e falar.</div></div>
+  <div id="resPeca"></div>`;
+function mostraPeca(q) {
+  ultimaBusca = q; const r = document.querySelector('#resPeca'), p = noPatio(q), enc = encodeURIComponent(q);
+  r.innerHTML = `<div class="card"><h2 style="margin-bottom:10px">“${esc(q)}”</h2>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><a class="btn p" href="https://www.google.com/search?tbm=isch&q=${enc}" target="_blank" rel="noopener">🖼️ Ver fotos no Google</a>
+  <a class="btn s" href="https://lista.mercadolivre.com.br/${encodeURIComponent(semAc(q).replace(/\s+/g, '-'))}" target="_blank" rel="noopener">Ver no Mercado Livre</a></div>
+  <h3>Tem carro assim no pátio?</h3>${p.length ? p.map((c) => `<div class="lin"><span><span class="placa">${c.placa}</span> ${esc(c.modelo)} ${c.ano}</span><span class="tag ok">Pode ter: confira no carro</span></div>`).join('') : '<div class="aviso-ex">Não achei esse modelo nos carros cadastrados. Confira no pátio ou pergunte ao chefe.</div>'}
+  <div class="aviso-ex" style="margin-top:10px">Não passe preço nem confirme que tem antes de olhar a peça no carro.</div></div>`;
+  registra('Pesquisou peça: ' + q);
+}
+async function fotoPeca(file) {
+  const r = document.querySelector('#resPeca'), url = URL.createObjectURL(file); registra('Tirou foto de peça pra identificar');
+  const topo = (miolo) => `<div class="card"><div style="display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:14px;align-items:start"><img src="${url}" alt="Foto da peça" style="width:100%;border-radius:12px"><div>${miolo}</div></div></div>`;
+  r.innerHTML = topo('<h2>Analisando a foto…</h2><div class="aviso-ex">A IA está olhando a peça. Leva uns segundos.</div>'); r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  let ok = false;
+  try { ok = !!(IA && (await IA.limits()).images); } catch { ok = false; }
+  if (!ok) { r.innerHTML = topo(`<h2>A IA de foto não está ligada aqui</h2><div class="aviso-ex">Escreva ou fale o nome da peça no campo acima.</div>`); return; }
+  try {
+    const x = await IA.json(`Você é especialista em autopeças de desmanche no Brasil. Olhe a foto e identifique a peça.
+Responda SOMENTE um JSON: {"peca":"nome da peça","lado":"esquerdo/direito/não se aplica/não dá pra saber","carros":[{"modelo":"Marca Modelo","anos":"AAAA a AAAA"}],"certeza":"alta, media ou baixa","busca":"texto curto para pesquisar a peça, ex.: farol dianteiro esquerdo gol g5","dica":"o que conferir na peça (código, encaixe)"}
+Se não der para saber o carro, devolva "carros": []. Não invente. Português do Brasil.`, { images: [file], modelTier: 'complex' });
+    const cs = Array.isArray(x.carros) ? x.carros.slice(0, 8) : [];
+    r.innerHTML = topo(`<h2>${esc(x.peca || 'Peça')}</h2><div class="aviso-ex">Lado: ${esc(x.lado || '—')} · certeza: ${esc(x.certeza || '—')}</div>
+      ${cs.length ? `<h3 style="margin-top:8px">Pode ser de</h3>${cs.map((c) => `<div class="lin"><span>${esc(c.modelo || '')}</span>${esc(c.anos || '')}</div>`).join('')}` : '<div class="aviso-ex" style="margin-top:8px">Não deu pra saber o carro pela foto.</div>'}
+      ${x.dica ? `<div class="aviso-ex" style="margin-top:8px">⚠️ ${esc(x.dica)}</div>` : ''}<button class="btn" id="usarEx" type="button" style="margin-top:10px">Ver fotos e pátio</button>`);
+    r.querySelector('#usarEx').onclick = () => { const q = String(x.busca || x.peca || ''); document.querySelector('#qPeca').value = q; mostraPeca(q); };
+  } catch (e) { r.innerHTML = topo(`<h2>Não consegui analisar agora</h2><div class="aviso-ex">${e?.code === 'not_granted' ? 'A IA precisa da sua permissão: tire a foto de novo e aceite.' : 'Tente de novo em alguns segundos, ou escreva o nome da peça.'}</div>`); }
+}
+// ---- anunciar no Mercado Livre e na Shopee
+const COMPAT = { // exemplo: na versão final a IA pesquisa pelo código da peça e pelo catálogo do Mercado Livre
+  'gol g5': ['VW Gol G5 · 2008 a 2012', 'VW Voyage G5 · 2009 a 2012', 'VW Saveiro G5 · 2010 a 2013'],
+  onix: ['Chevrolet Onix · 2013 a 2016', 'Chevrolet Prisma · 2013 a 2016'],
+  strada: ['Fiat Strada · 2013 a 2020'],
+  civic: ['Honda Civic · 2007 a 2011'],
+};
+let anuncios = [];
+let rascunho = null;
+T.anunciar = () => `<div class="topo"><div><h1>Anunciar peça</h1><div class="aviso-ex">Foto, fundo branco, carros compatíveis e anúncio no Mercado Livre e na Shopee de uma vez.</div></div></div>
+  <div class="card"><h2 style="margin-bottom:10px">1. Foto e dados da peça</h2><form class="f" id="fAnu">
+    <label style="grid-column:1/-1" class="btn s" for="fotoAnu" id="lblFoto">📷 Tirar ou escolher fotos da peça (até 10)</label><input type="file" id="fotoAnu" accept="image/*" multiple hidden>
+    <div id="fotosAnu" style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap"></div>
+    <label>Carro de onde saiu<select name="placa">${carros.map((c) => `<option value="${c.placa}">${c.placa} · ${esc(c.modelo)} ${c.ano}</option>`).join('')}</select></label>
+    <label>Que peça é<input name="peca" required placeholder="Ex.: Farol dianteiro"></label>
+    <label>Lado<select name="lado"><option value="">Não tem lado</option><option>Esquerdo (motorista)</option><option>Direito (passageiro)</option></select></label>
+    <label>Código gravado na peça (se tiver)<input name="cod" placeholder="Ajuda a achar os compatíveis"></label>
+    <label>Estado<select name="estado"><option>Usada em bom estado</option><option>Usada com detalhes (descrever)</option></select></label>
+    <label>Preço de venda (R$)<input name="preco" required inputmode="decimal" placeholder="Quem decide é a loja"></label>
+    <label>Etiqueta Detran<input name="etq" placeholder="Nº da etiqueta"></label>
+    <label style="grid-column:1/-1">Detalhes (opcional)<input name="obs" placeholder="Ex.: suporte inteiro, lente sem trinca"></label>
+    <button class="btn p" type="submit">✨ Preparar anúncio</button></form></div>
+  <div id="prev"></div>
+  <div class="card scroll"><h2 style="margin-bottom:8px">Anúncios</h2><table class="stack"><thead><tr><th>Peça</th><th>Carro</th><th>Compatíveis</th><th>Mercado Livre</th><th>Shopee</th><th class="n">Preço</th></tr></thead><tbody>
+  ${[...anuncios].reverse().map((a) => { const t = (x) => `<span class="tag ${x === 'Ativo' ? 'ok' : x === 'Vendido' ? 'av' : 'cinza'}">${x}</span>`;
+    return `<tr><td><b>${esc(a.titulo)}</b><div class="aviso-ex">${fmtD(a.data)} · ${a.visitas} visitas</div></td><td><span class="placa">${a.placa}</span></td><td>${a.compat} modelo${a.compat > 1 ? 's' : ''}</td><td>${t(a.ml)}</td><td>${t(a.sh)}</td><td class="n">${R(a.preco)}</td></tr>`; }).join('')}</tbody></table>
+  <div class="aviso-ex" style="margin-top:8px">Vendeu num lugar? O sistema pausa o anúncio no outro na hora, pra não vender a mesma peça duas vezes.</div></div>`;
+function fundoBranco(file) { return new Promise((ok) => { const img = new Image(); img.onload = () => {
+  const c = document.createElement('canvas'); c.width = c.height = 1200; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1200, 1200);
+  const k = Math.min(1056 / img.width, 1056 / img.height), w = img.width * k, h = img.height * k; x.drawImage(img, (1200 - w) / 2, (1200 - h) / 2, w, h); ok(c.toDataURL('image/jpeg', .85)); };
+  img.onerror = () => ok(null); img.src = URL.createObjectURL(file); }); }
+let fotosProntas = [];
+function prepara(d) {
+  const carro = carros.find((c) => c.placa === d.get('placa')), chave = Object.keys(COMPAT).find((k) => semAc(carro.modelo).includes(k));
+  const compat = chave ? COMPAT[chave] : [`${carro.modelo} · ${carro.ano}`];
+  const anos = chave ? compat[0].split('· ')[1].replace(' a ', ' a ') : String(carro.ano), lado = d.get('lado') ? ' ' + d.get('lado').split(' ')[0] : '';
+  const modeloCurto = carro.modelo.replace(/^(VW|Fiat|Chevrolet|Honda)\s/, '').replace(/\s(LT|LXS|Working)?\s?\d\.\d$/, '').replace(/\s(LT|LXS|Working)$/, '');
+  let titulo = `${d.get('peca')}${lado} ${modeloCurto} ${anos} Original`.replace(/\s+/g, ' ').trim(); if (titulo.length > 60) titulo = titulo.slice(0, 60).replace(/\s\S*$/, '');
+  rascunho = { titulo, carro, compat, preco: num(d.get('preco')), cod: d.get('cod'), etq: d.get('etq'),
+    desc: `${d.get('peca')}${lado ? ' lado ' + d.get('lado').toLowerCase() : ''} original, retirada de ${carro.modelo} ${carro.ano}. ${d.get('estado')}.${d.get('obs') ? ' ' + d.get('obs') + '.' : ''}${d.get('cod') ? ' Código da peça: ' + d.get('cod') + '.' : ''}\n\nSERVE NOS MODELOS:\n${compat.map((x) => '• ' + x).join('\n')}\nNa dúvida, mande a placa ou o chassi pelo chat que a gente confere.\n\n✅ Garantia de ${LOJA.garantia} dias\n✅ Peça com etiqueta de rastreabilidade Detran${d.get('etq') ? ' nº ' + d.get('etq') : ''}\n✅ Empresa credenciada no Detran-MG, com nota fiscal\n📦 Enviamos para todo o Brasil\n\n${LOJA.fantasia} · ${LOJA.cidade}` };
+  const foto = fotosProntas[0] ? `<img src="${fotosProntas[0]}" alt="" style="width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--lin);border-radius:10px">` : '<div style="aspect-ratio:1;background:#fff;border:1px dashed var(--lin);border-radius:10px;display:grid;place-items:center" class="aviso-ex">sem foto</div>';
+  document.querySelector('#prev').innerHTML = `<div class="card"><h2 style="margin-bottom:10px">2. Carros compatíveis</h2>
+  <div class="aviso-ex" style="margin-bottom:8px">${chave ? 'Exemplo de pesquisa: na versão final a IA confere pelo código da peça, pela foto e pelo catálogo de compatibilidade do Mercado Livre.' : 'Não achei outros modelos para este exemplo: na versão final a IA pesquisa.'} Desmarque o que não servir.</div>
+  <div id="listaCompat">${compat.map((x, i) => `<label class="ck"><input type="checkbox" checked data-ci="${i}"> ${esc(x)}</label>`).join('')}</div></div>
+  <div class="card"><h2 style="margin-bottom:10px">3. Confira o anúncio</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
+    ${['Mercado Livre', 'Shopee'].map((m) => `<div style="border:2px solid ${m === 'Shopee' ? '#ee4d2d' : '#3483fa'};border-radius:14px;padding:12px;background:#fff"><b style="color:${m === 'Shopee' ? '#ee4d2d' : '#3483fa'}">${m}</b>${foto}
+      <div style="font-weight:700;margin:8px 0 4px">${esc(titulo)}</div><div style="font-size:22px;font-weight:800">${R(rascunho.preco)}</div><div class="aviso-ex">Compatível com ${compat.length} modelo${compat.length > 1 ? 's' : ''} · Garantia ${LOJA.garantia} dias</div></div>`).join('')}</div>
+    <label class="f" style="display:block;margin-top:12px">Título (até 60 letras)<input id="tituloAnu" maxlength="60" value="${esc(titulo)}"></label>
+    <label class="f" style="display:block;margin-top:8px">Descrição<textarea id="descAnu" rows="9" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid var(--lin)">${esc(rascunho.desc)}</textarea></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn p" id="publicar">🚀 Publicar no Mercado Livre e na Shopee</button></div>
+    <div class="aviso-ex" style="margin-top:6px">Nesta prévia nada é publicado de verdade.</div></div>`;
+  document.querySelector('#publicar').onclick = () => { const n = document.querySelectorAll('#listaCompat input:checked').length;
+    if (!n) { toast('Marque pelo menos um carro compatível'); return; }
+    anuncios.push({ id: novoId(), titulo: document.querySelector('#tituloAnu').value, placa: carro.placa, preco: rascunho.preco, compat: n, ml: 'Ativo', sh: 'Ativo', data: new Date(HOJE), visitas: 0 });
+    rascunho = null; fotosProntas = []; render(); toast('Anúncio publicado no Mercado Livre e na Shopee (simulação)'); };
+  document.querySelector('#prev').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+// ---- compatibilidade (base de EXEMPLO: na versão final vem da IA + catálogo + vendas confirmadas)
+const BASE_COMPAT = [
+  { peca: ['motor'], carro: 'fastback', de: 2023, ate: 2025, desc: 'Motor 1.0 Turbo 200 (T200)', lista: [
+    { m: 'Fiat Pulse 1.0 Turbo', anos: '2022 a 2025', c: 'alta', n: 'Mesmo motor T200' },
+    { m: 'Fiat Strada 1.0 Turbo', anos: '2024 a 2025', c: 'media', n: 'Mesmo motor; conferir chicote e coxins' }] },
+  { peca: ['farol'], carro: 'gol g5', de: 2008, ate: 2012, desc: 'Farol dianteiro', lista: [
+    { m: 'VW Voyage G5', anos: '2009 a 2012', c: 'alta', n: 'Mesmo código de fábrica' },
+    { m: 'VW Saveiro G5', anos: '2010 a 2013', c: 'alta', n: 'Mesmo código de fábrica' }] },
+  { peca: ['farol'], carro: 'onix', de: 2013, ate: 2016, desc: 'Farol dianteiro', lista: [
+    { m: 'Chevrolet Prisma', anos: '2013 a 2016', c: 'alta', n: 'Mesma frente' }] },
+  { peca: ['retrovisor'], carro: 'strada', de: 2013, ate: 2020, desc: 'Retrovisor externo', lista: [
+    { m: 'Fiat Strada (cabine simples e estendida)', anos: '2013 a 2020', c: 'media', n: 'Conferir se é manual ou elétrico' }] },
+];
+let ultimaCompat = null;
+let IA = null, DIT = null;
+if (window.claude?.use) { claude.use('sample').then((x) => { IA = x; }).catch(() => {}); claude.use('dictation').then((x) => { DIT = x; }).catch(() => {}); }
+const MARCAS = ['fiat', 'chevrolet', 'volkswagen', 'honda', 'toyota', 'hyundai', 'renault', 'ford', 'nissan', 'peugeot', 'citroen', 'jeep', 'turbo', 'flex', 'cabine', 'simples', 'dupla', 'estendida', 'carro', 'pesquisado', 'sedan', 'hatch', 'novo', 'nova', 'todos', 'versoes', 'versao'];
+function carrosNoPatio(nomes) { const ws = new Set(nomes.flatMap((n) => semAc(n).split(/[^a-z0-9]+/)).filter((w) => w.length >= 3 && !MARCAS.includes(w)));
+  return carros.filter((k) => semAc(k.modelo).split(/[^a-z0-9]+/).some((w) => ws.has(w))); }
+T.compat = () => `<div class="topo"><div><h1>Compatibilidade</h1><div class="aviso-ex">Cliente procura peça de um carro? Veja em quais outros carros a mesma peça serve.</div></div></div>
+  <form class="card f" id="fCompat"><label>Peça<input name="peca" required placeholder="Ex.: motor, farol, retrovisor" value="${esc(ultimaCompat?.peca || '')}"></label>
+  <label>Carro<input name="carro" required placeholder="Ex.: Fastback" value="${esc(ultimaCompat?.carro || '')}"></label>
+  <label>Ano<input name="ano" inputmode="numeric" placeholder="Ex.: 2024" value="${esc(ultimaCompat?.ano || '')}"></label>
+  <button class="btn p" type="submit">🔁 Ver compatíveis</button></form><div id="resCompat"></div>`;
+async function buscaCompat(peca, carro, ano) {
+  ultimaCompat = { peca, carro, ano }; registra(`Consultou compatibilidade: ${peca} ${carro} ${ano}`);
+  const box = document.querySelector('#resCompat'), enc = encodeURIComponent(`${peca} ${carro} ${ano} serve em quais carros`);
+  box.innerHTML = `<div class="card"><h2>🔎 Pesquisando ${esc(peca)} · ${esc(carro)} ${esc(ano)}…</h2><div class="aviso-ex">A IA está procurando em quais carros essa peça serve. Leva uns segundos.</div></div>`;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  let r = null, fonte = '';
+  if (IA) {
+    const pedido = `Você é especialista em autopeças de desmanche no Brasil. Peça: "${peca}". Carro: "${carro}". Ano: "${ano || 'não informado'}".
+Liste os OUTROS carros vendidos no Brasil em que essa MESMA peça serve (intercambiável, mesma peça de fábrica ou com adaptação mínima).
+Responda SOMENTE um JSON neste formato:
+{"peca":"descrição técnica curta da peça nesse carro","codigo":"código(s) de fábrica se você souber, senão vazio","compativeis":[{"modelo":"Marca Modelo (versão/motor)","anos":"AAAA a AAAA","certeza":"alta ou media","observacao":"curta"}],"conferir":"o que conferir antes de vender"}
+Regras: "alta" só quando for a mesma peça de fábrica; "media" quando provável mas precisa conferir. Não inclua o próprio carro pesquisado. Não invente: se não souber, devolva "compativeis": []. No máximo 10 itens. Português do Brasil.`;
+    try { r = await IA.json(pedido, { modelTier: 'complex' }); fonte = 'ia'; } catch (e) { r = null; fonte = e?.code === 'not_granted' ? 'negado' : 'erro'; }
+  }
+  if (!r) { const p = semAc(peca), c = semAc(carro), a = +ano || 0, b = BASE_COMPAT.find((x) => x.peca.some((y) => p.includes(y)) && c.includes(x.carro) && (!a || (a >= x.de && a <= x.ate)));
+    r = b ? { peca: b.desc, codigo: '', compativeis: b.lista.map((x) => ({ modelo: x.m, anos: x.anos, certeza: x.c, observacao: x.n })), conferir: 'Código gravado na peça e versão do carro.' } : { compativeis: [] }; if (!fonte) fonte = 'exemplo'; }
+  const lista = Array.isArray(r.compativeis) ? r.compativeis.slice(0, 12) : [], patio = carrosNoPatio([carro, ...lista.map((x) => String(x.modelo || ''))]);
+  const tag = (x) => String(x).toLowerCase().startsWith('alta') ? '<span class="tag ok">Serve (mesma peça)</span>' : '<span class="tag av">Provável: conferir</span>';
+  const aviso = { ia: 'Resposta da IA. Pode errar: use como ponto de partida e confira o código da peça.', exemplo: 'A IA não está ligada nesta tela: mostrando só a base de exemplo.', negado: 'A IA precisa da sua permissão: toque de novo em "Ver compatíveis" e aceite.', erro: 'A IA não respondeu agora. Tente de novo em alguns segundos.' }[fonte];
+  box.innerHTML = `<div class="card"><h2 style="margin-bottom:6px">${esc(peca)} · ${esc(carro)} ${esc(ano)}</h2>
+  ${r.peca ? `<div style="margin-bottom:4px"><b>${esc(r.peca)}</b>${r.codigo ? ` · código: ${esc(r.codigo)}` : ''}</div>` : ''}<div class="aviso-ex" style="margin-bottom:8px">${aviso}</div>
+  ${lista.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Serve também em</th><th>Anos</th><th>Certeza</th><th>Observação</th></tr></thead><tbody>${lista.map((x) => `<tr><td><b>${esc(x.modelo || '')}</b></td><td>${esc(x.anos || '')}</td><td>${tag(x.certeza || '')}</td><td>${esc(x.observacao || '')}</td></tr>`).join('')}</tbody></table></div>`
+  : `<div class="alerta"><span>Não encontrei outros carros com essa mesma peça${fonte === 'ia' ? '' : ' na base de exemplo'}. Tente escrever a peça de outro jeito (ex.: "farol dianteiro", "motor 1.0").</span></div>`}
+  ${r.conferir ? `<div class="aviso-ex" style="margin-top:8px">⚠️ Conferir antes de vender: ${esc(r.conferir)}</div>` : ''}
+  <h3 style="margin-top:12px">No nosso pátio</h3>${patio.length ? patio.map((k) => `<div class="lin"><span><span class="placa">${k.placa}</span> ${esc(k.modelo)} ${k.ano}</span><span class="tag ok">Pode ter: confira no carro</span></div>`).join('') : '<div class="aviso-ex">Nenhum desses carros está cadastrado no pátio agora.</div>'}
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn s" href="https://www.google.com/search?q=${enc}" target="_blank" rel="noopener">Pesquisar no Google</a></div></div>`;
+}
+T.atividade = () => { const pessoas = [...new Set(atividades.map((a) => a.quem))];
+  return `<div class="topo"><div><h1>O que cada um fez</h1><div class="aviso-ex">Tudo que é lançado fica registrado com nome e horário. Ninguém consegue apagar.</div></div></div>
+  <div class="grade">${pessoas.map((q) => `<div class="card kpi"><small>${esc(q)}</small><b>${atividades.filter((a) => a.quem === q && diasEntre(a.quando, HOJE) === 0).length}</b><div class="d">ações hoje</div></div>`).join('')}</div>
+  <div class="card"><label class="f" style="display:block;margin-bottom:10px">Ver só<select id="filtroAt"><option value="">Todo mundo</option>${pessoas.map((q) => `<option>${esc(q)}</option>`).join('')}</select></label>
+  <div id="listaAt">${listaAt('')}</div></div>`; };
+const listaAt = (q) => [...atividades].reverse().filter((a) => !q || a.quem === q).map((a) => `<div class="lin"><span>${String(a.quando.getHours()).padStart(2, '0')}h${String(a.quando.getMinutes()).padStart(2, '0')} · <b>${esc(a.quem)}</b> <span class="tag cinza">${a.perfil}</span></span>${esc(a.o)}</div>`).join('');
+T.ia = () => {
+  const cats = {}; saidas.forEach((s) => cats[s.cat] = (cats[s.cat] || 0) + s.valor);
+  const ord = Object.entries(cats).sort((a, b) => b[1] - a[1]), tot = saidas.reduce((s, x) => s + x.valor, 0);
+  const spray = saidas.filter((s) => /spray/i.test(s.desc)).reduce((s, x) => s + x.valor, 0);
+  const parados = carros.filter((c) => vendidoCarro(c.placa) < custoCarro(c) && diasEntre(c.entrada, HOJE) > 30);
+  const melhor = carros.map((c) => ({ c, l: vendidoCarro(c.placa) - custoCarro(c) })).sort((a, b) => b.l - a.l)[0];
+  const top = vendedores.map((v) => balancoVend(v.id)).sort((a, b) => b.tot - a.tot)[0];
+  const tipos = {}; vendas.forEach((v) => { const k = /motor/i.test(v.peca) ? 'Motores' : /câmbio/i.test(v.peca) ? 'Câmbios' : /farol|lanterna|retrovisor/i.test(v.peca) ? 'Faróis e lanternas' : 'Lataria e outros'; tipos[k] = (tipos[k] || 0) + v.valor; });
+  const tipoTop = Object.entries(tipos).sort((a, b) => b[1] - a[1])[0];
+  return `<div class="topo"><div><h1>Análise inteligente</h1><div class="aviso-ex">Exemplo do relatório. Na versão final, a inteligência artificial lê os lançamentos de verdade e escreve isto todo mês.</div></div></div>
+  <div class="card ia"><h2 style="margin-bottom:10px">O que dá pra melhorar</h2><ul>
+    ${!vendas.length && !saidas.length ? '<li>📋 Ainda não tem lançamentos. Conforme vocês lançarem carros, vendas e saídas, a análise aparece aqui.</li>' : ''}
+    ${spray ? `<li>🎨 <b>Spray de tinta:</b> foram ${R(spray)} em spray preto neste período. Uma pistola com tinta de compressor rende bem mais por litro. Vale orçar e comparar o custo por peça pintada.</li>` : ''}
+    ${parados.map((c) => `<li>🚗 <b>${c.placa} (${esc(c.modelo)})</b> está há ${diasEntre(c.entrada, HOJE)} dias no pátio e ainda faltam ${R(custoCarro(c) - vendidoCarro(c.placa))} pra se pagar. Sugestão: anunciar as peças grandes dele no Mercado Livre e no Instagram.</li>`).join('')}
+    ${melhor && melhor.l > 0 ? `<li>💰 <b>${melhor.c.placa} (${esc(melhor.c.modelo)})</b> foi o carro que mais deu lucro: ${R(melhor.l)}. Vale procurar esse modelo nos próximos leilões.</li>` : ''}
+    ${tipoTop ? `<li>🔧 O que mais vende é <b>${tipoTop[0]}</b> (${R(tipoTop[1])}). Peça desse tipo merece foto boa e destaque no balcão.</li>` : ''}
+    <li>👷 Folha de pagamento: ${R(vendedores.filter((v) => v.ativo).reduce((s, v) => s + v.salario, 0))} por mês. Vendas dos últimos 30 dias: ${R(vendas.filter((v) => diasEntre(v.data, HOJE) <= 30).reduce((s, v) => s + v.valor, 0))}.</li>
+    <li>💸 Contas a pagar em aberto: ${R(contas.filter((c) => !c.paga).reduce((s, c) => s + c.valor, 0))}${contas.some((c) => !c.paga && diasEntre(HOJE, c.venc) < 0) ? ', com conta atrasada (juros!)' : ''}.</li>
+    ${top && top.tot ? `<li>🏆 Vendedor do mês: <b>${esc(top.ve.nome)}</b>, com ${R(top.tot)} em ${top.vs.length} venda${top.vs.length === 1 ? '' : 's'}.</li>` : ''}
+    <li>📄 Tem ${R(pendentes().reduce((s, p) => s + p.valor, 0))} pra receber a prazo, ${paraCobrar().length ? `e ${paraCobrar().length} nota(s) já pra cobrar` : 'nenhuma vencida'}.</li>
+  </ul></div>
+  <div class="card"><h2 style="margin-bottom:8px">Onde mais vai dinheiro</h2>${ord.map(([c, v]) => `<div class="cat"><span>${esc(c)}</span><div class="barra"><i style="width:${v / ord[0][1] * 100}%"></i></div><span class="n">${R(v)} · ${Math.round(v / tot * 100)}%</span></div>`).join('')}</div>`;
+};
+
+T.equipe = () => { const st = { pendente: 'Aguardando', aprovado: 'Liberado', recusado: 'Recusado', bloqueado: 'Bloqueado' }, tg = { pendente: 'av', aprovado: 'ok', recusado: 'ruim', bloqueado: 'ruim' };
+  const pend = perfisDb.filter((x) => x.status === 'pendente'), outros = perfisDb.filter((x) => x.status !== 'pendente');
+  const opc = (sel) => Object.keys(PERFIS).map((p) => `<option ${p === sel ? 'selected' : ''}>${p}</option>`).join('');
+  return `<div class="topo"><div><h1>Equipe e acessos</h1><div class="aviso-ex">Funcionário cria a conta no site e o pedido aparece aqui. Só entra quem o chefe liberar.</div></div><button class="btn s" id="recarregaEq">↻ Atualizar</button></div>
+  <div class="card"><h2 style="margin-bottom:10px">Pedidos para entrar (${pend.length})</h2>${pend.map((x) => `<div class="lin" style="flex-wrap:wrap;align-items:center;padding:10px 0;border-bottom:1px solid var(--lin)">
+    <div style="flex:1 1 240px"><b>${esc(x.nome || '(sem nome)')}</b><div class="aviso-ex">${esc(x.email)} · ${esc(x.telefone || 'sem telefone')} · ${esc(x.funcao || 'função não informada')} · pediu em ${fmtD(new Date(x.criado_em))}</div></div>
+    <label style="flex:0 0 170px">Perfil<select data-pperf="${x.id}">${opc(VENDEM.includes(x.funcao) ? 'Vendedor' : x.funcao === 'Financeiro / caixa' ? 'Financeiro' : 'Vendedor')}</select></label>
+    <div style="display:flex;gap:8px"><button class="btn p" data-aprova="${x.id}">Aprovar</button><button class="btn s" data-recusa="${x.id}">Recusar</button></div></div>`).join('') || '<div class="vazio">Nenhum pedido novo</div>'}</div>
+  <div class="card scroll"><h2 style="margin-bottom:10px">Quem tem acesso</h2><table class="stack"><thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Situação</th><th></th></tr></thead><tbody>
+  ${outros.map((x) => `<tr><td><b>${esc(x.nome || '—')}</b>${x.id === eu.id ? ' (você)' : ''}</td><td>${esc(x.email)}</td>
+    <td>${x.id === eu.id || x.status !== 'aprovado' ? esc(x.perfil) : `<select data-mperf="${x.id}">${opc(x.perfil)}</select>`}</td><td><span class="tag ${tg[x.status]}">${st[x.status]}</span></td>
+    <td>${x.id === eu.id ? '' : x.status === 'aprovado' ? `<button class="btn s" data-bloq="${x.id}" style="color:var(--ruim)">Bloquear</button>` : `<button class="btn s" data-reativa="${x.id}">Liberar</button>`}</td></tr>`).join('')}</tbody></table>
+  <div class="aviso-ex" style="margin-top:10px">Chefe vê tudo e é o único que exclui. Financeiro vê caixa, contas e funcionários. Vendedor vê vendas, estoque e as próprias comissões.</div></div>`; };
+async function carregarPerfis() { if (perfil !== 'Chefe') return; const { data } = await sb.from('perfis').select('*').order('criado_em'); if (data) perfisDb = data; }
+async function decidir(id, mud, msg) {
+  const { error } = await sb.from('perfis').update(mud).eq('id', id);
+  if (error) { toast('Não deu certo: ' + error.message); return; }
+  const x = perfisDb.find((y) => y.id === id); Object.assign(x, mud);
+  if (mud.status === 'aprovado' && !vendedores.some((v) => v.user === id)) vendedores.push({ id: novoId(), user: id, nome: x.nome || x.email, funcao: FUNCOES.includes(x.funcao) ? x.funcao : (x.perfil === 'Financeiro' ? 'Financeiro / caixa' : 'Vendedor'), comissao: 0, ativo: true, cpf: '', salario: 0, tel: x.telefone || '', admissao: new Date(), pix: '' });
+  const f = vendedores.find((v) => v.user === id); if (f && mud.status) f.ativo = mud.status === 'aprovado';
+  render(); toast(msg + ': ' + (x.nome || x.email));
+}
+function bindEquipe(m) {
+  m.querySelector('#recarregaEq')?.addEventListener('click', async () => { await carregarPerfis(); render(); });
+  m.querySelectorAll('[data-aprova]').forEach((b) => b.onclick = () => decidir(b.dataset.aprova, { status: 'aprovado', perfil: m.querySelector(`[data-pperf="${b.dataset.aprova}"]`).value }, 'Acesso liberado'));
+  m.querySelectorAll('[data-recusa]').forEach((b) => b.onclick = () => decidir(b.dataset.recusa, { status: 'recusado' }, 'Pedido recusado'));
+  m.querySelectorAll('[data-bloq]').forEach((b) => b.onclick = () => { const x = perfisDb.find((y) => y.id === b.dataset.bloq); const c = modal(`<h2>Bloquear ${esc(x.nome || x.email)}?</h2><p class="aviso-ex">A pessoa perde o acesso na hora. Dá para liberar de novo depois.</p><div style="display:flex;gap:10px"><button class="btn" id="okB" style="background:var(--ruim);color:#fff;border-color:var(--ruim)">Bloquear</button><button class="btn s" data-fechar>Cancelar</button></div>`); c.querySelector('#okB').onclick = () => { c.innerHTML = ''; decidir(x.id, { status: 'bloqueado' }, 'Acesso bloqueado'); }; });
+  m.querySelectorAll('[data-reativa]').forEach((b) => b.onclick = () => decidir(b.dataset.reativa, { status: 'aprovado' }, 'Acesso liberado'));
+  m.querySelectorAll('[data-mperf]').forEach((sl) => sl.onchange = () => decidir(sl.dataset.mperf, { perfil: sl.value }, `Perfil mudou para ${sl.value}`));
+}
+
+
+// ---------- modais ----------
+function modal(html) { const c = document.getElementById('camada'); c.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><div class="card">${html}</div></div>`; const fechar = () => c.innerHTML = ''; c.querySelector('.modal').onclick = (e) => { if (e.target.classList.contains('modal') || e.target.closest('[data-fechar]')) fechar(); }; c.querySelector('input,select,button')?.focus(); return c; }
+function extenso(v) {
+  const u = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+  const d = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+  const c = ['', 'cento', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+  const ate999 = (n) => { if (n === 100) return 'cem'; const p = []; if (n >= 100) { p.push(c[Math.floor(n / 100)]); n %= 100; } if (n >= 20) { p.push(d[Math.floor(n / 10)]); n %= 10; } if (n > 0) p.push(u[n]); return p.join(' e '); };
+  const inteiro = (n) => { if (n === 0) return 'zero'; const mi = Math.floor(n / 1e6), mil = Math.floor(n % 1e6 / 1000), r = n % 1000, p = [];
+    if (mi) p.push(mi === 1 ? 'um milhão' : ate999(mi) + ' milhões'); if (mil) p.push(mil === 1 ? 'mil' : ate999(mil) + ' mil'); if (r) p.push(ate999(r));
+    return p.length > 1 && (r < 100 || r % 100 === 0) && r ? p.slice(0, -1).join(' ') + ' e ' + p.at(-1) : p.join(' '); };
+  const re = Math.floor(v), ce = Math.round((v - re) * 100); let t = re ? `${inteiro(re)} ${re === 1 ? 'real' : 'reais'}` : '';
+  if (re >= 1e6 && re % 1e6 === 0) t = t.replace(/ (reais)$/, ' de reais');
+  if (ce) t += `${re ? ' e ' : ''}${inteiro(ce)} centavo${ce === 1 ? '' : 's'}`; return t || 'zero real';
+}
+function viaNota(v, p, cli, via) {
+  const ve = vendedores.find((x) => x.id === v.vend), carro = carros.find((x) => x.placa === v.placa), fimGar = new Date(v.data); fimGar.setDate(fimGar.getDate() + LOJA.garantia);
+  const L = LOJA;
+  return `<div class="nota"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="font-size:16px">${esc(L.fantasia)}</b><span style="font-size:11px;font-weight:700">${via}</span></div>
+  <span style="font-size:12px">${esc(L.razao)}<br>CNPJ ${esc(L.cnpj)} · ${esc(L.ie)}<br>${esc(L.endereco)} · ${esc(L.cidade)} · ${esc(L.cep)}<br>Tel./WhatsApp ${esc(L.tel)} · ${esc(L.insta)}</span><hr>
+  <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>PEDIDO DE VENDA Nº ${String(v.num ?? v.id).padStart(6, '0')}</b><span>${fmtD(v.data)}</span></div>
+  <span style="font-size:11px;font-weight:700">DOCUMENTO SEM VALOR FISCAL</span>
+  <span><b>Cliente:</b> ${esc(v.cliente)}${cli ? `<br>${cli.tipo === 'PJ' ? 'CNPJ' : 'CPF'} ${esc(cli.doc)} · Tel. ${esc(cli.tel)}<br>${esc(cli.endereco)} · ${esc(cli.cidade)}` : ''}</span>
+  <span><b>Vendedor:</b> ${esc(ve.nome)}</span>
+  <table style="font-size:12px"><thead><tr><th>Cód.</th><th>Descrição</th><th class="n">Qtd</th><th class="n">Total</th></tr></thead><tbody>
+  <tr><td>${v.cod ? fmtCod(v.cod) : String(v.num ?? v.id).padStart(5, '0')}</td><td>${esc(v.peca)} (usada)<br><span style="color:#555">Veículo de origem: ${esc(carro?.modelo || '')} ${carro?.ano || ''} · placa ${esc(v.placa)}${v.etq ? `<br>Etiqueta Detran: ${esc(v.etq)}` : ''}</span></td><td class="n">1</td><td class="n">${R(v.valor)}</td></tr></tbody></table>
+  <div style="display:flex;justify-content:space-between"><b>TOTAL</b><b>${R(v.valor)}</b></div>
+  <span><b>Pagamento:</b> ${esc(v.forma)}${p ? ` · vencimento ${fmtD(p.venc)}` : ''}</span>
+  <span style="font-size:11px"><b>Garantia:</b> ${L.garantia} dias, de ${fmtD(v.data)} até ${fmtD(fimGar)}, contra defeito de funcionamento. Não cobre mau uso, instalação incorreta ou peça violada. Para acionar, apresente este pedido. Peça usada, vendida no estado.</span>
+  ${p ? `<hr><b style="text-align:center">NOTA PROMISSÓRIA Nº ${String(p.id).padStart(4, '0')} · Vencimento: ${fmtD(p.venc)} · ${R(p.valor)}</b>
+  <span style="font-size:12px">No dia ${fmtD(p.venc)}, pagarei por esta única via de NOTA PROMISSÓRIA a ${esc(L.razao)}, CNPJ ${esc(L.cnpj)}, ou à sua ordem, a quantia de ${R(p.valor)} (${extenso(p.valor)}), em moeda corrente, pagável em ${esc(L.cidade)}.</span>
+  <span style="font-size:12px"><b>Emitente:</b> ${esc(cli?.nome || v.cliente)} · ${cli ? `${cli.tipo === 'PJ' ? 'CNPJ' : 'CPF'} ${esc(cli.doc)}` : ''}<br>Endereço: ${esc(cli?.endereco || '')} · ${esc(cli?.cidade || '')}<br>Emitida em ${esc(L.cidade)}, ${fmtD(v.data)}.</span>
+  <div class="ass">Assinatura do emitente (cliente)</div>` : '<div class="ass">Assinatura do cliente</div>'}</div>`;
+}
+function notaVenda(id) {
+  const v = vendas.find((x) => x.id === id), p = aPrazo.find((x) => x.venda === id), cli = clientes.find((x) => x.id === (p?.cli ?? v.cli));
+  modal(`<h2>Pedido de venda nº ${String(v.num ?? id).padStart(6, '0')}</h2>${viaNota(v, p, cli, 'VIA DO CLIENTE')}${viaNota(v, p, cli, 'VIA DA LOJA')}
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="imp">🖨️ Imprimir (2 vias)</button><button class="btn s" data-fechar>Fechar</button></div>`).querySelector('#imp').onclick = imprimirNota;
+}
+function imprimirNota() { const box = document.getElementById('impressao'); box.innerHTML = [...document.querySelectorAll('#camada .nota')].map((n) => `<div class="folha">${n.outerHTML}</div>`).join(''); window.print(); }
+function notaVend(id) {
+  const b = balancoVend(id);
+  modal(`<h2>Nota do vendedor</h2><div class="nota"><b>VAREJÃO PEÇAS USADAS · Balanço do vendedor</b><span>${esc(b.ve.nome)} · CPF ${esc(b.ve.cpf)}</span><span>Período: ${fmtD(dia(-30))} a ${fmtD(HOJE)}</span><hr>
+  ${b.vs.map((v) => `<span>${fmtD(v.data)} · ${esc(v.peca)} (${v.placa}) · ${R(v.valor)}</span>`).join('') || '<span>Sem vendas no período</span>'}<hr>
+  <span>Total vendido: <b>${R(b.tot)}</b> em ${b.vs.length} vendas</span><span>Comissão (${b.ve.comissao}%): <b>${R(b.com)}</b></span><div class="ass">Assinatura do vendedor</div></div>
+  <div style="display:flex;gap:10px"><button class="btn p" id="imp">Imprimir</button><button class="btn s" data-fechar>Fechar</button></div>`).querySelector('#imp').onclick = imprimirNota;
+}
+function baixa(id) {
+  const p = aPrazo.find((x) => x.id === id);
+  const c = modal(`<h2>Dar baixa: ${esc(p.cliente)}</h2><p>Valor: <b>${R(p.valor)}</b></p><label>Como foi recebido?<select id="fb"><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito à vista</option><option>Crédito parcelado</option></select></label>
+  <div style="display:flex;gap:10px"><button class="btn p" id="ok">Confirmar recebimento</button><button class="btn s" data-fechar>Cancelar</button></div>`);
+  c.querySelector('#ok').onclick = () => { p.pago = { data: new Date(HOJE), forma: c.querySelector('#fb').value }; c.innerHTML = ''; render(); toast('Baixa feita: entrou no caixa'); };
+}
+function formSimples(titulo, campos, salvar) {
+  const c = modal(`<h2>${titulo}</h2><form class="f" id="fm">${campos}<button class="btn p" type="submit">Salvar</button></form><button class="btn s" data-fechar>Cancelar</button>`);
+  c.querySelector('#fm').onsubmit = (e) => { e.preventDefault(); salvar(new FormData(e.target)); c.innerHTML = ''; render(); };
+}
+const num = (s) => Number(String(s).replace(/\./g, '').replace(',', '.')) || 0;
+
+// ---------- banco de dados (Supabase) ----------
+let perfisDb = [];
+const novoId = () => Date.now() * 100 + Math.floor(Math.random() * 100);
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+const viva = (k, v) => typeof v === 'string' && ISO.test(v) ? new Date(v) : v;
+const PRIV = ['cpf', 'salario', 'tel', 'admissao', 'pix'];
+const kK = (o) => o._k || (o._k = (crypto.randomUUID ? crypto.randomUUID() : String(novoId())));
+const COL = {
+  carros: { arr: () => carros, chave: (o) => o.placa },
+  pecas: { arr: () => pecas, chave: (o) => o.cod },
+  vendas: { arr: () => vendas, chave: (o) => String(o.id) },
+  clientes: { arr: () => clientes, chave: (o) => String(o.id) },
+  aprazo: { arr: () => aPrazo, chave: (o) => String(o.id) },
+  anuncios: { arr: () => anuncios, chave: (o) => String(o.id) },
+  atividades: { arr: () => atividades, chave: kK },
+  pagamentos: { arr: () => pagamentos, chave: kK },
+  contas: { arr: () => contas, chave: (o) => String(o.id) },
+  saidas: { arr: () => saidas, chave: kK },
+  equipe: { arr: () => vendedores, chave: (o) => String(o.id), dados: (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !PRIV.includes(k))) },
+  equipe_priv: { arr: () => vendedores, chave: (o) => String(o.id), dados: (o) => Object.fromEntries(Object.entries(o).filter(([k]) => PRIV.includes(k) || k === 'id')), junta: true },
+  loja: { obj: LOJA },
+};
+let REGRAS = {}; const snap = {};
+const posso = (acao, col) => (REGRAS[col]?.[acao] || []).includes(perfil);
+const dadosDe = (c, o) => JSON.stringify(c.dados ? c.dados(o) : o);
+function estado(col) { const c = COL[col], m = new Map(); if (c.obj) m.set('loja', JSON.stringify(c.obj)); else for (const o of c.arr()) m.set(c.chave(o), dadosDe(c, o)); return m; }
+function aplica(col, id, dados) { // grava no array da tela o que veio do banco
+  const c = COL[col]; if (!c) return; if (c.obj) { if (dados) Object.assign(c.obj, dados); return; }
+  const a = c.arr(), i = a.findIndex((o) => c.chave(o) === id);
+  if (!dados) { if (i >= 0 && !c.junta && col !== 'equipe_priv') a.splice(i, 1); return; }
+  if (col === 'equipe' || col === 'equipe_priv') { if (i >= 0) Object.assign(a[i], dados); else a.push(dados); return; }
+  if (i >= 0) a[i] = dados; else a.push(dados);
+}
+async function carregar() {
+  const [{ data: rg }, { data: rs, error }] = await Promise.all([sb.from('regras').select('*'), sb.from('registros').select('colecao,id,dados').order('atualizado_em')]);
+  if (error) throw error;
+  REGRAS = Object.fromEntries((rg || []).map((r) => [r.colecao, r]));
+  for (const c of Object.values(COL)) if (c.arr) c.arr().splice(0);
+  const ordem = (r) => (r.colecao === 'equipe' ? 0 : r.colecao === 'equipe_priv' ? 1 : 2);
+  for (const r of (rs || []).sort((a, b) => ordem(a) - ordem(b))) { const d = JSON.parse(JSON.stringify(r.dados), viva); if (r.colecao !== 'loja' && COL[r.colecao] && !COL[r.colecao].obj && (r.colecao === 'atividades' || r.colecao === 'pagamentos' || r.colecao === 'saidas')) d._k = r.id; aplica(r.colecao, r.id, d); }
+  for (const col of Object.keys(COL)) snap[col] = estado(col);
+  euVendedor = vendedores.find((v) => v.user === eu.id)?.id || 0;
+}
+const stEl = document.getElementById('status');
+function status(t, erro) { stEl.hidden = !t; stEl.textContent = t || ''; stEl.classList.toggle('erro', !!erro); }
+let tSync = null, sincronizando = false, deNovo = false;
+function agendarSync() { clearTimeout(tSync); tSync = setTimeout(sync, 400); }
+async function sync() {
+  if (sincronizando) { deNovo = true; return; } sincronizando = true; let falhou = false;
+  try {
+    for (const col of Object.keys(COL)) {
+      if (!posso('gravar', col)) continue;
+      const cur = estado(col), ant = snap[col] || new Map(), up = [], del = [];
+      for (const [k, v] of cur) if (ant.get(k) !== v) up.push({ colecao: col, id: k, dados: JSON.parse(v) });
+      if (posso('apagar', col) && col !== 'equipe_priv') for (const k of ant.keys()) if (!cur.has(k)) del.push(k);
+      if (!up.length && !del.length) continue;
+      status('Salvando…');
+      if (up.length) { const { error } = await sb.from('registros').upsert(up); if (error) throw error; for (const r of up) ant.set(r.id, cur.get(r.id)); }
+      if (del.length) { const { error } = await sb.from('registros').delete().eq('colecao', col).in('id', del); if (error) throw error; for (const k of del) ant.delete(k); }
+      snap[col] = ant;
+    }
+    status('✓ Salvo'); setTimeout(() => { if (stEl.textContent === '✓ Salvo') status(''); }, 1500);
+  } catch (e) { falhou = true; status('⚠ Não salvou: sem conexão? Tentando de novo…', true); setTimeout(agendarSync, 5000); }
+  finally { sincronizando = false; if (deNovo && !falhou) { deNovo = false; agendarSync(); } }
+}
+const ocupado = () => document.getElementById('camada').innerHTML.trim() || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '');
+let renderPendente = false;
+function talvezRender() { if (ocupado()) { renderPendente = true; return; } renderPendente = false; render(); }
+setInterval(() => { if (renderPendente) talvezRender(); }, 1500);
+function aoMudarNoBanco(ev) {
+  const r = ev.new && ev.new.colecao ? ev.new : ev.old; if (!r || !COL[r.colecao]) return;
+  if (ev.eventType === 'DELETE') { aplica(r.colecao, r.id, null); snap[r.colecao]?.delete(r.id); }
+  else { const d = JSON.parse(JSON.stringify(r.dados), viva); if (['atividades', 'pagamentos', 'saidas'].includes(r.colecao)) d._k = r.id;
+    const js = dadosDe(COL[r.colecao], d); if (snap[r.colecao]?.get(r.id) === js) return; aplica(r.colecao, r.id, d); snap[r.colecao]?.set(r.id, dadosDe(COL[r.colecao], COL[r.colecao].obj || COL[r.colecao].arr().find((o) => COL[r.colecao].chave(o) === r.id) || d)); }
+  euVendedor = vendedores.find((v) => v.user === eu.id)?.id || euVendedor; talvezRender();
+}
+async function reservarCodigos(n) { const { data, error } = await sb.rpc('reservar_codigos', { qtd: n }); if (error) throw error; return data.map(Number); }
+async function reservarPedido() { const { data, error } = await sb.rpc('reservar_pedido'); if (error) throw error; return Number(data); }
+
+// ---------- render ----------
+function render() {
+  menu();
+  const m = document.getElementById('tela');
+  m.innerHTML = `<div class="trocaperfil aviso-ex">${esc(eu.nome || eu.email)} · ${esc(perfil)} · <a href="#" id="sair2">Sair</a></div>` + T[tela]();
+  m.querySelector('#sair2').onclick = async (e) => { e.preventDefault(); await sb.auth.signOut(); location.reload(); };
+  m.querySelectorAll('[data-ir]').forEach((b) => b.onclick = () => { tela = b.dataset.ir; render(); });
+  m.querySelectorAll('[data-carro]').forEach((b) => b.onclick = () => { tela = 'carros'; placaAberta = b.dataset.carro; render(); });
+  m.querySelectorAll('[data-baixa]').forEach((b) => b.onclick = () => baixa(+b.dataset.baixa));
+  m.querySelectorAll('[data-nota]').forEach((b) => b.onclick = () => notaVenda(+b.dataset.nota));
+  m.querySelectorAll('[data-notavend]').forEach((b) => b.onclick = () => notaVend(+b.dataset.notavend));
+  if (m.querySelector('#buscaEst')) bindEstoque(m);
+  if (tela === 'equipe') bindEquipe(m);
+  m.querySelector('#backup')?.addEventListener('click', async () => { const { data, error } = await sb.from('registros').select('*'); if (error) { toast('Não deu certo: ' + error.message); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ gerado_em: new Date(), registros: data }, null, 1)], { type: 'application/json' })); a.download = `varejao-copia-${iso(new Date())}.json`; a.click(); toast('Cópia de segurança baixada'); });
+  bindDesmonte(m);
+  m.querySelector('#excluirCarro')?.addEventListener('click', (e) => excluirCarro(e.currentTarget.dataset.placa));
+  m.querySelector('#voltar')?.addEventListener('click', () => { placaAberta = null; render(); });
+  m.querySelector('#novoCarro')?.addEventListener('click', () => formSimples('Lançar carro', `<label>Placa<input name="placa" required placeholder="ABC-1D23" style="text-transform:uppercase"></label><label>Modelo<input name="modelo" required placeholder="Ex.: Fiat Palio 1.0"></label><label>Ano<input name="ano" inputmode="numeric" required></label><label>Origem<input name="origem" placeholder="Leilão, particular…"></label><label>Quanto pagou (R$)<input name="compra" inputmode="decimal" required></label><label>Despesas (R$)<input name="desp" inputmode="decimal" placeholder="guincho, documentos"></label>`,
+    (d) => { carros.unshift({ placa: d.get('placa').toUpperCase(), modelo: d.get('modelo'), ano: d.get('ano'), origem: d.get('origem') || '—', compra: num(d.get('compra')), despesas: num(d.get('desp')), entrada: new Date(HOJE) }); saidas.push({ data: new Date(HOJE), desc: `Compra ${d.get('modelo')}`, cat: 'Compra de carros', valor: num(d.get('compra')) }); toast('Carro lançado'); }));
+  m.querySelector('#novaSaida')?.addEventListener('click', () => formSimples('Lançar saída', `<label>Descrição<input name="desc" required placeholder="Ex.: conta de luz"></label><label>Categoria<select name="cat">${['Insumos', 'Contas fixas', 'Funcionários', 'Combustível', 'Frete e guincho', 'Compra de carros', 'Outros'].map((c) => `<option>${c}</option>`).join('')}</select></label><label>Valor (R$)<input name="valor" inputmode="decimal" required></label>`,
+    (d) => { saidas.push({ data: new Date(HOJE), desc: d.get('desc'), cat: d.get('cat'), valor: num(d.get('valor')) }); toast('Saída lançada'); }));
+  m.querySelector('#novoVend')?.addEventListener('click', cadastroFunc);
+  m.querySelectorAll('[data-ffunc]').forEach((b) => b.onclick = () => fichaFunc(+b.dataset.ffunc));
+  m.querySelectorAll('[data-pagar]').forEach((b) => b.onclick = () => pagarFunc(+b.dataset.pagar));
+  m.querySelector('#novaConta')?.addEventListener('click', () => formSimples('Lançar conta a pagar', `<label>Descrição<input name="desc" required placeholder="Ex.: boleto do leilão"></label><label>Categoria<select name="cat">${['Contas fixas', 'Compra de carros', 'Insumos', 'Combustível', 'Frete e guincho', 'Impostos', 'Outros'].map((c) => `<option>${c}</option>`).join('')}</select></label><label>Valor (R$)<input name="valor" inputmode="decimal" required></label><label>Vencimento<input type="date" name="venc" required value="${iso(dia(7))}"></label>`,
+    (d) => { const [y, mo, da] = String(d.get('venc')).split('-').map(Number); contas.push({ id: novoId(), desc: d.get('desc'), cat: d.get('cat'), valor: num(d.get('valor')), venc: new Date(y, mo - 1, da), paga: null }); toast('Conta lançada'); }));
+  m.querySelectorAll('[data-pconta]').forEach((b) => b.onclick = () => { const ct = contas.find((x) => x.id === +b.dataset.pconta);
+    const c = modal(`<h2>Pagar: ${esc(ct.desc)}</h2><p>Valor: <b>${R(ct.valor)}</b></p><label>Como foi pago?<select id="fpc"><option>Pix</option><option>Boleto</option><option>Dinheiro</option><option>Débito</option><option>Transferência</option></select></label><div style="display:flex;gap:10px"><button class="btn p" id="okc">Confirmar pagamento</button><button class="btn s" data-fechar>Cancelar</button></div>`);
+    c.querySelector('#okc').onclick = () => { ct.paga = { data: new Date(HOJE), forma: c.querySelector('#fpc').value }; saidas.push({ data: new Date(HOJE), desc: ct.desc, cat: ct.cat, valor: ct.valor }); c.innerHTML = ''; render(); toast('Conta paga: saiu do caixa'); }; });
+  m.querySelector('#fPeca')?.addEventListener('submit', (e) => { e.preventDefault(); const q = e.target.q.value.trim(); if (q) mostraPeca(q); else e.target.q.focus(); });
+  m.querySelector('#fotoPeca')?.addEventListener('change', (e) => e.target.files[0] && fotoPeca(e.target.files[0]));
+  m.querySelector('#falar')?.addEventListener('click', () => { const SR = window.SpeechRecognition || window.webkitSpeechRecognition, dica = m.querySelector('#dicaFala');
+    if (DIT) { const campo = m.querySelector('#qPeca'), btn = m.querySelector('#falar');
+      if (btn.dataset.ouvindo) { DIT.stop().catch(() => {}); return; }
+      let base = ''; campo.value = '';
+      DIT.onPartial(({ text }) => { campo.value = (base + ' ' + text).trim(); });
+      DIT.onFinal(({ text }) => { base = (base + ' ' + text).trim(); campo.value = base; });
+      DIT.onState(({ state }) => { if (state === 'listening') { btn.dataset.ouvindo = '1'; btn.textContent = '⏹ Parar'; dica.textContent = '🎤 Pode falar… toque em Parar quando terminar.'; }
+        else { delete btn.dataset.ouvindo; btn.textContent = '🎤 Falar'; if (campo.value.trim()) mostraPeca(campo.value.trim()); } });
+      DIT.start().catch((e) => { dica.textContent = e?.code === 'not_granted' ? 'Sem permissão pro microfone: use o 🎤 do teclado do celular.' : 'Não consegui ligar o microfone: use o 🎤 do teclado do celular.'; });
+      return; }
+    if (!SR) { dica.textContent = 'Este navegador não deixa usar o microfone aqui. Toque no campo e use o 🎤 do teclado do celular.'; m.querySelector('#qPeca').focus(); return; }
+    try { const rec = new SR(); rec.lang = 'pt-BR'; dica.textContent = '🎤 Pode falar…'; rec.onresult = (ev) => { const q = ev.results[0][0].transcript; m.querySelector('#qPeca').value = q; mostraPeca(q); dica.textContent = 'Entendi: ' + q; };
+      rec.onerror = () => { dica.textContent = 'Não consegui ouvir. Use o 🎤 do teclado do celular.'; }; rec.start(); } catch { dica.textContent = 'Use o 🎤 do teclado do celular.'; } });
+  m.querySelector('#filtroAt')?.addEventListener('change', (e) => { m.querySelector('#listaAt').innerHTML = listaAt(e.target.value); });
+  m.querySelector('#fotoAnu')?.addEventListener('change', async (e) => { const box = m.querySelector('#fotosAnu'); box.innerHTML = '<span class="aviso-ex">Deixando o fundo branco…</span>';
+    fotosProntas = (await Promise.all([...e.target.files].slice(0, 10).map(fundoBranco))).filter(Boolean);
+    box.innerHTML = fotosProntas.map((u) => `<img src="${u}" alt="Foto com fundo branco" style="width:96px;height:96px;object-fit:contain;background:#fff;border:1px solid var(--lin);border-radius:10px">`).join('') + `<span class="aviso-ex" style="flex-basis:100%">${fotosProntas.length} foto(s) no fundo branco, 1200×1200. Nesta prévia a foto só é centralizada num quadrado branco. Na versão final a IA recorta a peça e tira o fundo de verdade.</span>`; });
+  m.querySelector('#fAnu')?.addEventListener('submit', (e) => { e.preventDefault(); prepara(new FormData(e.target)); });
+  m.querySelector('#fCompat')?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target); const bt = e.target.querySelector('button'); bt.disabled = true; setTimeout(() => { bt.disabled = false; }, 4000); buscaCompat(d.get('peca').trim(), d.get('carro').trim(), d.get('ano').trim()); });
+  m.querySelector('#fLoja')?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target); for (const k of Object.keys(LOJA)) if (d.has(k)) LOJA[k] = k === 'garantia' ? num(d.get(k)) : d.get(k); toast('Dados da loja salvos'); });
+  m.querySelectorAll('[data-ficha]').forEach((b) => b.onclick = () => fichaCli(+b.dataset.ficha));
+  m.querySelector('#novoCli')?.addEventListener('click', () => cadastroCli(() => render()));
+  const bc = m.querySelector('#buscaCli'); if (bc) bc.oninput = () => { m.querySelector('#listaCli').innerHTML = linhasCli(bc.value); m.querySelectorAll('[data-ficha]').forEach((b) => b.onclick = () => fichaCli(+b.dataset.ficha)); };
+  m.querySelectorAll('[data-u]').forEach((s) => s.onchange = () => { usuarios[+s.dataset.u].perfil = s.value; render(); toast('Acesso atualizado'); });
+  m.querySelector('#fUser')?.addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target); usuarios.push({ email: d.get('email'), perfil: d.get('perfil') }); render(); toast('Acesso liberado'); });
+  const fv = m.querySelector('#fVenda');
+  if (fv) {
+    const f = fv.querySelector('#forma'), sc = fv.querySelector('#selCli');
+    const ajusta = () => { const prazo = f.value === 'A prazo', cli = clientes.find((x) => x.id === +sc.value);
+      fv.querySelector('#lParc').hidden = f.value !== 'Crédito parcelado'; fv.querySelector('#lVenc').hidden = !prazo;
+      fv.querySelector('#lAvulso').hidden = !!cli || prazo; sc.options[0].disabled = prazo; if (prazo && !cli) sc.value = '';
+      fv.querySelector('#avisoPrazo').hidden = !(prazo && !cli);
+      const info = fv.querySelector('#infoCli');
+      if (cli) { const ab = abertoCli(cli.id), tot = ab.reduce((s, p) => s + p.valor, 0), venc = ab.filter((p) => diasEntre(HOJE, p.venc) < 0);
+        info.innerHTML = `${esc(cli.tel)} · em aberto ${R(tot)} de limite ${R(cli.limite)}` + (venc.length ? ` · <b style="color:var(--ruim)">tem ${venc.length} nota vencida: cobrar antes de vender a prazo</b>` : ''); } else info.textContent = '';
+    };
+    f.onchange = ajusta; sc.onchange = ajusta; ajusta();
+    const cv = fv.querySelector('#codVenda'), ic = fv.querySelector('#infoCod');
+    const lerCod = () => { const p = achaPeca(cv.value); if (!cv.value.trim()) { ic.textContent = ''; return; }
+      if (!p) { ic.innerHTML = '<b style="color:var(--ruim)">Código não encontrado no estoque</b>'; return; }
+      if (p.vendida) { ic.innerHTML = `<b style="color:var(--ruim)">${fmtCod(p.cod)} já foi vendida em ${fmtD(p.vendida)}</b>`; return; }
+      fv.peca.value = p.nome; fv.placa.value = carroDe(p.placa) ? p.placa : ''; if (p.etq) fv.etq.value = p.etq; ic.innerHTML = `✓ <b>${fmtCod(p.cod)}</b> · ${esc(p.nome)} · ${esc(descPeca(p))} · 📍 ${esc(p.local || '—')}`; };
+    cv.oninput = lerCod; cv.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); lerCod(); fv.valor.focus(); } }; lerCod(); codVenda = '';
+    if (fv.querySelector('#cadNaVenda')) fv.querySelector('#cadNaVenda').onclick = () => cadastroCli((novo) => { const o = new Option(`${novo.nome} · ${novo.doc}`, novo.id); sc.add(o); sc.value = novo.id; ajusta(); });
+    fv.onsubmit = async (e) => { e.preventDefault(); if (fv.dataset.enviando) return; const d = new FormData(fv), id = novoId(), forma = d.get('forma') === 'Crédito parcelado' ? `Crédito ${d.get('parc')}x` : d.get('forma');
+      const cli = clientes.find((x) => x.id === +d.get('cli'));
+      if (forma === 'A prazo' && !cli) { toast('A prazo só para cliente cadastrado'); fv.querySelector('#avisoPrazo').hidden = false; return; }
+      if (forma === 'A prazo') { const tot = abertoCli(cli.id).reduce((s, p) => s + p.valor, 0) + num(d.get('valor')); if (tot > cli.limite && !confirmaLimite) { confirmaLimite = true; toast(`Passa do limite de ${R(cli.limite)}. Clique de novo pra confirmar.`); return; } }
+      confirmaLimite = false;
+      fv.dataset.enviando = '1'; let numPed; try { numPed = await reservarPedido(); } catch (err) { delete fv.dataset.enviando; toast('Sem conexão: a venda não foi lançada. Tente de novo.'); return; } delete fv.dataset.enviando;
+      const nomeCli = cli ? cli.nome : (d.get('avulso') || 'Consumidor');
+      vendas.push({ id, num: numPed, cod: achaPeca(d.get('cod'))?.cod || '', data: new Date(), peca: d.get('peca'), placa: d.get('placa'), vend: +d.get('vend'), cliente: nomeCli, cli: cli?.id, etq: d.get('etq'), valor: num(d.get('valor')), forma });
+      if (forma === 'A prazo') { const [y, mo, da] = d.get('venc').split('-').map(Number); aPrazo.push({ id: novoId(), venda: id, cli: cli.id, cliente: cli.nome, tel: cli.tel, valor: num(d.get('valor')), venc: new Date(y, mo - 1, da), pago: null }); }
+      const pv = achaPeca(d.get('cod')); if (pv && !pv.vendida) pv.vendida = new Date(HOJE);
+      toast('Venda lançada'); notaVenda(id); f.value = 'Dinheiro'; fv.reset(); sc.options[0].disabled = false; sc.value = ''; cv.value = ''; ic.textContent = ''; ajusta(); menu(); };
+  }
+}
+status('Carregando…');
+try { await carregar(); } catch (e) { document.getElementById('tela').innerHTML = `<div class="card"><h2>Não consegui abrir os dados</h2><p>${esc(e.message || e)}</p><button class="btn" onclick="location.reload()">Tentar de novo</button></div>`; status(''); return; }
+status('');
+if (!euVendedor && posso('gravar', 'equipe')) { vendedores.push({ id: novoId(), user: eu.id, nome: eu.nome || eu.email, funcao: eu.perfil === 'Chefe' ? 'Dono' : 'Financeiro / caixa', comissao: 0, ativo: true, cpf: '', salario: 0, tel: eu.telefone || '', admissao: new Date(), pix: '' }); euVendedor = vendedores[vendedores.length - 1].id; agendarSync(); }
+await carregarPerfis();
+render();
+sb.channel('registros').on('postgres_changes', { event: '*', schema: 'public', table: 'registros' }, aoMudarNoBanco).subscribe();
+if (perfil === 'Chefe') sb.channel('perfis').on('postgres_changes', { event: '*', schema: 'public', table: 'perfis' }, async () => { await carregarPerfis(); menu(); if (tela === 'equipe') talvezRender(); }).subscribe();
+document.addEventListener('visibilitychange', async () => { if (document.visibilityState === 'visible' && !ocupado()) { try { await sync(); await carregar(); await carregarPerfis(); render(); } catch {} } });
+new MutationObserver(() => { for (const c of document.querySelectorAll('table.stack td:not([data-l])')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } }).observe(document.body, { childList: true, subtree: true });
+}
+</script>
+<div id="entrada" hidden></div>
+<style>
+#entrada{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
+#entrada .card{width:min(440px,100%);display:grid;gap:14px}#entrada img{width:130px;justify-self:center;border-radius:14px}
+.abas{display:flex;gap:6px}.abas button{flex:1;border:2px solid var(--lin);background:none;border-radius:999px;padding:9px;font-weight:800;cursor:pointer}.abas button.on{background:var(--pr);color:var(--am);border-color:var(--pr)}
+.msg{font-size:14px;padding:10px 12px;border-radius:12px;background:#fff1c2;color:#3b2a00}.msg.erro{background:#fde0e0;color:#8f1c1c}.msg.ok{background:#d9f5e4;color:#11603a}
+</style>
+<script>
+(async () => {
+  const E = document.getElementById('entrada'), C = window.VAREJAO_CONFIG || {};
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tela = (html) => { E.hidden = false; E.innerHTML = `<div class="card"><img src="logo.webp" alt="Varejão Peças Usadas">${html}</div>`; return E; };
+  if (!C.url || !C.chave || !window.supabase) { tela('<h2>Falta ligar o banco</h2><p class="aviso-ex">Preencha o arquivo config.js com o endereço e a chave pública do Supabase.</p>'); return; }
+  const sb = supabase.createClient(C.url, C.chave);
+  const FUN = ['Vendedor', 'Gerente', 'Financeiro / caixa', 'Desmontador', 'Mecânico', 'Motorista', 'Auxiliar de pátio', 'Dono'];
+  const traduz = (m) => /Invalid login/i.test(m) ? 'E-mail ou senha errados.' : /Email not confirmed/i.test(m) ? 'Confirme seu e-mail primeiro: abra o link que chegou na sua caixa de entrada.' : /already registered|already been registered/i.test(m) ? 'Esse e-mail já tem conta. Use "Entrar".' : /Password should be/i.test(m) ? 'A senha precisa ter pelo menos 8 caracteres.' : /rate limit|security purposes/i.test(m) ? 'Muitas tentativas. Espere um minuto e tente de novo.' : m;
+  function login(aba = 'entrar', aviso = '') {
+    const e = tela(`<div class="abas"><button data-a="entrar" class="${aba === 'entrar' ? 'on' : ''}">Entrar</button><button data-a="criar" class="${aba === 'criar' ? 'on' : ''}">Criar conta</button></div>
+    ${aviso ? `<div class="msg ok">${aviso}</div>` : ''}<div class="msg erro" id="erro" hidden></div>
+    ${aba === 'entrar' ? `<form id="fE" style="display:grid;gap:12px"><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Senha<input name="senha" type="password" autocomplete="current-password" required></label><button class="btn p">Entrar</button><a href="#" id="esqueci" style="font-size:14px;text-align:center">Esqueci minha senha</a></form>`
+    : `<form id="fC" style="display:grid;gap:12px"><div class="aviso-ex">Depois de criar, o chefe precisa liberar seu acesso.</div><label>Nome completo<input name="nome" required autocomplete="name"></label><label>Telefone / WhatsApp<input name="tel" inputmode="tel" required></label><label>Função<select name="funcao">${FUN.map((f) => `<option>${f}</option>`).join('')}</select></label><label>E-mail<input name="email" type="email" required autocomplete="username"></label><label>Senha (mínimo 8)<input name="senha" type="password" minlength="8" required autocomplete="new-password"></label><label>Repita a senha<input name="senha2" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn p">Criar conta e pedir acesso</button></form>`}`);
+    e.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => login(b.dataset.a));
+    const erro = (m) => { const x = e.querySelector('#erro'); x.hidden = false; x.textContent = traduz(m); };
+    e.querySelector('#fE')?.addEventListener('submit', async (ev) => { ev.preventDefault(); const d = new FormData(ev.target), bt = ev.target.querySelector('button'); bt.disabled = true;
+      const { error } = await sb.auth.signInWithPassword({ email: d.get('email').trim(), password: d.get('senha') }); bt.disabled = false; if (error) erro(error.message); else entrar(); });
+    e.querySelector('#esqueci')?.addEventListener('click', async (ev) => { ev.preventDefault(); const em = e.querySelector('[name=email]').value.trim(); if (!em) { erro('Escreva seu e-mail acima e clique de novo em "Esqueci minha senha".'); return; }
+      const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname }); if (error) erro(error.message); else login('entrar', 'Mandamos um link para o seu e-mail para criar uma senha nova.'); });
+    e.querySelector('#fC')?.addEventListener('submit', async (ev) => { ev.preventDefault(); const d = new FormData(ev.target), bt = ev.target.querySelector('button');
+      if (d.get('senha') !== d.get('senha2')) { erro('As duas senhas não são iguais.'); return; } bt.disabled = true;
+      const { data, error } = await sb.auth.signUp({ email: d.get('email').trim(), password: d.get('senha'), options: { emailRedirectTo: location.origin + location.pathname, data: { nome: d.get('nome').trim(), telefone: d.get('tel').trim(), funcao: d.get('funcao') } } });
+      bt.disabled = false; if (error) { erro(error.message); return; }
+      if (data.session) entrar(); else login('entrar', 'Conta criada! Abra o e-mail que mandamos e clique no link para confirmar. Depois é só entrar aqui.'); });
+  }
+  function aviso(titulo, texto) {
+    const e = tela(`<h2>${titulo}</h2><p>${texto}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="de">Verificar de novo</button><button class="btn s" id="sa">Sair</button></div>`);
+    e.querySelector('#de').onclick = () => entrar(); e.querySelector('#sa').onclick = async () => { await sb.auth.signOut(); login(); };
+  }
+  function novaSenha() {
+    const e = tela(`<h2>Criar senha nova</h2><div class="msg erro" id="erro" hidden></div><form id="fN" style="display:grid;gap:12px"><label>Senha nova (mínimo 8)<input name="s" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn p">Salvar senha</button></form>`);
+    e.querySelector('#fN').onsubmit = async (ev) => { ev.preventDefault(); const { error } = await sb.auth.updateUser({ password: new FormData(ev.target).get('s') }); if (error) { const x = e.querySelector('#erro'); x.hidden = false; x.textContent = traduz(error.message); } else entrar(); };
+  }
+  let recuperando = false;
+  sb.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') { recuperando = true; novaSenha(); } });
+  let abriu = false;
+  async function entrar() {
+    if (recuperando) return;
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) return login();
+    const { data: eu, error } = await sb.from('perfis').select('*').eq('id', session.user.id).maybeSingle();
+    if (error) return aviso('Sem conexão', 'Não consegui falar com o banco agora. Confira a internet e tente de novo.');
+    if (!eu) return aviso('Cadastro não encontrado', 'Sua conta existe, mas o cadastro não apareceu. Peça ajuda ao chefe.');
+    if (eu.status === 'pendente') return aviso('Aguardando aprovação', `Olá, ${esc(eu.nome || eu.email)}! Seu pedido de acesso foi enviado. Assim que o chefe liberar, é só clicar em "Verificar de novo".`);
+    if (eu.status === 'recusado') return aviso('Acesso recusado', 'O chefe não liberou este cadastro. Fale com ele se achar que foi engano.');
+    if (eu.status === 'bloqueado') return aviso('Acesso bloqueado', 'Seu acesso foi bloqueado pelo chefe.');
+    if (abriu) return; abriu = true; E.hidden = true; E.innerHTML = '';
+    await app(sb, eu);
+  }
+  setTimeout(entrar, 50);
+})();
+</script>
+</body>
+</html>
