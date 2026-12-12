@@ -240,11 +240,12 @@ function linhasEst(q, f) {
   return `<table class="stack"><thead><tr><th>Código</th><th>Peça</th><th>Carro</th><th>Onde está</th><th>Situação</th><th></th></tr></thead><tbody>${l.slice().reverse().map((p) => `<tr>
     <td><b style="font-family:monospace;white-space:nowrap">${fmtCod(p.cod)}</b></td><td>${esc(p.nome)}${p.estado !== 'Bom' ? ` <span class="tag av">${esc(p.estado)}</span>` : ''}</td><td>${esc(descCarro(p.placa))}</td><td>${esc(p.local || '—')}</td>
     <td>${p.vendida ? `<span class="tag cinza">Vendida ${fmtD(p.vendida)}</span>` : '<span class="tag ok">No pátio</span>'}</td>
-    <td><div style="display:flex;gap:6px;flex-wrap:wrap">${p.vendida ? '' : `<button class="btn s" data-vender="${p.cod}">Vender</button>`}<button class="btn s" data-reimpr="${p.cod}">🏷️ Etiqueta</button></div></td></tr>`).join('')}</tbody></table>`;
+    <td><div style="display:flex;gap:6px;flex-wrap:wrap">${p.vendida ? '' : `<button class="btn s" data-vender="${p.cod}">Vender</button>`}<button class="btn s" data-reimpr="${p.cod}">🏷️ Etiqueta</button>${perfil === 'Chefe' ? `<button class="btn s" data-excluir="${p.cod}" style="color:var(--ruim)" aria-label="Excluir peça ${fmtCod(p.cod)}" title="Excluir peça">🗑️</button>` : ''}</div></td></tr>`).join('')}</tbody></table>`;
 }
 function bindEstoque(m) {
   const b = m.querySelector('#buscaEst'), f = m.querySelector('#filtroEst'), lista = m.querySelector('#listaEst');
   const liga = () => { lista.querySelectorAll('[data-reimpr]').forEach((x) => x.onclick = () => imprimirEtiquetas([pecas.find((p) => p.cod === x.dataset.reimpr)]));
+    lista.querySelectorAll('[data-excluir]').forEach((x) => x.onclick = () => excluirPeca(x.dataset.excluir));
     lista.querySelectorAll('[data-vender]').forEach((x) => x.onclick = () => { codVenda = x.dataset.vender; tela = 'venda'; render(); }); };
   const atual = () => { lista.innerHTML = linhasEst(b.value, f.value); liga(); };
   b.oninput = atual; f.onchange = atual; b.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); atual(); b.select(); } }; liga();
@@ -272,6 +273,20 @@ function bindDesmonte(m) {
     toast(`${novas.length} peças lançadas no estoque`); tela = 'estoque'; render(); imprimirEtiquetas(novas); };
 }
 let codVenda = '';
+function excluirPeca(cod) {
+  if (perfil !== 'Chefe') return; const p = pecas.find((x) => x.cod === cod); if (!p) return;
+  const c = modal(`<h2>Excluir peça ${fmtCod(p.cod)}?</h2><p><b>${esc(p.nome)}</b> · ${esc(descCarro(p.placa))}</p><p class="aviso-ex">Ela sai do estoque e o código não volta a ser usado. Só o dono pode excluir.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="okEx" style="background:var(--ruim);color:#fff;border-color:var(--ruim)">Sim, excluir</button><button class="btn s" data-fechar>Cancelar</button></div>`);
+  c.querySelector('#okEx').onclick = () => { pecas.splice(pecas.indexOf(p), 1); c.innerHTML = ''; render(); toast(`Peça excluída: ${fmtCod(p.cod)} ${p.nome}`); };
+}
+function excluirCarro(placa) {
+  if (perfil !== 'Chefe') return; const car = carroDe(placa); if (!car) return;
+  const noPatio = pecas.filter((p) => p.placa === placa && !p.vendida).length, vs = vendas.filter((v) => v.placa === placa).length;
+  const c = modal(`<h2>Excluir ${esc(car.placa)}?</h2><p><b>${esc(car.modelo)} ${esc(car.ano)}</b></p>
+    <ul class="aviso-ex" style="margin:0;padding-left:18px">${noPatio ? `<li>As <b>${noPatio} peça(s) dele no estoque</b> também serão excluídas.</li>` : ''}${vs ? `<li>As ${vs} venda(s) dele continuam no histórico e no caixa.</li>` : ''}<li>O que já saiu no caixa (compra do carro) continua lá.</li><li>Só o dono pode excluir.</li></ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="okEx" style="background:var(--ruim);color:#fff;border-color:var(--ruim)">Sim, excluir carro</button><button class="btn s" data-fechar>Cancelar</button></div>`);
+  c.querySelector('#okEx').onclick = () => { carros.splice(carros.indexOf(car), 1); pecas = pecas.filter((p) => !(p.placa === placa && !p.vendida)); placaAberta = null; c.innerHTML = ''; render(); toast(`Carro excluído: ${car.placa} ${car.modelo}`); };
+}
 
 T.inicio = () => {
   if (perfil === 'Vendedor') {
@@ -319,7 +334,7 @@ T.carros = () => {
 };
 function fichaCarro(c) {
   const vs = vendas.filter((v) => v.placa === c.placa), tot = vs.reduce((s, v) => s + v.valor, 0), lucro = tot - custoCarro(c), fin = perfil !== 'Vendedor';
-  return `<div class="topo"><div><button class="btn s" id="voltar">← Carros</button></div></div>
+  return `<div class="topo"><div><button class="btn s" id="voltar">← Carros</button></div>${perfil === 'Chefe' ? `<button class="btn s" id="excluirCarro" data-placa="${esc(c.placa)}" style="color:var(--ruim);border-color:var(--ruim)">🗑️ Excluir carro</button>` : ''}</div>
   <div class="card" style="display:grid;gap:12px"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="placa" style="font-size:20px">${c.placa}</span><h1>${esc(c.modelo)} ${c.ano}</h1></div>
   <div class="aviso-ex">${esc(c.origem)} · entrou em ${fmtD(c.entrada)} (${diasEntre(c.entrada, HOJE)} dias no pátio)</div>
   ${fin ? `<div class="grade"><div class="kpi"><small>Pagou no carro</small><b>${R(c.compra)}</b></div><div class="kpi"><small>Despesas (guincho, documentos)</small><b>${R(c.despesas)}</b></div>
@@ -746,6 +761,7 @@ function render() {
   m.querySelectorAll('[data-notavend]').forEach((b) => b.onclick = () => notaVend(+b.dataset.notavend));
   if (m.querySelector('#buscaEst')) bindEstoque(m);
   bindDesmonte(m);
+  m.querySelector('#excluirCarro')?.addEventListener('click', (e) => excluirCarro(e.currentTarget.dataset.placa));
   m.querySelector('#voltar')?.addEventListener('click', () => { placaAberta = null; render(); });
   m.querySelector('#novoCarro')?.addEventListener('click', () => formSimples('Lançar carro', `<label>Placa<input name="placa" required placeholder="ABC-1D23" style="text-transform:uppercase"></label><label>Modelo<input name="modelo" required placeholder="Ex.: Fiat Palio 1.0"></label><label>Ano<input name="ano" inputmode="numeric" required></label><label>Origem<input name="origem" placeholder="Leilão, particular…"></label><label>Quanto pagou (R$)<input name="compra" inputmode="decimal" required></label><label>Despesas (R$)<input name="desp" inputmode="decimal" placeholder="guincho, documentos"></label>`,
     (d) => { carros.unshift({ placa: d.get('placa').toUpperCase(), modelo: d.get('modelo'), ano: d.get('ano'), origem: d.get('origem') || '—', compra: num(d.get('compra')), despesas: num(d.get('desp')), entrada: new Date(HOJE) }); saidas.push({ data: new Date(HOJE), desc: `Compra ${d.get('modelo')}`, cat: 'Compra de carros', valor: num(d.get('compra')) }); toast('Carro lançado'); }));
