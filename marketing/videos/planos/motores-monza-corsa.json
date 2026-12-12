@@ -1,0 +1,147 @@
+{
+ "_obs": "Motores Monza 2.0 (95) e Corsa 1.0, testados com nota fiscal (gravado 12/12).",
+ "saida": "motores-monza-corsa.mp4",
+ "clipes": [
+  {
+   "id": "IMG_4043",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive4/IMG_4043.mov",
+   "ini": 0.0,
+   "fim": 9.95
+  },
+  {
+   "id": "IMG_4046",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive4/IMG_4046.mov",
+   "ini": 0.0,
+   "fim": 4.95
+  }
+ ],
+ "enq": {
+  "IMG_4043": {
+   "z": [
+    1.15,
+    1.28
+   ],
+   "topo": 0.22
+  },
+  "IMG_4046": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  }
+ },
+ "eventos": {
+  "IMG_4043": [
+   {
+    "tipo": "atras",
+    "ini": 0.15,
+    "fim": 2.15,
+    "txt": "MOTOR?",
+    "topo": "TÁ PRECISANDO DE",
+    "pal": [
+     "tá",
+     "precisando",
+     "do",
+     "motor"
+    ],
+    "som": "boom"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 2.2,
+    "fim": 4.85,
+    "objs": [
+     "motor"
+    ],
+    "rotulo": "MONZA 2.0 · ANO 95",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 5.45,
+    "fim": 7.4,
+    "objs": [
+     "motor"
+    ],
+    "rotulo": "CORSA 1.0",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "frente",
+    "ini": 7.5,
+    "fim": 9.95,
+    "txt": "3 MESES",
+    "topo": "TUDO COM",
+    "rodape": "DE GARANTIA",
+    "som": "carimbo",
+    "carimbo": true
+   }
+  ],
+  "IMG_4046": [
+   {
+    "tipo": "frente",
+    "ini": 0.1,
+    "fim": 2.3,
+    "txt": "TESTADO",
+    "rodape": "COM NOTA FISCAL",
+    "som": "carimbo",
+    "carimbo": true
+   },
+   {
+    "tipo": "objeto",
+    "ini": 2.4,
+    "fim": 3.4,
+    "objs": [
+     "balao"
+    ],
+    "rotulo": "CHAMA NO WHATSAPP",
+    "som": "pop"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 3.45,
+    "fim": 4.95,
+    "objs": [
+     "caixa"
+    ],
+    "rotulo": "ENVIAMOS PARA TODO O BRASIL",
+    "som": "whoosh"
+   }
+  ]
+ },
+ "destaque": [
+  "VAREJÃO",
+  "MOTOR",
+  "MONZA",
+  "CORSA",
+  "2.0",
+  "1.0",
+  "95,",
+  "GARANTIA",
+  "TESTADO",
+  "NOTA",
+  "FISCAL",
+  "WHATSAPP",
+  "BRASIL"
+ ],
+ "troca_texto": {
+  "30": "30%",
+  "15": "15%",
+  "%": "",
+  "15%.": "15%",
+  "PALHO": "PALIO",
+  "PALHO,": "PALIO,",
+  "ESTRADA,": "STRADA,",
+  "SIENA,": "SIENA,",
+  "2": "2.0",
+  ".0,": "",
+  "1": "1.0",
+  "-FEIRA": "FEIRA"
+ },
+ "cartao_linhas": [
+  "MOTORES TESTADOS",
+  "COM NOTA FISCAL"
+ ],
+ "cartao_rodape": "MOTOR E CÂMBIO 15% OFF ATÉ SEGUNDA (14/12)"
+}

@@ -1,0 +1,238 @@
+{
+ "_obs": "Chegou no pátio: Palio 2002 Fire (gravado 12/12), com imagens de apoio do carro.",
+ "saida": "palio-2002-chegou.mp4",
+ "clipes": [
+  {
+   "id": "IMG_4032",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive4/IMG_4032.mov",
+   "ini": 0.0,
+   "fim": 5.5
+  },
+  {
+   "id": "IMG_4037",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive4/IMG_4037.mov",
+   "ini": 1.0,
+   "fim": 3.0
+  },
+  {
+   "id": "IMG_4036",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive4/IMG_4036.mov",
+   "ini": 0.3,
+   "fim": 2.0
+  },
+  {
+   "id": "IMG_4034",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive4/IMG_4034.mov",
+   "ini": 0.0,
+   "fim": 10.25
+  },
+  {
+   "id": "IMG_4035",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive4/IMG_4035.mov",
+   "ini": 0.0,
+   "fim": 5.95
+  }
+ ],
+ "enq": {
+  "IMG_4032": {
+   "z": [
+    1.15,
+    1.25
+   ],
+   "topo": 0.22
+  },
+  "IMG_4037": {
+   "z": [
+    1.0,
+    1.12
+   ],
+   "topo": 0.22,
+   "apoio": true
+  },
+  "IMG_4036": {
+   "z": [
+    1.12,
+    1.0
+   ],
+   "topo": 0.22,
+   "apoio": true
+  },
+  "IMG_4034": {
+   "z": [
+    1.15,
+    1.25
+   ],
+   "topo": 0.22
+  },
+  "IMG_4035": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  }
+ },
+ "eventos": {
+  "IMG_4032": [
+   {
+    "tipo": "atras",
+    "ini": 0.75,
+    "fim": 2.3,
+    "txt": "CHEGOU",
+    "topo": "OLHA O QUE",
+    "pal": [
+     "só",
+     "o",
+     "que",
+     "acabou",
+     "de",
+     "chegar",
+     "aqui"
+    ],
+    "som": "boom"
+   },
+   {
+    "tipo": "frente",
+    "ini": 3.0,
+    "fim": 5.45,
+    "txt": "PALIO",
+    "topo": "CHEGOU NO PÁTIO",
+    "rodape": "2002 FIRE",
+    "som": "carimbo"
+   }
+  ],
+  "IMG_4037": [],
+  "IMG_4036": [],
+  "IMG_4034": [
+   {
+    "tipo": "atras",
+    "ini": 0.8,
+    "fim": 2.3,
+    "txt": "PEÇA BOA",
+    "topo": "QUANTA",
+    "pal": [
+     "quanta",
+     "peça",
+     "boa"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "frente",
+    "ini": 3.6,
+    "fim": 4.95,
+    "txt": "COMPLETO",
+    "topo": "ELE É",
+    "som": "boom"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 6.5,
+    "fim": 7.85,
+    "objs": [
+     "motor",
+     "cambio"
+    ],
+    "rotulo": "MOTOR E CAIXA",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 7.9,
+    "fim": 10.2,
+    "objs": [
+     "escudo"
+    ],
+    "rotulo": "90 DIAS DE GARANTIA",
+    "som": "carimbo"
+   }
+  ],
+  "IMG_4035": [
+   {
+    "tipo": "atras",
+    "ini": 0.95,
+    "fim": 1.63,
+    "txt": "PALIO",
+    "pal": [
+     "palho,"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "atras",
+    "ini": 1.63,
+    "fim": 2.3,
+    "txt": "STRADA",
+    "pal": [
+     "estrada,"
+    ],
+    "som": "swoosh_reverso",
+    "lado": -1
+   },
+   {
+    "tipo": "atras",
+    "ini": 2.3,
+    "fim": 3.05,
+    "txt": "SIENA",
+    "pal": [
+     "siena,"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 3.1,
+    "fim": 4.4,
+    "objs": [
+     "balao"
+    ],
+    "rotulo": "CHAMA NO WHATSAPP",
+    "som": "pop"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 4.5,
+    "fim": 5.95,
+    "objs": [
+     "caixa"
+    ],
+    "rotulo": "ENVIAMOS PARA TODO O BRASIL",
+    "som": "whoosh"
+   }
+  ]
+ },
+ "destaque": [
+  "VAREJÃO",
+  "PALIO",
+  "2002",
+  "FIRE",
+  "COMPLETO",
+  "MOTOR",
+  "CAIXA",
+  "90",
+  "GARANTIA",
+  "WHATSAPP",
+  "BRASIL",
+  "STRADA",
+  "SIENA"
+ ],
+ "troca_texto": {
+  "30": "30%",
+  "15": "15%",
+  "%": "",
+  "15%.": "15%",
+  "PALHO": "PALIO",
+  "PALHO,": "PALIO,",
+  "ESTRADA,": "STRADA,",
+  "SIENA,": "SIENA,",
+  "2": "2.0",
+  ".0,": "",
+  "1": "1.0",
+  "-FEIRA": "FEIRA"
+ },
+ "cartao_linhas": [
+  "PALIO 2002 FIRE",
+  "PEÇAS COM 90 DIAS DE GARANTIA"
+ ],
+ "cartao_rodape": "30% OFF ATÉ SEGUNDA (14/12)"
+}

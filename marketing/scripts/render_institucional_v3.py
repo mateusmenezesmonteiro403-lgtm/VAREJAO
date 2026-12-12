@@ -444,6 +444,10 @@ def enquadramentos(clipes):
             b = caixa_pessoa(Image.open(os.path.join(TRAB, 'mascaras', c['id'], f'{i:05d}.png')).resize((PW, PH)))
             if b:
                 pts.append((i, b['xc'], b['topo']))
+        if not pts or ENQ[c['id']].get('apoio'):  # cena sem pessoa (imagem de apoio do carro): enquadramento central fixo
+            c['cx'] = np.full(c['n'], PW / 2)
+            c['topo'] = np.full(c['n'], PH * 0.3)
+            continue
         idx = np.array([p[0] for p in pts])
         xs = np.array([p[1] for p in pts])
         ys = np.array([p[2] for p in pts])

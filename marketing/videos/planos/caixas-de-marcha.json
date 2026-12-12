@@ -1,0 +1,175 @@
+{
+ "_obs": "Caixas de marcha: Focus 2014 automática, Virtus 2018 automática, Honda Civic manual (gravado 12/12; ano/tipo do Focus e Virtus confirmados no take IMG_4051).",
+ "saida": "caixas-de-marcha.mp4",
+ "clipes": [
+  {
+   "id": "IMG_4053",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive4/IMG_4053.mov",
+   "ini": 0.0,
+   "fim": 9.6
+  },
+  {
+   "id": "IMG_4054",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive4/IMG_4054.mov",
+   "ini": 0.0,
+   "fim": 4.5
+  },
+  {
+   "id": "IMG_4055",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive4/IMG_4055.mov",
+   "ini": 0.0,
+   "fim": 2.8
+  }
+ ],
+ "enq": {
+  "IMG_4053": {
+   "z": [
+    1.15,
+    1.28
+   ],
+   "topo": 0.22
+  },
+  "IMG_4054": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  },
+  "IMG_4055": {
+   "z": [
+    1.15,
+    1.22
+   ],
+   "topo": 0.22
+  }
+ },
+ "eventos": {
+  "IMG_4053": [
+   {
+    "tipo": "atras",
+    "ini": 0.1,
+    "fim": 4.1,
+    "txt": "CAIXA?",
+    "topo": "TÁ PRECISANDO DE",
+    "rodape": "AUTOMÁTICA OU MANUAL",
+    "pal": [
+     "está",
+     "precisando",
+     "de",
+     "caixa",
+     "marcha",
+     "automática,",
+     "manual."
+    ],
+    "som": "boom"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 4.8,
+    "fim": 6.3,
+    "objs": [
+     "cambio"
+    ],
+    "rotulo": "FOCUS 2014 AUTOMÁTICA",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "frente",
+    "ini": 6.4,
+    "fim": 8.2,
+    "txt": "VIRTUS",
+    "rodape": "2018 AUTOMÁTICA",
+    "som": "boom"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 8.25,
+    "fim": 9.6,
+    "objs": [
+     "cambio"
+    ],
+    "rotulo": "HONDA CIVIC MANUAL",
+    "som": "whoosh"
+   }
+  ],
+  "IMG_4054": [
+   {
+    "tipo": "frente",
+    "ini": 0.1,
+    "fim": 2.6,
+    "txt": "TESTADA",
+    "rodape": "COM NOTA FISCAL",
+    "som": "carimbo",
+    "carimbo": true
+   },
+   {
+    "tipo": "objeto",
+    "ini": 2.65,
+    "fim": 4.5,
+    "objs": [
+     "escudo"
+    ],
+    "rotulo": "90 DIAS DE GARANTIA",
+    "som": "carimbo"
+   }
+  ],
+  "IMG_4055": [
+   {
+    "tipo": "objeto",
+    "ini": 0.05,
+    "fim": 1.0,
+    "objs": [
+     "balao"
+    ],
+    "rotulo": "CHAMA NO WHATSAPP",
+    "som": "pop"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 1.05,
+    "fim": 2.8,
+    "objs": [
+     "caixa"
+    ],
+    "rotulo": "ENVIAMOS PARA TODO O BRASIL",
+    "som": "whoosh"
+   }
+  ]
+ },
+ "destaque": [
+  "VAREJÃO",
+  "CAIXA",
+  "MARCHA",
+  "AUTOMÁTICA",
+  "MANUAL",
+  "FOCUS",
+  "VIRTUS",
+  "CIVIC",
+  "TESTADA",
+  "NOTA",
+  "FISCAL",
+  "GARANTIA",
+  "WHATSAPP",
+  "BRASIL"
+ ],
+ "troca_texto": {
+  "30": "30%",
+  "15": "15%",
+  "%": "",
+  "15%.": "15%",
+  "PALHO": "PALIO",
+  "PALHO,": "PALIO,",
+  "ESTRADA,": "STRADA,",
+  "SIENA,": "SIENA,",
+  "2": "2.0",
+  ".0,": "",
+  "1": "1.0",
+  "-FEIRA": "FEIRA"
+ },
+ "cartao_linhas": [
+  "CAIXAS DE MARCHA",
+  "AUTOMÁTICAS E MANUAIS"
+ ],
+ "cartao_rodape": "MOTOR E CÂMBIO 15% OFF ATÉ SEGUNDA (14/12)"
+}
