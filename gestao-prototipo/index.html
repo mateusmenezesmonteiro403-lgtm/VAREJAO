@@ -77,6 +77,17 @@ table.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5
 table.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}
 table.stack td:empty{display:none}table.stack .n{text-align:start}}
 @media(prefers-reduced-motion:no-preference){.card,.btn{transition:border-color .15s,transform .15s}.btn:active{transform:scale(.97)}}
+fieldset.grupo{border:1px solid var(--lin);border-radius:14px;padding:6px 14px 10px;margin:0}fieldset.grupo legend{font-family:"IB",system-ui;font-weight:800;padding:0 6px}
+.ckgrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 16px}.ckgrade label.ck{color:var(--ink);font-weight:500}
+.ckl{display:flex;align-items:center;gap:10px;padding:4px 0}.ckl span{flex:1;font-size:13px;font-weight:500}label.ck.mini{padding:4px 8px;border:2px solid var(--lin);border-radius:10px;gap:6px;color:var(--ink)}
+textarea{background:var(--bg);border:2px solid var(--lin);border-radius:12px;padding:11px 12px;font:inherit;color:inherit;width:100%}
+.etqs-prev{display:flex;flex-wrap:wrap;gap:10px;max-height:50vh;overflow:auto}
+.etq{width:50mm;height:30mm;background:#fff;color:#000;border:1px dashed #999;border-radius:2mm;padding:1.6mm 2mm;display:flex;flex-direction:column;gap:.4mm;font:7pt/1.15 Arial,sans-serif;overflow:hidden;flex:none}
+.etq-top{display:flex;justify-content:space-between;align-items:baseline}.etq-top b{font:900 italic 7pt Arial Black,Arial,sans-serif}.etq-top span{font:700 10pt monospace}
+.etq-nome{font-weight:700;font-size:8pt;line-height:1.1;max-height:2.2em;overflow:hidden}.etq-info{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.etq-bar{margin-top:auto;height:8mm}.etq-bar svg{width:100%;height:100%;display:block}
+#impressao{display:none}
+@media print{@page{size:50mm 30mm;margin:0}body>*:not(#impressao){display:none!important}#impressao{display:block}#impressao .etq{border:0;border-radius:0;break-after:page;page-break-after:always}}
 </style>
 </head>
 <body>
@@ -85,6 +96,7 @@ table.stack td:empty{display:none}table.stack .n{text-align:start}}
   <main id="tela"><h1>Carregando…</h1></main>
 </div>
 <div id="camada"></div>
+<div id="impressao" aria-hidden="true"></div>
 <script>
 {
 const HOJE = new Date(2026, 11, 8);
@@ -171,11 +183,11 @@ const usuarios = [
 
 // ---------- perfis ----------
 const PERFIS = {
-  Chefe: ['inicio', 'venda', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'atividade', 'ia', 'equipe', 'loja'],
-  Financeiro: ['inicio', 'venda', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
-  Vendedor: ['inicio', 'venda', 'peca', 'compat', 'meu'],
+  Chefe: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'atividade', 'ia', 'equipe', 'loja'],
+  Financeiro: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
+  Vendedor: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'meu'],
 };
-const TELAS = { inicio: 'Início', venda: 'Nova venda', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', compat: 'Compatibilidade', anunciar: 'Anunciar (ML e Shopee)', atividade: 'O que cada um fez' };
+const TELAS = { inicio: 'Início', venda: 'Nova venda', desmonte: 'Desmontar e etiquetar', estoque: 'Estoque de peças', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', compat: 'Compatibilidade', anunciar: 'Anunciar (ML e Shopee)', atividade: 'O que cada um fez' };
 let confirmaLimite = false;
 let perfil = 'Chefe', tela = 'inicio', placaAberta = null, euVendedor = 3;
 
@@ -215,6 +227,116 @@ function trocaPerfil(p) { perfil = p; if (!PERFIS[p].includes(tela)) tela = 'ini
 
 // ---------- telas ----------
 const T = {};
+
+// ---------- estoque peça por peça (etiqueta com código de barras) ----------
+const C128 = '11011001100 11001101100 11001100110 10010011000 10010001100 10001001100 10011001000 10011000100 10001100100 11001001000 11001000100 11000100100 10110011100 10011011100 10011001110 10111001100 10011101100 10011100110 11001110010 11001011100 11001001110 11011100100 11001110100 11101101110 11101001100 11100101100 11100100110 11101100100 11100110100 11100110010 11011011000 11011000110 11000110110 10100011000 10001011000 10001000110 10110001000 10001101000 10001100010 11010001000 11000101000 11000100010 10110111000 10110001110 10001101110 10111011000 10111000110 10001110110 11101110110 11010001110 11000101110 11011101000 11011100010 11011101110 11101011000 11101000110 11100010110 11101101000 11101100010 11100011010 11101111010 11001000010 11110001010 10100110000 10100001100 10010110000 10010000110 10000101100 10000100110 10110010000 10110000100 10011010000 10011000010 10000110100 10000110010 11000010010 11001010000 11110111010 11000010100 10001111010 10100111100 10010111100 10010011110 10111100100 10011110100 10011110010 11110100100 11110010100 11110010010 11011011110 11011110110 11110110110 10101111000 10100011110 10001011110 10111101000 10111100010 11110101000 11110100010 10111011110 10111101110 11101011110 11110101110 11010000100 11010010000 11010011100'.split(' ');
+function barras(txt) { // Code 128 B, lido por leitor USB de balcão e pela câmera do celular
+  const v = [104, ...[...txt].map((ch) => ch.charCodeAt(0) - 32)]; let soma = 104; v.slice(1).forEach((x, i) => soma += x * (i + 1));
+  const bits = [...v, soma % 103].map((x) => C128[x]).join('') + '1100011101011', q = 10, W = bits.length + 2 * q; let r = '';
+  for (let i = 0; i < bits.length; i++) if (bits[i] === '1') { let j = i; while (bits[j + 1] === '1') j++; r += `<rect x="${i + q}" y="0" width="${j - i + 1}" height="40"/>`; i = j; }
+  return `<svg viewBox="0 0 ${W} 40" preserveAspectRatio="none" role="img" aria-label="Código de barras ${esc(txt)}">${r}</svg>`;
+}
+const codPeca = (n) => 'VJ' + String(n).padStart(5, '0');
+const fmtCod = (c) => c.replace(/^VJ/, 'VJ-');
+const achaPeca = (s) => { const d = so(s); return d ? pecas.find((p) => +so(p.cod) === +d) : null; };
+const MODELO_DESMONTE = [
+  ['Motor e câmbio', ['Motor completo', 'Câmbio', 'Cabeçote', 'Alternador', 'Motor de arranque', 'Radiador', 'Compressor do ar', 'Módulo de injeção', 'Bomba de combustível', 'Corpo de borboleta']],
+  ['Lataria', ['Capô', 'Porta dianteira|L', 'Porta traseira|L', 'Para-choque dianteiro', 'Para-choque traseiro', 'Para-lama|L', 'Tampa traseira', 'Retrovisor|L', 'Grade dianteira']],
+  ['Iluminação', ['Farol|L', 'Lanterna traseira|L', 'Farol de milha|L']],
+  ['Interior', ['Painel completo', 'Banco do motorista', 'Banco do passageiro', 'Banco traseiro', 'Forro de porta (jogo)', 'Volante', 'Rádio / multimídia', 'Quadro de instrumentos', 'Chave de seta']],
+  ['Suspensão e rodas', ['Roda (jogo)', 'Amortecedor dianteiro (par)', 'Amortecedor traseiro (par)', 'Bandeja|L', 'Caixa de direção', 'Manga de eixo|L']],
+  ['Vidros', ['Para-brisa', 'Vidro da porta|L', 'Vidro traseiro', 'Máquina de vidro|L']],
+];
+let pecas = [];
+{ let n = 0; const sementes = [
+  ['HMX-4B21', 'Porta dianteira lado esquerdo', 'Galpão A · Prat. 2'], ['HMX-4B21', 'Lanterna traseira lado direito', 'Prateleira 7'], ['HMX-4B21', 'Painel completo', 'Galpão B'],
+  ['GTR-7C90', 'Câmbio', 'Galpão de motores · M3'], ['GTR-7C90', 'Farol lado esquerdo', 'Prateleira 5'], ['GTR-7C90', 'Banco traseiro', 'Galpão B'],
+  ['OPA-2D45', 'Motor completo', 'Galpão de motores · M1'], ['OPA-2D45', 'Câmbio', 'Galpão de motores · M2'], ['OPA-2D45', 'Farol lado direito', 'Prateleira 5'], ['OPA-2D45', 'Porta traseira lado esquerdo', 'Galpão A · Prat. 3'], ['OPA-2D45', 'Quadro de instrumentos', 'Prateleira 9'],
+  ['KLB-1E33', 'Para-choque dianteiro', 'Galpão A · Parede'], ['KLB-1E33', 'Retrovisor lado direito', 'Prateleira 4']];
+  for (const [placa, nome, local] of sementes) { n++; pecas.push({ cod: codPeca(n), nome, placa, local, estado: 'Bom', etq: '', entrada: dia(-(30 - n)), vendida: null }); } }
+const carroDe = (pl) => carros.find((c) => c.placa === pl);
+const descCarro = (pl) => { const c = carroDe(pl); return c ? `${c.modelo} ${c.ano}` : 'Estoque antigo'; };
+let loteImpressao = [];
+
+function etiquetaHTML(p) {
+  return `<div class="etq"><div class="etq-top"><b>VAREJÃO</b><span>${fmtCod(p.cod)}</span></div>
+  <div class="etq-nome">${esc(p.nome)}</div><div class="etq-info">${esc(descCarro(p.placa))}${carroDe(p.placa) ? ' · ' + esc(p.placa) : ''}</div>
+  <div class="etq-info">📍 ${esc(p.local || '—')}${p.etq ? ' · Detran ' + esc(p.etq) : ''}</div><div class="etq-bar">${barras(p.cod)}</div></div>`;
+}
+function imprimirEtiquetas(lista) {
+  loteImpressao = lista;
+  const c = modal(`<h2>${lista.length} etiqueta${lista.length > 1 ? 's' : ''} pronta${lista.length > 1 ? 's' : ''}</h2>
+  <div class="aviso-ex">Tamanho 50 × 30 mm, uma por adesivo. Na impressora de etiqueta, escolha esse tamanho de papel e margem zero.</div>
+  <div class="etqs-prev">${lista.map(etiquetaHTML).join('')}</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" id="imprEtq">🖨️ Imprimir etiquetas</button><button class="btn s" data-fechar>Fechar</button></div>
+  <div class="aviso-ex" id="dicaImpr"></div>`);
+  c.querySelector('#imprEtq').onclick = () => { const box = document.getElementById('impressao'); box.innerHTML = lista.map(etiquetaHTML).join('');
+    try { window.print(); } catch { c.querySelector('#dicaImpr').textContent = 'Nesta prévia o navegador não deixou abrir a impressão. No sistema de verdade sai direto na impressora de etiqueta.'; } };
+}
+
+T.desmonte = () => `<div class="topo"><div><h1>Desmontar e etiquetar</h1><div class="aviso-ex">Marque as peças que saíram do carro. Cada uma ganha um código e uma etiqueta adesiva com código de barras.</div></div></div>
+  <form class="card" id="fDesm" style="display:grid;gap:16px">
+    <div class="f" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:end">
+      <label>Carro<select name="placa">${carros.map((c) => `<option value="${c.placa}">${c.placa} · ${esc(c.modelo)} ${c.ano}</option>`).join('')}<option value="">Estoque antigo (peça sem carro lançado)</option></select></label>
+      <label>Onde vai guardar<input name="local" placeholder="Ex.: Galpão A · Prateleira 3"></label>
+      <label>Estado<select name="estado"><option>Bom</option><option>Com detalhe</option><option>Para recuperar</option></select></label>
+    </div>
+    ${MODELO_DESMONTE.map(([g, itens]) => `<fieldset class="grupo"><legend>${g}</legend><div class="ckgrade">${itens.map((it) => { const [nome, l] = it.split('|');
+      return l ? `<div class="ckl"><span>${nome}</span><label class="ck mini"><input type="checkbox" name="p" value="${nome} lado esquerdo">E</label><label class="ck mini"><input type="checkbox" name="p" value="${nome} lado direito">D</label></div>`
+        : `<label class="ck"><input type="checkbox" name="p" value="${nome}">${nome}</label>`; }).join('')}</div></fieldset>`).join('')}
+    <label>Outras peças (uma por linha)<textarea name="outras" rows="3" placeholder="Ex.: Chicote do motor&#10;Tanque de combustível"></textarea></label>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn p" type="submit">🏷️ Lançar e gerar etiquetas</button><span class="aviso-ex" id="contaDesm">0 peças marcadas</span></div>
+  </form>`;
+
+T.estoque = () => { const disp = pecas.filter((p) => !p.vendida);
+  return `<div class="topo"><div><h1>Estoque de peças</h1><div class="aviso-ex">${disp.length} peças no pátio com etiqueta · ${pecas.length - disp.length} vendidas</div></div><button class="btn" data-ir="desmonte">+ Desmontar carro</button></div>
+  <div class="card" style="display:grid;gap:12px"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+    <label style="flex:1 1 260px">Procurar (código, peça ou carro)<input id="buscaEst" placeholder="Passe o leitor na etiqueta ou digite: VJ-00007, farol, onix…" autocomplete="off"></label>
+    <button class="btn s" id="camEst" type="button">📷 Ler com a câmera</button>
+    <label style="flex:0 1 170px">Mostrar<select id="filtroEst"><option value="d">No pátio</option><option value="v">Vendidas</option><option value="t">Todas</option></select></label></div>
+    <div class="aviso-ex" id="dicaCam"></div>
+    <div class="scroll" id="listaEst">${linhasEst('', 'd')}</div></div>`; };
+function linhasEst(q, f) {
+  q = q.trim().toLowerCase(); const cod = achaPeca(q);
+  let l = pecas.filter((p) => f === 't' || (f === 'v' ? p.vendida : !p.vendida));
+  if (q) l = cod && /^(vj)?-?\d+$/.test(q.replace(/\s/g, '')) ? [cod] : l.filter((p) => `${p.cod} ${p.nome} ${descCarro(p.placa)} ${p.placa} ${p.local}`.toLowerCase().includes(q));
+  if (!l.length) return '<div class="vazio">Nenhuma peça encontrada</div>';
+  return `<table class="stack"><thead><tr><th>Código</th><th>Peça</th><th>Carro</th><th>Onde está</th><th>Situação</th><th></th></tr></thead><tbody>${l.slice().reverse().map((p) => `<tr>
+    <td><b style="font-family:monospace;white-space:nowrap">${fmtCod(p.cod)}</b></td><td>${esc(p.nome)}${p.estado !== 'Bom' ? ` <span class="tag av">${esc(p.estado)}</span>` : ''}</td><td>${esc(descCarro(p.placa))}</td><td>${esc(p.local || '—')}</td>
+    <td>${p.vendida ? `<span class="tag cinza">Vendida ${fmtD(p.vendida)}</span>` : '<span class="tag ok">No pátio</span>'}</td>
+    <td><div style="display:flex;gap:6px;flex-wrap:wrap">${p.vendida ? '' : `<button class="btn s" data-vender="${p.cod}">Vender</button>`}<button class="btn s" data-reimpr="${p.cod}">🏷️ Etiqueta</button></div></td></tr>`).join('')}</tbody></table>`;
+}
+function bindEstoque(m) {
+  const b = m.querySelector('#buscaEst'), f = m.querySelector('#filtroEst'), lista = m.querySelector('#listaEst');
+  const liga = () => { lista.querySelectorAll('[data-reimpr]').forEach((x) => x.onclick = () => imprimirEtiquetas([pecas.find((p) => p.cod === x.dataset.reimpr)]));
+    lista.querySelectorAll('[data-vender]').forEach((x) => x.onclick = () => { codVenda = x.dataset.vender; tela = 'venda'; render(); }); };
+  const atual = () => { lista.innerHTML = linhasEst(b.value, f.value); liga(); };
+  b.oninput = atual; f.onchange = atual; b.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); atual(); b.select(); } }; liga();
+  m.querySelector('#camEst').onclick = () => lerCamera((txt) => { b.value = txt; f.value = 't'; atual(); }, m.querySelector('#dicaCam'));
+}
+async function lerCamera(pronto, dica) {
+  if (!('BarcodeDetector' in window)) { dica.textContent = 'Este navegador não lê código pela câmera. No celular Android use o Chrome; no balcão, o leitor USB lê direto no campo.'; return; }
+  let st; try { st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { dica.textContent = 'Sem permissão para a câmera.'; return; }
+  const c = modal('<h2>Aponte para a etiqueta</h2><video autoplay playsinline muted style="width:100%;border-radius:12px;background:#000"></video><button class="btn s" data-fechar>Cancelar</button>');
+  const v = c.querySelector('video'); v.srcObject = st; const det = new BarcodeDetector({ formats: ['code_128'] }); let vivo = true;
+  const parar = () => { vivo = false; st.getTracks().forEach((t) => t.stop()); };
+  c.querySelector('[data-fechar]').addEventListener('click', parar);
+  const loop = async () => { if (!vivo || !document.body.contains(v)) return parar(); try { const r = await det.detect(v); if (r[0]) { parar(); c.innerHTML = ''; pronto(r[0].rawValue); return; } } catch {} requestAnimationFrame(loop); };
+  v.onloadeddata = loop;
+}
+function bindDesmonte(m) {
+  const fm = m.querySelector('#fDesm'); if (!fm) return;
+  const conta = () => { const n = fm.querySelectorAll('input[name=p]:checked').length + fm.outras.value.split('\n').filter((s) => s.trim()).length; m.querySelector('#contaDesm').textContent = `${n} peça${n === 1 ? '' : 's'} marcada${n === 1 ? '' : 's'}`; };
+  fm.oninput = conta;
+  fm.onsubmit = (e) => { e.preventDefault(); const d = new FormData(fm);
+    const nomes = [...d.getAll('p'), ...String(d.get('outras')).split('\n').map((s) => s.trim()).filter(Boolean)];
+    if (!nomes.length) { toast('Marque pelo menos uma peça'); return; }
+    const novas = nomes.map((nome) => ({ cod: codPeca(pecas.length + 1), nome, placa: d.get('placa'), local: d.get('local'), estado: d.get('estado'), etq: '', entrada: new Date(HOJE), vendida: null }));
+    novas.forEach((p, i) => { p.cod = codPeca(pecas.length + 1); pecas.push(p); });
+    toast(`${novas.length} peças lançadas no estoque`); tela = 'estoque'; render(); imprimirEtiquetas(novas); };
+}
+let codVenda = '';
+
 T.inicio = () => {
   if (perfil === 'Vendedor') {
     const bv = balancoVend(euVendedor), hoje = bv.vs.filter((v) => diasEntre(v.data, HOJE) === 0);
@@ -267,12 +389,15 @@ function fichaCarro(c) {
   ${fin ? `<div class="grade"><div class="kpi"><small>Pagou no carro</small><b>${R(c.compra)}</b></div><div class="kpi"><small>Despesas (guincho, documentos)</small><b>${R(c.despesas)}</b></div>
   <div class="kpi"><small>Já vendeu dele</small><b>${R(tot)}</b></div><div class="kpi"><small>${lucro >= 0 ? 'Lucro até agora' : 'Falta pra se pagar'}</small><b style="color:${lucro >= 0 ? 'var(--ok)' : 'var(--av)'}">${R(Math.abs(lucro))}</b></div></div>
   <div class="barra ${lucro >= 0 ? 'ok' : ''}"><i style="width:${Math.min(100, tot / custoCarro(c) * 100)}%"></i></div>` : ''}</div>
+  <div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2>Peças dele no pátio: ${pecas.filter((p) => p.placa === c.placa && !p.vendida).length}</h2><button class="btn s" data-ir="estoque">Ver no estoque</button></div>
+  <div class="aviso-ex" style="margin-top:6px">${pecas.filter((p) => p.placa === c.placa && !p.vendida).map((p) => `${fmtCod(p.cod)} ${esc(p.nome)}`).join(' · ') || 'Nenhuma peça etiquetada ainda'}</div></div>
   <div class="card"><h2 style="margin-bottom:10px">Peças que saíram deste carro</h2><div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Peça</th><th>Vendedor</th><th>Pagamento</th><th class="n">Valor</th></tr></thead><tbody>
   ${vs.map((v) => `<tr><td>${fmtD(v.data)}</td><td>${esc(v.peca)}</td><td>${esc(vendedores.find((x) => x.id === v.vend).nome)}</td><td>${esc(v.forma)}</td><td class="n">${R(v.valor)}</td></tr>`).join('') || '<tr><td colspan="5" class="vazio">Nenhuma peça vendida ainda</td></tr>'}</tbody></table></div></div>`;
 }
 
 T.venda = () => `<div class="topo"><h1>Nova venda</h1></div>
   <form class="card f" id="fVenda">
+    <label style="grid-column:1/-1">Código da etiqueta (passe o leitor ou digite)<input name="cod" id="codVenda" value="${esc(codVenda)}" placeholder="VJ-00007" autocomplete="off"></label><div id="infoCod" class="aviso-ex" style="grid-column:1/-1"></div>
     <label>Peça<input name="peca" required placeholder="Ex.: farol esquerdo"></label>
     <label>Saiu do carro (placa)<select name="placa" required>${carros.map((c) => `<option value="${c.placa}">${c.placa} · ${esc(c.modelo)}</option>`).join('')}</select></label>
     <label>Vendedor que atendeu<select name="vend">${vendedores.filter((v) => v.ativo && VENDEM.includes(v.funcao)).map((v) => `<option value="${v.id}" ${perfil === 'Vendedor' && v.id === euVendedor ? 'selected' : ''}>${esc(v.nome)}</option>`).join('')}</select></label>
@@ -686,6 +811,8 @@ function render() {
   m.querySelectorAll('[data-baixa]').forEach((b) => b.onclick = () => baixa(+b.dataset.baixa));
   m.querySelectorAll('[data-nota]').forEach((b) => b.onclick = () => notaVenda(+b.dataset.nota));
   m.querySelectorAll('[data-notavend]').forEach((b) => b.onclick = () => notaVend(+b.dataset.notavend));
+  if (m.querySelector('#buscaEst')) bindEstoque(m);
+  bindDesmonte(m);
   m.querySelector('#voltar')?.addEventListener('click', () => { placaAberta = null; render(); });
   m.querySelector('#novoCarro')?.addEventListener('click', () => formSimples('Lançar carro', `<label>Placa<input name="placa" required placeholder="ABC-1D23" style="text-transform:uppercase"></label><label>Modelo<input name="modelo" required placeholder="Ex.: Fiat Palio 1.0"></label><label>Ano<input name="ano" inputmode="numeric" required></label><label>Origem<input name="origem" placeholder="Leilão, particular…"></label><label>Quanto pagou (R$)<input name="compra" inputmode="decimal" required></label><label>Despesas (R$)<input name="desp" inputmode="decimal" placeholder="guincho, documentos"></label>`,
     (d) => { carros.unshift({ placa: d.get('placa').toUpperCase(), modelo: d.get('modelo'), ano: d.get('ano'), origem: d.get('origem') || '—', compra: num(d.get('compra')), despesas: num(d.get('desp')), entrada: new Date(HOJE) }); saidas.push({ data: new Date(HOJE), desc: `Compra ${d.get('modelo')}`, cat: 'Compra de carros', valor: num(d.get('compra')) }); toast('Carro lançado'); }));
@@ -738,6 +865,12 @@ function render() {
         info.innerHTML = `${esc(cli.tel)} · em aberto ${R(tot)} de limite ${R(cli.limite)}` + (venc.length ? ` · <b style="color:var(--ruim)">tem ${venc.length} nota vencida: cobrar antes de vender a prazo</b>` : ''); } else info.textContent = '';
     };
     f.onchange = ajusta; sc.onchange = ajusta; ajusta();
+    const cv = fv.querySelector('#codVenda'), ic = fv.querySelector('#infoCod');
+    const lerCod = () => { const p = achaPeca(cv.value); if (!cv.value.trim()) { ic.textContent = ''; return; }
+      if (!p) { ic.innerHTML = '<b style="color:var(--ruim)">Código não encontrado no estoque</b>'; return; }
+      if (p.vendida) { ic.innerHTML = `<b style="color:var(--ruim)">${fmtCod(p.cod)} já foi vendida em ${fmtD(p.vendida)}</b>`; return; }
+      fv.peca.value = p.nome; if (carroDe(p.placa)) fv.placa.value = p.placa; if (p.etq) fv.etq.value = p.etq; ic.innerHTML = `✓ <b>${fmtCod(p.cod)}</b> · ${esc(p.nome)} · ${esc(descCarro(p.placa))} · 📍 ${esc(p.local || '—')}`; };
+    cv.oninput = lerCod; cv.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); lerCod(); fv.valor.focus(); } }; lerCod(); codVenda = '';
     if (fv.querySelector('#cadNaVenda')) fv.querySelector('#cadNaVenda').onclick = () => cadastroCli((novo) => { const o = new Option(`${novo.nome} · ${novo.doc}`, novo.id); sc.add(o); sc.value = novo.id; ajusta(); });
     fv.onsubmit = (e) => { e.preventDefault(); const d = new FormData(fv), id = vendas.length + 1, forma = d.get('forma') === 'Crédito parcelado' ? `Crédito ${d.get('parc')}x` : d.get('forma');
       const cli = clientes.find((x) => x.id === +d.get('cli'));
@@ -747,7 +880,8 @@ function render() {
       const nomeCli = cli ? cli.nome : (d.get('avulso') || 'Consumidor');
       vendas.push({ id, data: new Date(HOJE), peca: d.get('peca'), placa: d.get('placa'), vend: +d.get('vend'), cliente: nomeCli, cli: cli?.id, etq: d.get('etq'), valor: num(d.get('valor')), forma });
       if (forma === 'A prazo') { const [y, mo, da] = d.get('venc').split('-').map(Number); aPrazo.push({ id: aPrazo.length + 1, venda: id, cli: cli.id, cliente: cli.nome, tel: cli.tel, valor: num(d.get('valor')), venc: new Date(y, mo - 1, da), pago: null }); }
-      toast('Venda lançada'); notaVenda(id); f.value = 'Dinheiro'; fv.reset(); sc.options[0].disabled = false; sc.value = ''; ajusta(); menu(); };
+      const pv = achaPeca(d.get('cod')); if (pv && !pv.vendida) pv.vendida = new Date(HOJE);
+      toast('Venda lançada'); notaVenda(id); f.value = 'Dinheiro'; fv.reset(); sc.options[0].disabled = false; sc.value = ''; cv.value = ''; ic.textContent = ''; ajusta(); menu(); };
   }
 }
 render();
