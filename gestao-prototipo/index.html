@@ -99,7 +99,7 @@ textarea{background:var(--bg);border:2px solid var(--lin);border-radius:12px;pad
 <div id="impressao" aria-hidden="true"></div>
 <script>
 {
-const HOJE = new Date(2026, 11, 8);
+const HOJE = new Date(); HOJE.setHours(0, 0, 0, 0);
 const dia = (d) => { const x = new Date(HOJE); x.setDate(x.getDate() + d); return x; };
 const fmtD = (d) => d.toLocaleDateString('pt-BR');
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -116,70 +116,18 @@ const diasEntre = (a, b) => Math.round((b - a) / 864e5);
 const FUNCOES = ['Dono', 'Gerente', 'Vendedor', 'Financeiro / caixa', 'Desmontador', 'Mecânico', 'Motorista', 'Auxiliar de pátio'];
 const VENDEM = ['Dono', 'Gerente', 'Vendedor'];
 const vendedores = [ // todos os funcionários (o nome ficou "vendedores" no código)
-  { id: 1, nome: 'Claudenir', cpf: '***.***.***-01', funcao: 'Dono', salario: 0, comissao: 0, tel: '(38) 99956-9604', admissao: new Date(2021, 0, 4), pix: '—', ativo: true },
-  { id: 2, nome: 'Mateus', cpf: '***.***.***-02', funcao: 'Gerente', salario: 2500, comissao: 2, tel: '(38) 9 9xxx-0002', admissao: new Date(2022, 2, 1), pix: 'celular', ativo: true },
-  { id: 3, nome: 'João (balcão)', cpf: '***.***.***-03', funcao: 'Vendedor', salario: 1700, comissao: 3, tel: '(38) 9 9xxx-0003', admissao: new Date(2024, 5, 10), pix: 'CPF', ativo: true },
-  { id: 4, nome: 'Carlos', cpf: '***.***.***-04', funcao: 'Desmontador', salario: 1900, comissao: 0, tel: '(38) 9 9xxx-0004', admissao: new Date(2023, 8, 15), pix: 'CPF', ativo: true },
+  { id: 1, nome: 'Claudenir', cpf: '', funcao: 'Dono', salario: 0, comissao: 0, tel: '(38) 99956-9604', admissao: new Date(2021, 0, 4), pix: '', ativo: true },
+  { id: 2, nome: 'Mateus', cpf: '', funcao: 'Gerente', salario: 0, comissao: 0, tel: '', admissao: new Date(), pix: '', ativo: true },
 ];
-let pagamentos = [
-  { func: 2, data: dia(-5), ref: '11/2026', salario: 2500, comissao: 96, extra: 0, forma: 'Pix' },
-  { func: 3, data: dia(-5), ref: '11/2026', salario: 1700, comissao: 105, extra: -200, forma: 'Pix' },
-  { func: 4, data: dia(-5), ref: '11/2026', salario: 1900, comissao: 0, extra: 0, forma: 'Dinheiro' },
-];
+let pagamentos = [];
 const LOJA = { razao: 'RAZÃO SOCIAL DA EMPRESA (conferir no Cartão CNPJ)', fantasia: 'VAREJÃO PEÇAS USADAS', cnpj: '42.144.194/0001-49', ie: 'Inscrição estadual: (preencher)', endereco: 'Av. Castelo Branco, S/N - De Lourdes', cidade: 'Unaí-MG', cep: 'CEP (preencher)', tel: '(38) 99956-9604', insta: '@varejao_pecas_usadas', garantia: 90 };
-let contas = [
-  { id: 1, desc: 'Energia elétrica (Cemig)', cat: 'Contas fixas', valor: 690, venc: dia(4), paga: null },
-  { id: 2, desc: 'Aluguel do galpão', cat: 'Contas fixas', valor: 2500, venc: dia(2), paga: null },
-  { id: 3, desc: 'Boleto leilão Onix (2/3)', cat: 'Compra de carros', valor: 4100, venc: dia(-1), paga: null },
-  { id: 4, desc: 'Internet', cat: 'Contas fixas', valor: 120, venc: dia(12), paga: null },
-  { id: 5, desc: 'Contador', cat: 'Contas fixas', valor: 450, venc: dia(10), paga: null },
-];
-const carros = [
-  { placa: 'HMX-4B21', modelo: 'Honda Civic LXS', ano: 2008, origem: 'Leilão Detran-MG', compra: 6800, despesas: 650, entrada: dia(-75) },
-  { placa: 'GTR-7C90', modelo: 'Fiat Strada Working 1.4', ano: 2013, origem: 'Leilão seguradora', compra: 9500, despesas: 900, entrada: dia(-40) },
-  { placa: 'OPA-2D45', modelo: 'Chevrolet Onix LT 1.0', ano: 2016, origem: 'Leilão seguradora', compra: 12500, despesas: 1100, entrada: dia(-18) },
-  { placa: 'KLB-1E33', modelo: 'VW Gol G5 1.0', ano: 2010, origem: 'Particular', compra: 4200, despesas: 300, entrada: dia(-120) },
-];
-let vendas = [
-  { id: 1, data: dia(-70), peca: 'Câmbio manual', placa: 'HMX-4B21', vend: 1, cliente: 'Deidson', valor: 2900, forma: 'Pix' },
-  { id: 2, data: dia(-60), peca: 'Motor 1.8 completo', placa: 'HMX-4B21', vend: 1, cliente: 'Oficina do Zé', valor: 4800, forma: 'Crédito 6x' },
-  { id: 3, data: dia(-30), peca: 'Farol direito', placa: 'HMX-4B21', vend: 2, cliente: 'Carla', valor: 380, forma: 'Débito' },
-  { id: 4, data: dia(-35), peca: 'Porta dianteira esq.', placa: 'GTR-7C90', vend: 3, cliente: 'Rogério', valor: 650, forma: 'Dinheiro' },
-  { id: 5, data: dia(-28), peca: 'Motor Fire 1.4', placa: 'GTR-7C90', vend: 1, cliente: 'Auto Center Unaí', valor: 3600, forma: 'A prazo' },
-  { id: 6, data: dia(-10), peca: 'Para-choque traseiro', placa: 'GTR-7C90', vend: 2, cliente: 'Lucas', valor: 420, forma: 'Pix' },
-  { id: 7, data: dia(-12), peca: 'Lanterna traseira', placa: 'OPA-2D45', vend: 3, cliente: 'Fernanda', valor: 290, forma: 'Pix' },
-  { id: 8, data: dia(-6), peca: 'Banco do motorista', placa: 'OPA-2D45', vend: 2, cliente: 'Paulo', valor: 450, forma: 'A prazo' },
-  { id: 9, data: dia(-3), peca: 'Retrovisor elétrico', placa: 'OPA-2D45', vend: 3, cliente: 'Ana', valor: 260, forma: 'Dinheiro' },
-  { id: 10, data: dia(-100), peca: 'Motor AP 1.0', placa: 'KLB-1E33', vend: 1, cliente: 'Mecânica Silva', valor: 2600, forma: 'Pix' },
-  { id: 11, data: dia(-90), peca: 'Câmbio Gol', placa: 'KLB-1E33', vend: 1, cliente: 'Rafael', valor: 1500, forma: 'Dinheiro' },
-  { id: 12, data: dia(-50), peca: 'Capô', placa: 'KLB-1E33', vend: 3, cliente: 'Bruno', valor: 520, forma: 'Débito' },
-  { id: 13, data: dia(-1), peca: 'Roda aro 15 (jogo)', placa: 'OPA-2D45', vend: 2, cliente: 'Tiago', valor: 900, forma: 'A prazo' },
-];
-const clientes = [
-  { id: 1, tipo: 'PJ', nome: 'Auto Center Unaí Ltda', doc: '11.222.333/0001-81', tel: '(38) 3676-0000', contato: 'Marcos (gerente)', telContato: '(38) 9 9xxx-1111', email: 'contato@exemplo.com', endereco: 'Rua Exemplo, 100 - Centro', cidade: 'Unaí-MG', limite: 8000, obs: 'Paga sempre no dia 10' },
-  { id: 2, tipo: 'PF', nome: 'Paulo Henrique Souza', doc: '529.982.247-25', tel: '(38) 9 9xxx-2222', contato: '', telContato: '', email: '', endereco: 'Rua Dois, 45 - Barroca', cidade: 'Unaí-MG', limite: 1500, obs: '' },
-  { id: 3, tipo: 'PF', nome: 'Tiago Ribeiro', doc: '111.444.777-35', tel: '(38) 9 9xxx-3333', contato: '', telContato: '', email: 'tiago@exemplo.com', endereco: 'Av. Exemplo, 900', cidade: 'Paracatu-MG', limite: 2000, obs: '' },
-];
-let aPrazo = [
-  { id: 1, venda: 5, cli: 1, cliente: 'Auto Center Unaí Ltda', tel: '(38) 9 9xxx-1111', valor: 3600, venc: dia(2), pago: null },
-  { id: 2, venda: 8, cli: 2, cliente: 'Paulo Henrique Souza', tel: '(38) 9 9xxx-2222', valor: 450, venc: dia(-3), pago: null },
-  { id: 3, venda: 13, cli: 3, cliente: 'Tiago Ribeiro', tel: '(38) 9 9xxx-3333', valor: 900, venc: dia(0), pago: null },
-];
-let saidas = [
-  { data: dia(-75), desc: 'Compra Civic (leilão)', cat: 'Compra de carros', valor: 6800 },
-  { data: dia(-40), desc: 'Compra Strada (leilão)', cat: 'Compra de carros', valor: 9500 },
-  { data: dia(-18), desc: 'Compra Onix (leilão)', cat: 'Compra de carros', valor: 12500 },
-  { data: dia(-25), desc: 'Spray de tinta preto (12 latas)', cat: 'Insumos', valor: 312 },
-  { data: dia(-11), desc: 'Spray de tinta preto (12 latas)', cat: 'Insumos', valor: 312 },
-  { data: dia(-20), desc: 'Energia elétrica', cat: 'Contas fixas', valor: 640 },
-  { data: dia(-15), desc: 'Guincho Onix', cat: 'Frete e guincho', valor: 450 },
-  { data: dia(-9), desc: 'Combustível caminhonete', cat: 'Combustível', valor: 520 },
-  { data: dia(-5), desc: 'Salários 11/2026', cat: 'Funcionários', valor: 6101 },
-  { data: dia(-4), desc: 'Desengripante e estopa', cat: 'Insumos', valor: 186 },
-];
-const usuarios = [
-  { email: 'chefe@exemplo.com', perfil: 'Chefe' }, { email: 'financeiro@exemplo.com', perfil: 'Financeiro' }, { email: 'balcao@exemplo.com', perfil: 'Vendedor' },
-];
+let contas = [];
+const carros = [];
+let vendas = [];
+const clientes = [];
+let aPrazo = [];
+let saidas = [];
+const usuarios = [];
 
 // ---------- perfis ----------
 const PERFIS = {
@@ -189,7 +137,7 @@ const PERFIS = {
 };
 const TELAS = { inicio: 'Início', venda: 'Nova venda', desmonte: 'Desmontar e etiquetar', estoque: 'Estoque de peças', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', compat: 'Compatibilidade', anunciar: 'Anunciar (ML e Shopee)', atividade: 'O que cada um fez' };
 let confirmaLimite = false;
-let perfil = 'Chefe', tela = 'inicio', placaAberta = null, euVendedor = 3;
+let perfil = 'Chefe', tela = 'inicio', placaAberta = null, euVendedor = 2;
 
 const recebidoDaVenda = (v) => v.forma === 'A prazo' ? (aPrazo.find((p) => p.venda === v.id)?.pago ? v.valor : 0) : v.valor;
 const vendidoCarro = (pl) => vendas.filter((v) => v.placa === pl).reduce((s, v) => s + v.valor, 0);
@@ -202,16 +150,10 @@ const entradas = () => [
   ...aPrazo.filter((p) => p.pago).map((p) => ({ data: p.pago.data, desc: `Baixa nota a prazo: ${p.cliente}`, forma: p.pago.forma, valor: p.valor })),
 ];
 
-const QUEM = { Chefe: 'Claudenir', Financeiro: 'Financeiro (exemplo)', Vendedor: 'João (balcão)' };
-const atividades = [
-  { quando: new Date(2026, 11, 8, 7, 33), quem: 'Claudenir', perfil: 'Chefe', o: 'Carro lançado' },
-  { quando: new Date(2026, 11, 8, 7, 41), quem: 'João (balcão)', perfil: 'Vendedor', o: 'Venda registrada' },
-  { quando: new Date(2026, 11, 8, 8, 5), quem: 'Financeiro (exemplo)', perfil: 'Financeiro', o: 'Baixa feita: nota paga' },
-  { quando: new Date(2026, 11, 8, 8, 30), quem: 'João (balcão)', perfil: 'Vendedor', o: 'Pesquisou peça: farol do gol g5' },
-  { quando: new Date(2026, 11, 8, 9, 12), quem: 'Financeiro (exemplo)', perfil: 'Financeiro', o: 'Saída lançada no caixa' },
-];
-let relogio = new Date(2026, 11, 8, 9, 30);
-function registra(o) { relogio = new Date(relogio.getTime() + 7 * 60000); atividades.push({ quando: new Date(relogio), quem: QUEM[perfil], perfil, o }); }
+const QUEM = { Chefe: 'Claudenir', Financeiro: 'Financeiro', Vendedor: 'Balcão' };
+const atividades = [];
+let relogio = new Date();
+function registra(o) { relogio = new Date(); atividades.push({ quando: new Date(relogio), quem: QUEM[perfil], perfil, o }); }
 function toast(t) { if (!/^(Agora você|Na versão|Nesta prévia)/.test(t)) registra(t); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2200); }
 
 // ---------- menu ----------
@@ -248,12 +190,6 @@ const MODELO_DESMONTE = [
   ['Vidros', ['Para-brisa', 'Vidro da porta|L', 'Vidro traseiro', 'Máquina de vidro|L']],
 ];
 let pecas = [];
-{ let n = 0; const sementes = [
-  ['HMX-4B21', 'Porta dianteira lado esquerdo', 'Galpão A · Prat. 2'], ['HMX-4B21', 'Lanterna traseira lado direito', 'Prateleira 7'], ['HMX-4B21', 'Painel completo', 'Galpão B'],
-  ['GTR-7C90', 'Câmbio', 'Galpão de motores · M3'], ['GTR-7C90', 'Farol lado esquerdo', 'Prateleira 5'], ['GTR-7C90', 'Banco traseiro', 'Galpão B'],
-  ['OPA-2D45', 'Motor completo', 'Galpão de motores · M1'], ['OPA-2D45', 'Câmbio', 'Galpão de motores · M2'], ['OPA-2D45', 'Farol lado direito', 'Prateleira 5'], ['OPA-2D45', 'Porta traseira lado esquerdo', 'Galpão A · Prat. 3'], ['OPA-2D45', 'Quadro de instrumentos', 'Prateleira 9'],
-  ['KLB-1E33', 'Para-choque dianteiro', 'Galpão A · Parede'], ['KLB-1E33', 'Retrovisor lado direito', 'Prateleira 4']];
-  for (const [placa, nome, local] of sementes) { n++; pecas.push({ cod: codPeca(n), nome, placa, local, estado: 'Bom', etq: '', entrada: dia(-(30 - n)), vendida: null }); } }
 const carroDe = (pl) => carros.find((c) => c.placa === pl);
 const descCarro = (pl) => { const c = carroDe(pl); return c ? `${c.modelo} ${c.ano}` : 'Estoque antigo'; };
 let loteImpressao = [];
@@ -340,7 +276,7 @@ let codVenda = '';
 T.inicio = () => {
   if (perfil === 'Vendedor') {
     const bv = balancoVend(euVendedor), hoje = bv.vs.filter((v) => diasEntre(v.data, HOJE) === 0);
-    return `<div class="topo"><div><h1>Bom dia, ${esc(bv.ve.nome.split(' ')[0])}!</h1><div class="aviso-ex">Hoje é ${fmtD(HOJE)} · dados de exemplo pra testar</div></div><button class="btn" data-ir="venda">+ Nova venda</button></div>
+    return `<div class="topo"><div><h1>Bom dia, ${esc(bv.ve.nome.split(' ')[0])}!</h1><div class="aviso-ex">Hoje é ${fmtD(HOJE)} · comece lançando seus dados</div></div><button class="btn" data-ir="venda">+ Nova venda</button></div>
     <div class="grade"><div class="card kpi"><small>Vendi nos últimos 30 dias</small><b>${R(bv.tot)}</b><div class="d">${bv.vs.length} venda${bv.vs.length === 1 ? '' : 's'}</div></div>
     <div class="card kpi"><small>Minha comissão (30 dias)</small><b style="color:var(--ok)">${R(bv.com)}</b><div class="d">${bv.ve.comissao}% sobre o que vendo</div></div>
     <div class="card kpi"><small>Vendi hoje</small><b>${R(hoje.reduce((s, v) => s + v.valor, 0))}</b></div></div>
@@ -353,7 +289,7 @@ T.inicio = () => {
   const ent30 = entradas().filter((e) => diasEntre(e.data, HOJE) <= 30).reduce((s, e) => s + e.valor, 0);
   const sai30 = saidas.filter((s) => diasEntre(s.data, HOJE) <= 30).reduce((s, x) => s + x.valor, 0);
   const cob = paraCobrar();
-  return `<div class="topo"><div><h1>Bom dia!</h1><div class="aviso-ex">Hoje é ${fmtD(HOJE)} · dados de exemplo pra testar</div></div><button class="btn" data-ir="venda">+ Nova venda</button></div>
+  return `<div class="topo"><div><h1>Bom dia!</h1><div class="aviso-ex">Hoje é ${fmtD(HOJE)} · comece lançando seus dados</div></div><button class="btn" data-ir="venda">+ Nova venda</button></div>
   ${fin && cob.length ? `<div class="alerta"><span>🔔 <b>${cob.length} nota${cob.length > 1 ? 's' : ''} a prazo pra cobrar hoje</b> (${cob.map((c) => esc(c.cliente)).join(', ')})</span><button class="btn p" data-ir="prazo">Ver e cobrar</button></div>` : ''}
   ${fin && contasHoje().length ? `<div class="alerta"><span>💸 <b>${contasHoje().length} conta${contasHoje().length > 1 ? 's' : ''} a pagar vencendo</b> (${contasHoje().map((c) => esc(c.desc)).join(', ')})</span><button class="btn p" data-ir="pagar">Ver contas</button></div>` : ''}
   <div class="grade">
@@ -363,7 +299,7 @@ T.inicio = () => {
     <div class="card kpi"><small>A receber (a prazo)</small><b>${R(pendentes().reduce((s, p) => s + p.valor, 0))}</b><div class="d">${pendentes().length} notas abertas</div></div>` :
     `<div class="card kpi"><small>Minhas vendas (30 dias)</small><b>${R(mes.filter((v) => v.vend === euVendedor).reduce((s, v) => s + v.valor, 0))}</b></div>`}
   </div>
-  <div class="card"><h2 style="margin-bottom:12px">Carros: já se pagaram?</h2>${carros.map(linhaCarro).join('')}</div>`;
+  <div class="card"><h2 style="margin-bottom:12px">Carros: já se pagaram?</h2>${carros.map(linhaCarro).join('') || '<div class="vazio">Nenhum carro lançado ainda. Vá em <b>Carros → + Lançar carro</b>.</div>'}</div>`;
 };
 function linhaCarro(c) {
   const v = vidoOuZero(c), p = Math.min(100, Math.round(v / custoCarro(c) * 100)), ok = v >= custoCarro(c);
@@ -399,7 +335,7 @@ T.venda = () => `<div class="topo"><h1>Nova venda</h1></div>
   <form class="card f" id="fVenda">
     <label style="grid-column:1/-1">Código da etiqueta (passe o leitor ou digite)<input name="cod" id="codVenda" value="${esc(codVenda)}" placeholder="VJ-00007" autocomplete="off"></label><div id="infoCod" class="aviso-ex" style="grid-column:1/-1"></div>
     <label>Peça<input name="peca" required placeholder="Ex.: farol esquerdo"></label>
-    <label>Saiu do carro (placa)<select name="placa" required>${carros.map((c) => `<option value="${c.placa}">${c.placa} · ${esc(c.modelo)}</option>`).join('')}</select></label>
+    <label>Saiu do carro (placa)<select name="placa">${carros.map((c) => `<option value="${c.placa}">${c.placa} · ${esc(c.modelo)}</option>`).join('')}<option value="">Estoque antigo / sem carro</option></select></label>
     <label>Vendedor que atendeu<select name="vend">${vendedores.filter((v) => v.ativo && VENDEM.includes(v.funcao)).map((v) => `<option value="${v.id}" ${perfil === 'Vendedor' && v.id === euVendedor ? 'selected' : ''}>${esc(v.nome)}</option>`).join('')}</select></label>
     <label>Cliente cadastrado<select name="cli" id="selCli"><option value="">— Cliente sem cadastro (só à vista) —</option>${clientes.map((c) => `<option value="${c.id}">${esc(c.nome)} · ${esc(c.doc)}</option>`).join('')}</select></label>
     <label id="lAvulso">Nome do cliente (sem cadastro)<input name="avulso" placeholder="Opcional"></label>
@@ -603,11 +539,7 @@ const COMPAT = { // exemplo: na versão final a IA pesquisa pelo código da peç
   strada: ['Fiat Strada · 2013 a 2020'],
   civic: ['Honda Civic · 2007 a 2011'],
 };
-let anuncios = [
-  { id: 1, titulo: 'Lanterna Traseira Esquerda Civic 2007 a 2011 Original', placa: 'HMX-4B21', preco: 280, compat: 1, ml: 'Ativo', sh: 'Ativo', data: dia(-6), visitas: 143 },
-  { id: 2, titulo: 'Porta Dianteira Direita Strada 2013 a 2020 Original', placa: 'GTR-7C90', preco: 650, compat: 1, ml: 'Ativo', sh: 'Ativo', data: dia(-3), visitas: 61 },
-  { id: 3, titulo: 'Retrovisor Esquerdo Onix 2013 a 2016 Original Elétrico', placa: 'OPA-2D45', preco: 220, compat: 2, ml: 'Vendido', sh: 'Pausado', data: dia(-9), visitas: 208 },
-];
+let anuncios = [];
 let rascunho = null;
 T.anunciar = () => `<div class="topo"><div><h1>Anunciar peça</h1><div class="aviso-ex">Foto, fundo branco, carros compatíveis e anúncio no Mercado Livre e na Shopee de uma vez.</div></div></div>
   <div class="card"><h2 style="margin-bottom:10px">1. Foto e dados da peça</h2><form class="f" id="fAnu">
@@ -725,13 +657,14 @@ T.ia = () => {
   const tipoTop = Object.entries(tipos).sort((a, b) => b[1] - a[1])[0];
   return `<div class="topo"><div><h1>Análise inteligente</h1><div class="aviso-ex">Exemplo do relatório. Na versão final, a inteligência artificial lê os lançamentos de verdade e escreve isto todo mês.</div></div></div>
   <div class="card ia"><h2 style="margin-bottom:10px">O que dá pra melhorar</h2><ul>
-    <li>🎨 <b>Spray de tinta:</b> foram ${R(spray)} em spray preto neste período. Uma pistola com tinta de compressor rende bem mais por litro. Vale orçar e comparar o custo por peça pintada.</li>
+    ${!vendas.length && !saidas.length ? '<li>📋 Ainda não tem lançamentos. Conforme vocês lançarem carros, vendas e saídas, a análise aparece aqui.</li>' : ''}
+    ${spray ? `<li>🎨 <b>Spray de tinta:</b> foram ${R(spray)} em spray preto neste período. Uma pistola com tinta de compressor rende bem mais por litro. Vale orçar e comparar o custo por peça pintada.</li>` : ''}
     ${parados.map((c) => `<li>🚗 <b>${c.placa} (${esc(c.modelo)})</b> está há ${diasEntre(c.entrada, HOJE)} dias no pátio e ainda faltam ${R(custoCarro(c) - vendidoCarro(c.placa))} pra se pagar. Sugestão: anunciar as peças grandes dele no Mercado Livre e no Instagram.</li>`).join('')}
-    <li>💰 <b>${melhor.c.placa} (${esc(melhor.c.modelo)})</b> foi o carro que mais deu lucro: ${R(melhor.l)}. Vale procurar esse modelo nos próximos leilões.</li>
-    <li>🔧 O que mais vende é <b>${tipoTop[0]}</b> (${R(tipoTop[1])}). Peça desse tipo merece foto boa e destaque no balcão.</li>
+    ${melhor && melhor.l > 0 ? `<li>💰 <b>${melhor.c.placa} (${esc(melhor.c.modelo)})</b> foi o carro que mais deu lucro: ${R(melhor.l)}. Vale procurar esse modelo nos próximos leilões.</li>` : ''}
+    ${tipoTop ? `<li>🔧 O que mais vende é <b>${tipoTop[0]}</b> (${R(tipoTop[1])}). Peça desse tipo merece foto boa e destaque no balcão.</li>` : ''}
     <li>👷 Folha de pagamento: ${R(vendedores.filter((v) => v.ativo).reduce((s, v) => s + v.salario, 0))} por mês. Vendas dos últimos 30 dias: ${R(vendas.filter((v) => diasEntre(v.data, HOJE) <= 30).reduce((s, v) => s + v.valor, 0))}.</li>
     <li>💸 Contas a pagar em aberto: ${R(contas.filter((c) => !c.paga).reduce((s, c) => s + c.valor, 0))}${contas.some((c) => !c.paga && diasEntre(HOJE, c.venc) < 0) ? ', com conta atrasada (juros!)' : ''}.</li>
-    <li>🏆 Vendedor do mês: <b>${esc(top.ve.nome)}</b>, com ${R(top.tot)} em ${top.vs.length} venda${top.vs.length === 1 ? '' : 's'}.</li>
+    ${top && top.tot ? `<li>🏆 Vendedor do mês: <b>${esc(top.ve.nome)}</b>, com ${R(top.tot)} em ${top.vs.length} venda${top.vs.length === 1 ? '' : 's'}.</li>` : ''}
     <li>📄 Tem ${R(pendentes().reduce((s, p) => s + p.valor, 0))} pra receber a prazo, ${paraCobrar().length ? `e ${paraCobrar().length} nota(s) já pra cobrar` : 'nenhuma vencida'}.</li>
   </ul></div>
   <div class="card"><h2 style="margin-bottom:8px">Onde mais vai dinheiro</h2>${ord.map(([c, v]) => `<div class="cat"><span>${esc(c)}</span><div class="barra"><i style="width:${v / ord[0][1] * 100}%"></i></div><span class="n">${R(v)} · ${Math.round(v / tot * 100)}%</span></div>`).join('')}</div>`;
@@ -869,7 +802,7 @@ function render() {
     const lerCod = () => { const p = achaPeca(cv.value); if (!cv.value.trim()) { ic.textContent = ''; return; }
       if (!p) { ic.innerHTML = '<b style="color:var(--ruim)">Código não encontrado no estoque</b>'; return; }
       if (p.vendida) { ic.innerHTML = `<b style="color:var(--ruim)">${fmtCod(p.cod)} já foi vendida em ${fmtD(p.vendida)}</b>`; return; }
-      fv.peca.value = p.nome; if (carroDe(p.placa)) fv.placa.value = p.placa; if (p.etq) fv.etq.value = p.etq; ic.innerHTML = `✓ <b>${fmtCod(p.cod)}</b> · ${esc(p.nome)} · ${esc(descCarro(p.placa))} · 📍 ${esc(p.local || '—')}`; };
+      fv.peca.value = p.nome; fv.placa.value = carroDe(p.placa) ? p.placa : ''; if (p.etq) fv.etq.value = p.etq; ic.innerHTML = `✓ <b>${fmtCod(p.cod)}</b> · ${esc(p.nome)} · ${esc(descCarro(p.placa))} · 📍 ${esc(p.local || '—')}`; };
     cv.oninput = lerCod; cv.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); lerCod(); fv.valor.focus(); } }; lerCod(); codVenda = '';
     if (fv.querySelector('#cadNaVenda')) fv.querySelector('#cadNaVenda').onclick = () => cadastroCli((novo) => { const o = new Option(`${novo.nome} · ${novo.doc}`, novo.id); sc.add(o); sc.value = novo.id; ajusta(); });
     fv.onsubmit = (e) => { e.preventDefault(); const d = new FormData(fv), id = vendas.length + 1, forma = d.get('forma') === 'Crédito parcelado' ? `Crédito ${d.get('parc')}x` : d.get('forma');
