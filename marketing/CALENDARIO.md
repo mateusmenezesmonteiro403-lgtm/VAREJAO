@@ -39,7 +39,7 @@ A promoção acaba seg 14/12: de terça em diante, legenda sem 30% (salvo nova o
 | Dia | 7h30 Story | 9h Reel Zé Pistão | 12h Reel principal | 18h Carrossel (feed) |
 |---|---|---|---|---|
 | Dom 13/12 | — | — | 19h: caixas de marcha + 19h05 motores (agendado) · turbinar R$ 20 cada, 1 dia | — |
-| Seg 14/12 | ÚLTIMO DIA 30% (auto) | Zé: embreagem patinando? 3 sinais (fim: "último dia do 15%") | "É HOJE! ÚLTIMO DIA" (Claudenir, trechos já gravados) | Motores e caixas: fotos reais (12 fotos do Drive) |
+| Seg 14/12 | ÚLTIMO DIA 30% (auto) | Zé: embreagem patinando? ✔ aprovado — agendado 17h (IG Reel+Story, FB Reel+Story) | "É HOJE! ÚLTIMO DIA" ✔ aprovado — agendado 12h (IG+FB, sem Story) | Motores e caixas: carrossel pronto (6 slides), aguardando OK do horário (sugestão 9h) |
 | Ter 15/12 | Bom dia (auto) | Zé: vai viajar no fim de ano? 5 coisas pra olhar | CARRO 1 "Chegou no pátio" (gravar seg) | Peças do CARRO 1 |
 | Qua 16/12 | Bom dia (auto) | Zé: motor esquentando na estrada | PEÇAS: Palio 2002 (vídeo curto das peças) | Fotos das peças do Palio |
 | Qui 17/12 | Bom dia (auto) | Zé: farol fraco/queimado na viagem | CARRO 2 "Chegou no pátio" | Peças do CARRO 2 |
