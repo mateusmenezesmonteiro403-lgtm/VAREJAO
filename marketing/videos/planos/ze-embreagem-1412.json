@@ -1,0 +1,27 @@
+{
+  "fonte": "marketing/videos/fontes/ze-embreagem-1412-canva.mp4",
+  "saida": "marketing/videos/prontos/ze-embreagem-1412.mp4",
+  "manter": [{"a": 0, "b": 14.0}],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.0, "fim": 1.8, "texto": "EMBREAGEM PATINANDO?", "destaque": true, "tam": 100, "y": 1010},
+    {"ini": 1.8, "fim": 3.1, "texto": "PRESTA ATENÇÃO!"},
+    {"ini": 3.1, "fim": 5.5, "texto": "MOTOR ACELERA E O CARRO NÃO SAI", "destaque": true},
+    {"ini": 5.5, "fim": 7.8, "texto": "CHEIRO DE QUEIMADO", "destaque": true},
+    {"ini": 7.9, "fim": 9.5, "texto": "CAIXA JÁ ERA?"},
+    {"ini": 9.6, "fim": 12.2, "texto": "HOJE É O ÚLTIMO DIA DO 15%!", "destaque": true, "tam": 80, "y": 60},
+    {"ini": 12.2, "fim": 14.0, "texto": "CÂMBIO COM 15% · SÓ HOJE", "destaque": true, "tam": 80, "y": 60}
+  ],
+  "chamada": {"ini": 9.6, "fim": 14.0},
+  "sfx": [
+    {"t": 0.0, "som": "impacto", "vol": 0.45},
+    {"t": 3.1, "som": "pop", "vol": 0.3},
+    {"t": 5.5, "som": "pop", "vol": 0.3},
+    {"t": 7.9, "som": "tique", "vol": 0.3},
+    {"t": 9.6, "som": "whoosh", "vol": 0.3},
+    {"t": 12.2, "som": "brilho", "vol": 0.35},
+    {"t": 13.95, "som": "whoosh", "vol": 0.45},
+    {"t": 14.15, "som": "impacto", "vol": 0.4}
+  ]
+}
