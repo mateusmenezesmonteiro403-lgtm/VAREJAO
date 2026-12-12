@@ -49,19 +49,24 @@
    {
     "tipo": "atras",
     "ini": 0.1,
-    "fim": 4.1,
+    "fim": 2.45,
     "txt": "CAIXA?",
     "topo": "TÁ PRECISANDO DE",
-    "rodape": "AUTOMÁTICA OU MANUAL",
     "pal": [
      "está",
      "precisando",
      "de",
      "caixa",
-     "marcha",
-     "automática,",
-     "manual."
+     "marcha"
     ],
+    "som": "boom"
+   },
+   {
+    "tipo": "frente",
+    "ini": 2.5,
+    "fim": 4.15,
+    "txt": "MANUAL",
+    "topo": "AUTOMÁTICA OU",
     "som": "boom"
    },
    {
