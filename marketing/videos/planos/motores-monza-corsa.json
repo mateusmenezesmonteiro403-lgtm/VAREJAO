@@ -137,11 +137,14 @@
   "2": "2.0",
   ".0,": "",
   "1": "1.0",
-  "-FEIRA": "FEIRA"
+  "-FEIRA": "FEIRA",
+  "AIR": "AR",
+  "CONDICIONADO,": "CONDICIONADO,",
+  "ESTRADA": "STRADA"
  },
  "cartao_linhas": [
   "MOTORES TESTADOS",
   "COM NOTA FISCAL"
  ],
- "cartao_rodape": "MOTOR E CÂMBIO 15% OFF ATÉ SEGUNDA (14/12)"
+ "cartao_rodape": "MOTOR E CÂMBIO 15% SÓ ATÉ 14/12"
 }

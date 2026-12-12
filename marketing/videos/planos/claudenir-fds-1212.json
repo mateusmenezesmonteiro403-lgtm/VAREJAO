@@ -203,7 +203,10 @@
   "2": "2.0",
   ".0,": "",
   "1": "1.0",
-  "-FEIRA": "FEIRA"
+  "-FEIRA": "FEIRA",
+  "AIR": "AR",
+  "CONDICIONADO,": "CONDICIONADO,",
+  "ESTRADA": "STRADA"
  },
  "cartao_linhas": [
   "30% EM TODA A LOJA",

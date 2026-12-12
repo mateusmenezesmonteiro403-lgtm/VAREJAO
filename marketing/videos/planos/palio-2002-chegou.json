@@ -228,11 +228,14 @@
   "2": "2.0",
   ".0,": "",
   "1": "1.0",
-  "-FEIRA": "FEIRA"
+  "-FEIRA": "FEIRA",
+  "AIR": "AR",
+  "CONDICIONADO,": "CONDICIONADO,",
+  "ESTRADA": "STRADA"
  },
  "cartao_linhas": [
   "PALIO 2002 FIRE",
-  "PEÇAS COM 90 DIAS DE GARANTIA"
+  "90 DIAS DE GARANTIA"
  ],
  "cartao_rodape": "30% OFF ATÉ SEGUNDA (14/12)"
 }
