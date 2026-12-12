@@ -33,6 +33,8 @@
 - Zé Pistão nos vídeos do Canva: reforçar SEMPRE no pedido 'desenho 3D (cartoon), olhos grandes, NÃO realista' e 'boné PRETO com aba AMARELA e logo'. Sem isso ele sai realista e com boné amarelo (o dono reparou em 05/12).
 
 ## Horários (definido pelo dono em 06/12)
+- **Carro novo no pátio (filho do dono, 12/12): vídeo e carrossel do MESMO carro saem SEMPRE no MESMO dia.**
+  Vídeo do carro às 12h e carrossel das peças às 18h; nesse dia o Zé Pistão vai para as 9h.
 - **Vídeos do Claudenir: meio-dia (12h)**. Só Reels; o dono reposta no Story.
 - **Zé Pistão: vídeo TODO DIA às 18h** (seg–sáb), no Reels e no Story. Sábado é o "feliz fim de semana".
 - **Essência do Zé Pistão (filho do dono, 10/12):** o Zé é DICA do dia a dia com o carro. O vídeo inteiro é gancho + dica útil (sinal de defeito, cuidado, cilada); a promoção ou a loja entram SÓ no final, em uma frase. Vídeo do Zé que é só propaganda foge da proposta.
