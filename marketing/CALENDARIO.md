@@ -31,20 +31,21 @@ Promoção 30% **PAUSADA** até o dono liberar o lançamento. Stories seguem com
 | Sex 11/12 | Story diário (auto) | 8h: post "SEXTOU" com fotos reais do estoque (portas, câmbios...), fotos tiradas pela loja · 12h: Reel pátio Claudenir (claudenir-patio-0912) — IG 18143210131734084 · FB 1385141564691869_122112948939563365 | Zé: dica "3 sinais que o motor vai fundir" (dica05-motor-fundir, 18h: IG Reel 17980015469939955 · IG Story 18142355560634559 · FB Reel 1385141564691869_122113099887563365 · FB Story 1789537166121511) · **Facebook (estreia):** 12h30 apresentação do Claudenir (FB 1385141564691869_122112956565563365), 19h collab da promoção, + tudo do Instagram · **Story 1.000 seguidores** (IG 18116981711595688 · FB 1148711194460770) · **Story vaga escritório** (IG 18367601569247326 · FB 1537177988330365) |
 | Sáb 12/12 | Story SABADOU ✅ 8h19 (IG 18140807680710051 · FB 1713755633417876) | 18h: vídeo Claudenir fim de semana ✅ (IG 17919998988518359, repostado 18h12 · FB 1385141564691869_122113706007563365) · 18h02: Palio 2002 Fire chegou ✅ (IG 18082410494452253 · FB 1385141564691869_122113706493563365) | Carrossel das peças do Palio: depois (fotos no Drive) · caixas e motores: dom 13/12 19h (IG+FB), turbinados R$ 20 cada por 1 dia (seg 14/12); Palio turbinado R$ 12/dia por 3 dias (dom a ter, ~R$ 40 com imposto; previsão 12 a 20 mil visualizações) |
 
-## Semana 14/12 a 19/12/2026 — grade nova (3 posts por dia: Zé 9h · Reel 12h · carrossel 18h)
+## Semana 14/12 a 19/12/2026 — grade nova (3 posts por dia: Zé 9h · carrossel 12h · Reel principal 18h)
 
-Ter e qui = CARRO no pátio; qua e sex = PEÇAS específicas. Vídeo das 12h e carrossel das 18h do mesmo assunto, no mesmo dia.
+Ter e qui = CARRO no pátio; qua e sex = PEÇAS específicas. Carrossel das 12h e Reel das 18h do mesmo assunto, no mesmo dia.
+18h é o pico de seguidores ativos; qui e sex têm ~45% mais gente ativa (ver REGRAS-POSTAGEM.md).
 A promoção acaba seg 14/12: de terça em diante, legenda sem 30% (salvo nova oferta do dono).
+Dom 13/12: postagem das caixas e motores CANCELADA (vídeos eram de produto; passaram para qua e sex, sem promoção).
 
-| Dia | 7h30 Story | 9h Reel Zé Pistão | 12h Reel principal | 18h Carrossel (feed) |
+| Dia | 7h30 Story | 9h Reel Zé Pistão | 12h Carrossel (feed) | 18h Reel principal |
 |---|---|---|---|---|
-| Dom 13/12 | — | — | 19h: caixas de marcha + 19h05 motores (agendado) · turbinar R$ 20 cada, 1 dia | — |
-| Seg 14/12 | ÚLTIMO DIA 30% (auto) | Zé: embreagem patinando? ✔ aprovado — agendado 17h (IG Reel+Story, FB Reel+Story) | "É HOJE! ÚLTIMO DIA" ✔ aprovado — agendado 12h (IG+FB, sem Story) | Motores e caixas: carrossel pronto (6 slides), aguardando OK do horário (sugestão 9h) |
-| Ter 15/12 | Bom dia (auto) | Zé: vai viajar no fim de ano? 5 coisas pra olhar | CARRO 1 "Chegou no pátio" (gravar seg) | Peças do CARRO 1 |
-| Qua 16/12 | Bom dia (auto) | Zé: motor esquentando na estrada | PEÇAS: Palio 2002 (vídeo curto das peças) | Fotos das peças do Palio |
-| Qui 17/12 | Bom dia (auto) | Zé: farol fraco/queimado na viagem | CARRO 2 "Chegou no pátio" | Peças do CARRO 2 |
-| Sex 18/12 | SEXTOU (auto) | Zé: pneu, estepe e barulho na suspensão | PEÇAS: grupo 2 (ex.: portas, faróis/lanternas) | Fotos desse grupo |
-| Sáb 19/12 | SABADOU (auto) | Zé: feliz fim de semana + pergunta | Vídeo de fim de semana do Claudenir | — |
+| Seg 14/12 | ÚLTIMO DIA 30% (auto) | Zé: embreagem patinando? ✔ agendado 17h (IG Reel+Story, FB Reel+Story) | "É HOJE! ÚLTIMO DIA" (Reel do Claudenir) ✔ agendado 12h (IG+FB, sem Story) | — |
+| Ter 15/12 | Agradecimento / bom dia | Zé: vai viajar no fim de ano? 5 coisas pra olhar | Peças do CARRO 1 | CARRO 1 "Chegou no pátio" (gravar seg) |
+| Qua 16/12 | Bom dia (auto) | Zé: motor esquentando na estrada | Caixas de marcha (fotos prontas, refazer capa sem promoção) | Vídeo das caixas de marcha (pronto, sem promoção) |
+| Qui 17/12 | Bom dia (auto) | Zé: farol fraco/queimado na viagem | Peças do CARRO 2 | CARRO 2 "Chegou no pátio" |
+| Sex 18/12 | SEXTOU (auto) | Zé: pneu, estepe e barulho na suspensão | Motores (2 fotos + pedir mais 2 ou 3) | Vídeo dos motores Monza/Corsa (pronto, sem promoção) |
+| Sáb 19/12 | SABADOU (auto) | Zé: feliz fim de semana + pergunta | — | Vídeo de fim de semana do Claudenir (12h) |
 
-Material que a loja precisa mandar: seg = vídeo do CARRO 1 + fotos das peças e vídeo/fotos das peças do Palio;
-qua = vídeo do CARRO 2 + fotos; qui = vídeo/fotos do grupo de peças 2; sex/sáb cedo = vídeo de fim de semana.
+Material que a loja precisa mandar: seg = vídeo do CARRO 1 + fotos das peças; qua = vídeo do CARRO 2 + fotos;
+qui = mais 2 ou 3 fotos de motores; sex/sáb cedo = vídeo de fim de semana. Peças do Palio: carrossel quando vierem fotos.

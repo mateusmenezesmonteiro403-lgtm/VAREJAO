@@ -35,7 +35,8 @@
 ## Horários (definido pelo dono em 06/12)
 - **Grade diária (filho do dono, 12/12; em teste a partir de 15/12): 3 posts por dia = 2 Reels + 1 post de feed.**
   - 9h: Reel do Zé Pistão (horário de menos movimento fica com o Zé).
-  - 12h: Reel principal do dia (carro ou peças). 18h: carrossel do MESMO assunto (sempre no mesmo dia do vídeo).
+  - 12h: carrossel do assunto do dia. **18h: Reel principal** (carro ou peças), que é o pico de seguidores ativos
+    (atualizado pelo filho do dono em 13/12, com base nos "Horários mais ativos"). Carrossel e Reel sempre no mesmo dia.
   - Dias alternados: ter e qui = CARRO novo no pátio (vídeo + carrossel das peças dele);
     qua e sex = PEÇAS específicas (ex.: motores, caixas, portas, faróis), vídeo + carrossel.
   - Comparar o alcance da semana: se posts no mesmo dia estiverem roubando alcance um do outro, espaçar mais.
