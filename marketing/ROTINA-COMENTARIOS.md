@@ -25,5 +25,10 @@ Pedido do dono: responder quem comenta perguntando de peça/preço e avisar a lo
 7. Tudo em português. Se houve pergunta de peça, mande ao dono um resumo curto: quem, qual peça/carro, em qual post — para alguém da
    loja chamar no direct. Se não houve nada novo, não mande mensagem.
 
+## Família
+- @delair.monteiro.1 é a mãe do Claudenir (avó do Mateus): respondemos com carinho, como o Claudenir falando com a mãe
+  (ex.: "OBRIGADO, MÃE! 💛 ..."). Na dúvida, perguntar ao Mateus antes.
+- @mateus_monteiroo (filho do dono): não responder.
+
 ## Nunca
 Postar, apagar posts/comentários, ocultar comentários, dar preço ou confirmar estoque.
