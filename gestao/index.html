@@ -136,14 +136,19 @@ const usuarios = [];
 
 // ---------- perfis ----------
 const PERFIS = {
-  Chefe: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'atividade', 'ia', 'equipe', 'loja'],
-  Financeiro: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'vendedores', 'ia'],
+  Chefe: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'internet', 'vendedores', 'atividade', 'ia', 'equipe', 'loja'],
+  Financeiro: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'clientes', 'carros', 'prazo', 'pagar', 'caixa', 'internet', 'vendedores', 'ia'],
   Vendedor: ['inicio', 'venda', 'desmonte', 'estoque', 'peca', 'compat', 'meu'],
 };
-const TELAS = { inicio: 'Início', venda: 'Nova venda', desmonte: 'Desmontar e etiquetar', estoque: 'Estoque de peças', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', compat: 'Compatibilidade', anunciar: 'Anunciar (ML e Shopee)', atividade: 'O que cada um fez' };
+const TELAS = { inicio: 'Início', venda: 'Nova venda', desmonte: 'Desmontar e etiquetar', estoque: 'Estoque de peças', clientes: 'Clientes', carros: 'Carros', prazo: 'A receber', pagar: 'Contas a pagar', caixa: 'Caixa', internet: 'Vendas pela internet', vendedores: 'Funcionários', loja: 'Dados da loja', ia: 'Análise IA', equipe: 'Equipe e acessos', meu: 'Minhas vendas', peca: 'Identificar peça', compat: 'Compatibilidade', anunciar: 'Anunciar (ML e Shopee)', atividade: 'O que cada um fez' };
 let confirmaLimite = false;
 let perfil = eu.perfil, tela = 'inicio', placaAberta = null, euVendedor = 0;
 
+// ---------- internet: de onde veio a venda e quanto se gasta com internet ----------
+const CANAIS = ['Balcão', 'WhatsApp', 'Instagram', 'Facebook', 'Mercado Livre / Shopee', 'Indicação', 'Outro'];
+const CANAIS_NET = ['WhatsApp', 'Instagram', 'Facebook', 'Mercado Livre / Shopee'];
+const CAT_NET = 'Internet e anúncios';
+const daInternet = (v) => CANAIS_NET.includes(v.canal);
 const recebidoDaVenda = (v) => v.forma === 'A prazo' ? (aPrazo.find((p) => p.venda === v.id)?.pago ? v.valor : 0) : v.valor;
 const vendidoCarro = (pl) => vendas.filter((v) => v.placa === pl).reduce((s, v) => s + v.valor, 0);
 const custoCarro = (c) => c.compra + c.despesas;
@@ -386,6 +391,7 @@ T.venda = () => `<div class="topo"><h1>Nova venda</h1></div>
     <label id="lAvulso">Nome do cliente (sem cadastro)<input name="avulso" placeholder="Opcional"></label>
     <div id="infoCli" class="aviso-ex" style="grid-column:1/-1"></div>
     <label>Etiqueta Detran (rastreabilidade)<input name="etq" placeholder="Nº da etiqueta da peça"></label>
+    <label>Como o cliente chegou?<select name="canal">${CANAIS.map((c) => `<option>${c}</option>`).join('')}</select></label>
     <label>Valor (R$)<input name="valor" required inputmode="decimal" placeholder="0,00"></label>
     <label>Forma de pagamento<select name="forma" id="forma"><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito à vista</option><option>Crédito parcelado</option><option>A prazo</option></select></label>
     <label id="lParc" hidden>Parcelas<select name="parc">${[2, 3, 4, 5, 6, 8, 10, 12].map((n) => `<option>${n}</option>`).join('')}</select></label>
@@ -447,6 +453,29 @@ T.prazo = () => {
     const sit = p.pago ? `<span class="tag ok">Recebido ${fmtD(p.pago.data)} · ${esc(p.pago.forma)}</span>` : d < 0 ? `<span class="tag ruim">Vencida há ${-d} dia${d < -1 ? 's' : ''}</span>` : d === 0 ? '<span class="tag ruim">Vence hoje: cobrar</span>' : `<span class="tag av">Vence em ${d} dia${d > 1 ? 's' : ''}</span>`;
     return `<tr><td><b>${esc(p.cliente)}</b><div class="aviso-ex">${esc(p.tel)}</div></td><td>${esc(v?.peca)}<div class="aviso-ex">${esc(v?.placa)}</div></td><td>${fmtD(p.venc)}</td><td>${sit}</td><td class="n">${R(p.valor)}</td>
     <td class="n">${p.pago ? '' : `<button class="btn" data-baixa="${p.id}">Dar baixa</button> `}<button class="btn s" data-nota="${p.venda}">Nota</button></td></tr>`; }).join('')}</tbody></table></div>`;
+};
+
+T.internet = () => {
+  const dias = +(sessionStorage.getItem('netDias') || 30), noPer = (d) => dias === 0 || diasEntre(d, HOJE) <= dias;
+  const vs = vendas.filter((v) => noPer(v.data)), vn = vs.filter(daInternet);
+  const gs = saidas.filter((x) => x.cat === CAT_NET && noPer(x.data));
+  const tv = vs.reduce((a, v) => a + v.valor, 0), tn = vn.reduce((a, v) => a + v.valor, 0), tg = gs.reduce((a, x) => a + x.valor, 0);
+  const porCanal = {}; vs.forEach((v) => { const k = v.canal || 'Não informado'; porCanal[k] = (porCanal[k] || 0) + v.valor; });
+  const semCanal = vs.filter((v) => !v.canal).length;
+  const ret = tg > 0 ? tn / tg : null;
+  return `<div class="topo"><div><h1>Internet: vendas x gastos</h1><div class="aviso-ex">Quanto entra pelo WhatsApp, Instagram, Facebook e marketplaces, e quanto se gasta com anúncios e ferramentas.</div></div>
+    <label style="min-width:170px">Período<select id="netDias">${[[7, 'Últimos 7 dias'], [30, 'Últimos 30 dias'], [90, 'Últimos 90 dias'], [0, 'Desde o começo']].map(([n, t]) => `<option value="${n}" ${n === dias ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+  <div class="grade"><div class="card kpi"><small>Vendido pela internet</small><b style="color:var(--ok)">${R(tn)}</b><div class="d">${vn.length} venda${vn.length === 1 ? '' : 's'} · ${tv ? Math.round(tn / tv * 100) : 0}% do total</div></div>
+  <div class="card kpi"><small>Gasto com internet e anúncios</small><b style="color:var(--ruim)">${R(tg)}</b><div class="d">${gs.length} lançamento${gs.length === 1 ? '' : 's'}</div></div>
+  <div class="card kpi"><small>Retorno</small><b>${ret === null ? '—' : R(ret)}</b><div class="d">${ret === null ? 'lance os gastos pra calcular' : 'vendido para cada R$ 1,00 gasto'}</div></div>
+  <div class="card kpi"><small>Sobra (vendas − gastos)</small><b>${R(tn - tg)}</b><div class="d">antes do custo das peças</div></div></div>
+  <div class="card"><h2 style="margin-bottom:8px">De onde vieram as vendas</h2>${Object.entries(porCanal).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<div class="cat"><span>${esc(c)}${CANAIS_NET.includes(c) ? ' 🌐' : ''}</span><div class="barra ${CANAIS_NET.includes(c) ? 'ok' : ''}"><i style="width:${tv ? v / tv * 100 : 0}%"></i></div><span class="n">${R(v)}</span></div>`).join('') || '<div class="aviso-ex">Nenhuma venda no período.</div>'}
+  ${semCanal ? `<div class="aviso-ex" style="margin-top:8px">${semCanal} venda${semCanal === 1 ? '' : 's'} antiga${semCanal === 1 ? '' : 's'} sem a origem marcada (lançadas antes desse controle).</div>` : ''}</div>
+  <div class="card scroll"><h2 style="margin-bottom:8px">Vendas pela internet</h2><table class="stack"><thead><tr><th>Data</th><th>Peça</th><th>Veio por</th><th>Cliente</th><th class="n">Valor</th></tr></thead><tbody>
+  ${vn.slice().reverse().map((v) => `<tr><td>${fmtD(v.data)}</td><td>${esc(v.peca)}</td><td>${esc(v.canal)}</td><td>${esc(v.cliente || '')}</td><td class="n">${R(v.valor)}</td></tr>`).join('') || '<tr><td colspan="5" class="vazio">Nenhuma ainda. Na Nova venda, marque "Como o cliente chegou?".</td></tr>'}</tbody></table></div>
+  <div class="card scroll"><div class="topo" style="margin:0 0 8px"><h2>Gastos com internet</h2><button class="btn" id="novoGastoNet">+ Lançar gasto</button></div><table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th class="n">Valor</th></tr></thead><tbody>
+  ${gs.slice().sort((a, b) => b.data - a.data).map((x) => `<tr><td>${fmtD(x.data)}</td><td>${esc(x.desc)}</td><td class="n">${R(x.valor)}</td></tr>`).join('') || '<tr><td colspan="3" class="vazio">Nenhum ainda. Ex.: turbinar post, plano do Claude, Canva.</td></tr>'}</tbody></table>
+  <div class="aviso-ex" style="margin-top:8px">Os gastos lançados aqui também saem do Caixa, na categoria "${CAT_NET}".</div></div>`;
 };
 
 T.caixa = () => {
@@ -905,12 +934,15 @@ function render() {
   m.querySelector('#voltar')?.addEventListener('click', () => { placaAberta = null; render(); });
   m.querySelector('#novoCarro')?.addEventListener('click', () => formSimples('Lançar carro', `<label>Placa<input name="placa" required placeholder="ABC-1D23" style="text-transform:uppercase"></label><label>Modelo<input name="modelo" required placeholder="Ex.: Fiat Palio 1.0"></label><label>Ano<input name="ano" inputmode="numeric" required></label><label>Origem<input name="origem" placeholder="Leilão, particular…"></label><label>Quanto pagou (R$)<input name="compra" inputmode="decimal" required></label><label>Despesas (R$)<input name="desp" inputmode="decimal" placeholder="guincho, documentos"></label>`,
     (d) => { carros.unshift({ placa: d.get('placa').toUpperCase(), modelo: d.get('modelo'), ano: d.get('ano'), origem: d.get('origem') || '—', compra: num(d.get('compra')), despesas: num(d.get('desp')), entrada: new Date(HOJE) }); saidas.push({ data: new Date(HOJE), desc: `Compra ${d.get('modelo')}`, cat: 'Compra de carros', valor: num(d.get('compra')) }); toast('Carro lançado'); }));
-  m.querySelector('#novaSaida')?.addEventListener('click', () => formSimples('Lançar saída', `<label>Descrição<input name="desc" required placeholder="Ex.: conta de luz"></label><label>Categoria<select name="cat">${['Insumos', 'Contas fixas', 'Funcionários', 'Combustível', 'Frete e guincho', 'Compra de carros', 'Outros'].map((c) => `<option>${c}</option>`).join('')}</select></label><label>Valor (R$)<input name="valor" inputmode="decimal" required></label>`,
+  m.querySelector('#netDias')?.addEventListener('change', (e) => { sessionStorage.setItem('netDias', e.target.value); render(); });
+  m.querySelector('#novoGastoNet')?.addEventListener('click', () => formSimples('Gasto com internet', `<label>Descrição<input name="desc" required placeholder="Ex.: turbinar Reel do Palio (3 dias)"></label><label>Data<input type="date" name="data" value="${iso(HOJE)}"></label><label>Valor (R$)<input name="valor" inputmode="decimal" required></label>`,
+    (d) => { const [y, mo, da] = (d.get('data') || iso(HOJE)).split('-').map(Number); saidas.push({ data: new Date(y, mo - 1, da), desc: d.get('desc'), cat: CAT_NET, valor: num(d.get('valor')) }); toast('Gasto lançado (também saiu do caixa)'); }));
+  m.querySelector('#novaSaida')?.addEventListener('click', () => formSimples('Lançar saída', `<label>Descrição<input name="desc" required placeholder="Ex.: conta de luz"></label><label>Categoria<select name="cat">${['Insumos', 'Contas fixas', 'Funcionários', 'Combustível', 'Frete e guincho', 'Compra de carros', CAT_NET, 'Outros'].map((c) => `<option>${c}</option>`).join('')}</select></label><label>Valor (R$)<input name="valor" inputmode="decimal" required></label>`,
     (d) => { saidas.push({ data: new Date(HOJE), desc: d.get('desc'), cat: d.get('cat'), valor: num(d.get('valor')) }); toast('Saída lançada'); }));
   m.querySelector('#novoVend')?.addEventListener('click', cadastroFunc);
   m.querySelectorAll('[data-ffunc]').forEach((b) => b.onclick = () => fichaFunc(+b.dataset.ffunc));
   m.querySelectorAll('[data-pagar]').forEach((b) => b.onclick = () => pagarFunc(+b.dataset.pagar));
-  m.querySelector('#novaConta')?.addEventListener('click', () => formSimples('Lançar conta a pagar', `<label>Descrição<input name="desc" required placeholder="Ex.: boleto do leilão"></label><label>Categoria<select name="cat">${['Contas fixas', 'Compra de carros', 'Insumos', 'Combustível', 'Frete e guincho', 'Impostos', 'Outros'].map((c) => `<option>${c}</option>`).join('')}</select></label><label>Valor (R$)<input name="valor" inputmode="decimal" required></label><label>Vencimento<input type="date" name="venc" required value="${iso(dia(7))}"></label>`,
+  m.querySelector('#novaConta')?.addEventListener('click', () => formSimples('Lançar conta a pagar', `<label>Descrição<input name="desc" required placeholder="Ex.: boleto do leilão"></label><label>Categoria<select name="cat">${['Contas fixas', 'Compra de carros', 'Insumos', 'Combustível', 'Frete e guincho', 'Impostos', CAT_NET, 'Outros'].map((c) => `<option>${c}</option>`).join('')}</select></label><label>Valor (R$)<input name="valor" inputmode="decimal" required></label><label>Vencimento<input type="date" name="venc" required value="${iso(dia(7))}"></label>`,
     (d) => { const [y, mo, da] = String(d.get('venc')).split('-').map(Number); contas.push({ id: novoId(), desc: d.get('desc'), cat: d.get('cat'), valor: num(d.get('valor')), venc: new Date(y, mo - 1, da), paga: null }); toast('Conta lançada'); }));
   m.querySelectorAll('[data-pconta]').forEach((b) => b.onclick = () => { const ct = contas.find((x) => x.id === +b.dataset.pconta);
     const c = modal(`<h2>Pagar: ${esc(ct.desc)}</h2><p>Valor: <b>${R(ct.valor)}</b></p><label>Como foi pago?<select id="fpc"><option>Pix</option><option>Boleto</option><option>Dinheiro</option><option>Débito</option><option>Transferência</option></select></label><div style="display:flex;gap:10px"><button class="btn p" id="okc">Confirmar pagamento</button><button class="btn s" data-fechar>Cancelar</button></div>`);
@@ -968,7 +1000,7 @@ function render() {
       confirmaLimite = false;
       fv.dataset.enviando = '1'; let numPed; try { numPed = await reservarPedido(); } catch (err) { delete fv.dataset.enviando; toast('Sem conexão: a venda não foi lançada. Tente de novo.'); return; } delete fv.dataset.enviando;
       const nomeCli = cli ? cli.nome : (d.get('avulso') || 'Consumidor');
-      vendas.push({ id, num: numPed, cod: achaPeca(d.get('cod'))?.cod || '', data: new Date(), peca: d.get('peca'), placa: d.get('placa'), vend: +d.get('vend'), cliente: nomeCli, cli: cli?.id, etq: d.get('etq'), valor: num(d.get('valor')), forma });
+      vendas.push({ id, num: numPed, cod: achaPeca(d.get('cod'))?.cod || '', data: new Date(), peca: d.get('peca'), placa: d.get('placa'), vend: +d.get('vend'), cliente: nomeCli, cli: cli?.id, etq: d.get('etq'), valor: num(d.get('valor')), forma, canal: d.get('canal') || 'Balcão' });
       if (forma === 'A prazo') { const [y, mo, da] = d.get('venc').split('-').map(Number); aPrazo.push({ id: novoId(), venda: id, cli: cli.id, cliente: cli.nome, tel: cli.tel, valor: num(d.get('valor')), venc: new Date(y, mo - 1, da), pago: null }); }
       const pv = achaPeca(d.get('cod')); if (pv && !pv.vendida) pv.vendida = new Date(HOJE);
       toast('Venda lançada'); notaVenda(id); f.value = 'Dinheiro'; fv.reset(); sc.options[0].disabled = false; sc.value = ''; cv.value = ''; ic.textContent = ''; ajusta(); menu(); };
