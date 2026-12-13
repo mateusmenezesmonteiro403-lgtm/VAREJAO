@@ -48,3 +48,17 @@
 - Valor **nunca no meio do texto**: em linhas separadas, sempre com centavos (R$ 380,00), assim:
   ❌ De: R$ 380,00 / ✅ Por: R$ 266,00 (30% OFF) / 💰 Você economiza: R$ 114,00
 - Sempre destacar a economia. Terminar com entrega pra todo o Brasil, garantia, "só até segunda (14/12)" e uma pergunta.
+
+### Horários mais ativos dos seguidores (Instagram, print do Mateus em 13/12, 1.339 seguidores)
+| Dia | 6h | 9h | 12h | 15h | 18h | 21h |
+|---|---|---|---|---|---|---|
+| Seg | 148 | 175 | 181 | 179 | **198** | 153 |
+| Ter | 146 | 172 | 182 | 177 | **198** | 155 |
+| Qua | 155 | 177 | 187 | 182 | **203** | 160 |
+| Qui | 233 | 260 | 273 | 262 | **283** | 244 |
+| Sex | 232 | 271 | 294 | 273 | **298** | 259 |
+| Sáb | 127 | 161 | 175 | 167 | **177** | 154 |
+| Dom | 106 | 165 | **176** | 169 | 174 | 153 |
+- 18h é o pico em todos os dias úteis; 12h vem logo atrás (~92%); 9h ainda é bom (~88%); 21h cai (~78%).
+- Quinta e sexta têm ~45% mais seguidores ativos que os outros dias: conteúdo mais forte vai nesses dias.
+- Domingo: 12h e 18h empatados.
