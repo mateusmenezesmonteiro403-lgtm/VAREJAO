@@ -41,7 +41,7 @@
     qua e sex = PEÇAS específicas (ex.: motores, caixas, portas, faróis), vídeo + carrossel.
   - Comparar o alcance da semana: se posts no mesmo dia estiverem roubando alcance um do outro, espaçar mais.
 - **Vídeos do Claudenir: meio-dia (12h)**. Só Reels; o dono reposta no Story.
-- **Zé Pistão: vídeo TODO DIA às 18h** (seg–sáb), no Reels e no Story. Sábado é o "feliz fim de semana".
+- **Zé Pistão: vídeo TODO DIA às 9h** (seg–sáb; antes era 18h, mudou com a grade de 13/12), no Reels e no Story. Sábado é o "feliz fim de semana".
 - **Essência do Zé Pistão (filho do dono, 10/12):** o Zé é DICA do dia a dia com o carro. O vídeo inteiro é gancho + dica útil (sinal de defeito, cuidado, cilada); a promoção ou a loja entram SÓ no final, em uma frase. Vídeo do Zé que é só propaganda foge da proposta.
 - Semana de campanha da promoção 30% (07–14/12, estendida por causa do feriado de 08/12): ver `campanhas/2026-12-promo30.md`.
 
