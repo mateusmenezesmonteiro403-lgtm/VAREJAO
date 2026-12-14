@@ -65,4 +65,10 @@
 - Domingo: 12h e 18h empatados.
 
 ## Não repetir material (pedido do Mateus, 14/12)
-- Não reaproveitar foto ou vídeo que já foi postado. Quando o dono disser que vai mandar a foto, ESPERAR a foto.
+- Não reaproveitar foto, vídeo, corte ou frame que já foi postado. Material antigo só quando o Mateus AVISAR que não deu para produzir.
+- Quando o dono disser que vai mandar a foto, ESPERAR a foto.
+
+## Peças de urgência (acabando, último dia, últimas horas)
+- Tem que ser DIFERENTE do Story padrão de bom dia/promoção: ninguém lê peça cheia.
+- Enxugar: 1 frase gigante (ex.: "ACABA HOJE ÀS 18H") + no máximo 1 apoio. Sem rodapé cheio, sem lista de informações.
+- Ênfase visual forte (contraste, tamanho, cor de alerta) para quem passa o dedo rápido entender em 1 segundo.
