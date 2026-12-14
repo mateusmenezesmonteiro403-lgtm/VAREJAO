@@ -40,7 +40,7 @@ Dom 13/12: postagem das caixas e motores CANCELADA (vídeos eram de produto; pas
 
 | Dia | 7h30 Story | 9h Reel Zé Pistão | 12h Carrossel (feed) | 18h Reel principal |
 |---|---|---|---|---|
-| Seg 14/12 | ÚLTIMO DIA 30%: travou às 7h30; FB Story ✅ 9h (1075817025519071), IG pendente | Zé: embreagem patinando? ✅ 9h (IG Reel 17918809446488879 + Story 18106013225386083 · FB Reel 1385141564691869_122114641521563365 + Story 4556148511362127) | "É HOJE! ÚLTIMO DIA" (Reel do Claudenir) ✔ agendado 12h (IG+FB, sem Story) | 18h: agradecimento pelo fim da promoção (imagem no feed, IG+FB) — produzir e aprovar |
+| Seg 14/12 | ÚLTIMO DIA 30%: travou às 7h30; FB Story ✅ 9h (1075817025519071), IG Story ✅ 9h15 (18112850129119137) | Zé: embreagem patinando? ✅ 9h (IG Reel 17918809446488879 + Story 18106013225386083 · FB Reel 1385141564691869_122114641521563365 + Story 4556148511362127) | "É HOJE! ÚLTIMO DIA" (Reel do Claudenir) ✔ agendado 12h (IG+FB, sem Story) | 18h: agradecimento pelo fim da promoção (imagem no feed, IG+FB) — produzir e aprovar |
 | Ter 15/12 | Agradecimento / bom dia | Zé: vai viajar no fim de ano? 5 coisas pra olhar | Peças do CARRO 1 | CARRO 1 "Chegou no pátio" (gravar seg) |
 | Qua 16/12 | Bom dia (auto) | Zé: motor esquentando na estrada | Caixas de marcha (fotos prontas, refazer capa sem promoção) | Vídeo das caixas de marcha (pronto, sem promoção) |
 | Qui 17/12 | Bom dia (auto) | Zé: farol fraco/queimado na viagem | Peças do CARRO 2 | CARRO 2 "Chegou no pátio" |
