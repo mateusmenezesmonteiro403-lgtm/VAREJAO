@@ -29,6 +29,12 @@ Pedido do dono: responder quem comenta perguntando de peça/preço e avisar a lo
 - @delair.monteiro.1 é a mãe do Claudenir (avó do Mateus): respondemos com carinho, como o Claudenir falando com a mãe
   (ex.: "OBRIGADO, MÃE! 💛 ..."). Na dúvida, perguntar ao Mateus antes.
 - @mateus_monteiroo (filho do dono): não responder.
+- @gabriel_mmonteiro20 (filho do dono, irmão do Mateus): não responder.
+
+## Como buscar (dados atualizados)
+- O get_data com o mesmo conjunto de campos vem de cache de horas. Use date_from = ontem e date_to = amanhã
+  e os campos comment_id, comment_text, comment_username, comment_timestamp, comment_parent_id, media_id,
+  comment_reply_count, comment_like_count. Confira se cache_age veio vazio ou pequeno.
 
 ## Nunca
 Postar, apagar posts/comentários, ocultar comentários, dar preço ou confirmar estoque.
