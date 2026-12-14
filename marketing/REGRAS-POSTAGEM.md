@@ -63,3 +63,6 @@
 - 18h é o pico em todos os dias úteis; 12h vem logo atrás (~92%); 9h ainda é bom (~88%); 21h cai (~78%).
 - Quinta e sexta têm ~45% mais seguidores ativos que os outros dias: conteúdo mais forte vai nesses dias.
 - Domingo: 12h e 18h empatados.
+
+## Não repetir material (pedido do Mateus, 14/12)
+- Não reaproveitar foto ou vídeo que já foi postado. Quando o dono disser que vai mandar a foto, ESPERAR a foto.
