@@ -72,3 +72,6 @@
 - Tem que ser DIFERENTE do Story padrão de bom dia/promoção: ninguém lê peça cheia.
 - Enxugar: 1 frase gigante (ex.: "ACABA HOJE ÀS 18H") + no máximo 1 apoio. Sem rodapé cheio, sem lista de informações.
 - Ênfase visual forte (contraste, tamanho, cor de alerta) para quem passa o dedo rápido entender em 1 segundo.
+
+## Chamada para o WhatsApp (pedido do Mateus, 14/12)
+- Em vídeo do Claudenir, a chamada principal é: "CHAMA NO WHATSAPP: O LINK TÁ AQUI NA BIO!" (falada devagar, apontando para cima).
