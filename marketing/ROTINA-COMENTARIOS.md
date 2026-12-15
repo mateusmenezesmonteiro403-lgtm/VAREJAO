@@ -38,3 +38,5 @@ Pedido do dono: responder quem comenta perguntando de peça/preço e avisar a lo
 
 ## Nunca
 Postar, apagar posts/comentários, ocultar comentários, dar preço ou confirmar estoque.
+
+- (15/12) Se a busca devolver cache antigo mesmo mudando as datas, troque o conjunto de campos (ex.: tirar comment_parent_id/reply_count/like_count e incluir media_caption): isso força dados novos.
