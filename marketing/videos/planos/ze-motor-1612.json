@@ -10,7 +10,7 @@
     {"ini": 3.9, "fim": 4.7, "texto": "2. DESLIGA", "destaque": true},
     {"ini": 4.7, "fim": 7.7, "texto": "3. ESPERA ESFRIAR", "destaque": true},
     {"ini": 7.85, "fim": 10.9, "texto": "⚠️ NUNCA ABRA O RADIADOR QUENTE!", "destaque": true, "tam": 80},
-    {"ini": 11.0, "fim": 14.0, "texto": "PEÇA TEM NO VAREJÃO!", "destaque": true, "tam": 80, "y": 60}
+    {"ini": 11.0, "fim": 14.0, "texto": "PEÇA? TEM NO VAREJÃO!", "destaque": true, "tam": 80, "y": 60}
   ],
   "chamada": {"ini": 11.0, "fim": 14.0},
   "sfx": [
