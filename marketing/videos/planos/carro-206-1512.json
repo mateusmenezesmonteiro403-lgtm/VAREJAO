@@ -86,12 +86,16 @@
  "eventos": {
   "IMG_4126": [
    {
-    "tipo": "frente",
+    "tipo": "atras",
     "ini": 0.2,
-    "fim": 2.3,
+    "fim": 2.4,
     "txt": "206",
-    "topo": "CHEGOU NO PÁTIO",
-    "rodape": "PEUGEOT",
+    "topo": "CHEGOU NO PÁTIO · PEUGEOT",
+    "pal": [
+     "esse",
+     "chegou",
+     "longe"
+    ],
     "som": "boom"
    },
    {
@@ -279,7 +283,7 @@
  },
  "cartao_linhas": [
   "PEUGEOT 206",
-  "PEÇAS COM 90 DIAS DE GARANTIA"
+  "90 DIAS DE GARANTIA"
  ],
  "cartao_rodape": "LINK DO WHATSAPP NA BIO"
 }
