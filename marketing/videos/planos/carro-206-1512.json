@@ -5,37 +5,37 @@
   {
    "id": "IMG_4126",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4126.mov",
-   "ini": 0.2,
+   "ini": 1.1,
    "fim": 4.45
   },
   {
    "id": "IMG_4127",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4127.mov",
-   "ini": 0.9,
+   "ini": 1.6,
    "fim": 3.75
   },
   {
    "id": "IMG_4135",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4135.mov",
-   "ini": 0.0,
-   "fim": 8.4
+   "ini": 1.1,
+   "fim": 8.1
   },
   {
    "id": "IMG_4141",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4141.mov",
-   "ini": 0.0,
+   "ini": 1.1,
    "fim": 4.2
   },
   {
    "id": "IMG_4144",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4144.mov",
-   "ini": 0.45,
+   "ini": 1.1,
    "fim": 6.6
   },
   {
    "id": "IMG_4146",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4146.mov",
-   "ini": 0.6,
+   "ini": 1.0,
    "fim": 3.0
   }
  ],
@@ -87,7 +87,7 @@
   "IMG_4126": [
    {
     "tipo": "atras",
-    "ini": 0.2,
+    "ini": 1.1,
     "fim": 2.4,
     "txt": "206",
     "topo": "CHEGOU NO PÁTIO",
@@ -117,7 +117,7 @@
   "IMG_4127": [
    {
     "tipo": "atras",
-    "ini": 0.9,
+    "ini": 1.6,
     "fim": 2.75,
     "txt": "PEUGEOT",
     "topo": "QUEM TEM",
@@ -140,7 +140,7 @@
   "IMG_4135": [
    {
     "tipo": "objeto",
-    "ini": 0.0,
+    "ini": 1.1,
     "fim": 1.8,
     "objs": [
      "motor"
@@ -192,7 +192,7 @@
    {
     "tipo": "atras",
     "ini": 7.28,
-    "fim": 8.4,
+    "fim": 8.1,
     "txt": "PORTAS",
     "pal": [
      "portas."
@@ -215,7 +215,7 @@
   "IMG_4144": [
    {
     "tipo": "atras",
-    "ini": 0.5,
+    "ini": 1.1,
     "fim": 3.85,
     "txt": "206",
     "topo": "PEÇA DE PEUGEOT",
@@ -244,7 +244,7 @@
   "IMG_4146": [
    {
     "tipo": "objeto",
-    "ini": 0.9,
+    "ini": 1.0,
     "fim": 3.0,
     "objs": [
      "caixa"
