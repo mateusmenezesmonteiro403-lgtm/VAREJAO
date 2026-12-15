@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../../design-kit/marca.css"><style>:root{--w:1080px;--h:1920px}.c{position:absolute;left:0;right:0;text-align:center}</style><style>
+#g{position:absolute;left:90px;top:520px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#2b2b2b 0%,#141414 60%,#050505 100%);box-shadow:0 0 0 18px #222,0 0 0 26px #FCD106,0 40px 80px rgba(0,0,0,.8),inset 0 0 60px #000}
+.tk{position:absolute;left:449px;top:30px;width:2px;height:40px;background:#888;transform-origin:1px 420px}
+.tk.g{width:8px;left:446px;height:70px;background:#fff;transform-origin:4px 420px}
+.tk.r{background:#e23}
+.nm{position:absolute;width:140px;margin-left:-70px;margin-top:-30px;text-align:center;font-family:Anton;font-size:52px;color:#fff}
+#ag{position:absolute;left:446px;top:110px;width:8px;height:345px;background:linear-gradient(#ff3b3b,#c00);border-radius:6px;transform-origin:4px 340px;box-shadow:0 0 25px #f33}
+#cp{position:absolute;left:390px;top:390px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#666,#111);box-shadow:0 6px 16px #000}
+#od{position:absolute;left:279px;top:300px;display:flex;gap:6px}
+#od div{width:52px;height:78px;background:#000;color:#fff;font-family:Inter;font-weight:800;font-size:66px;display:flex;align-items:center;justify-content:center;border-radius:6px;box-shadow:inset 0 0 12px #333}
+#od div.y{background:#FCD106;color:#111}
+#un{position:absolute;left:0;right:0;top:258px;text-align:center;font-family:Inter;font-weight:800;color:#aaa;font-size:30px;letter-spacing:4px}
+</style></head><body><div class="peca grao" style="background:radial-gradient(ellipse at 50% 45%,#3a3a3a 0%,#111 55%,#000 100%)">
+<div class="c" style="top:250px"><div class="anton" style="font-size:120px;color:#FCD106;line-height:1">PISAMOS FUNDO!</div><div style="font-family:Inter;font-weight:800;font-size:40px;color:#fff;margin-top:14px">E O PONTEIRO CHEGOU EM...</div></div>
+<div id="g"><div id="un">SEGUIDORES</div><div id="od"><div>0</div><div>0</div><div class="y">1</div><div class="y">5</div><div class="y">0</div><div class="y">0</div></div><div id="ag"></div><div id="cp"></div></div>
+<div class="c" style="top:1480px"><div class="t3d" data-t="1.500" style="font-size:230px;line-height:1">1.500</div><div style="display:inline-block;margin-top:14px;background:#FCD106;color:#111;font-family:Anton;font-size:64px;padding:8px 34px">OBRIGADO, FAMÍLIA VAREJÃO!</div></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:28px" class="xadrez"></div>
+<script>
+const g=document.getElementById('g');const a0=-135,a1=135,max=1500;
+for(let v=0;v<=max;v+=50){const t=document.createElement('div');const big=v%250==0;t.className='tk'+(big?' g':'')+(v>=1250?' r':'');t.style.transform='rotate('+(a0+(a1-a0)*v/max)+'deg)';g.appendChild(t);
+if(big){const n=document.createElement('div');n.className='nm';const ang=(a0+(a1-a0)*v/max-90)*Math.PI/180;n.style.left=(450+300*Math.cos(ang))+'px';n.style.top=(450+300*Math.sin(ang))+'px';n.textContent=v;if(v>=1250)n.style.color='#ff4040';if(v==1500){n.style.color='#FCD106';n.style.fontSize='64px'};g.appendChild(n)}}
+document.getElementById('ag').style.transform='rotate(135deg)';
+</script></div></body></html>
