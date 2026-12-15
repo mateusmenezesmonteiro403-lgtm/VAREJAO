@@ -80,3 +80,10 @@
 - Sempre: AV. CASTELO BRANCO - DE LOURDES, UNAÍ-MG (EM FRENTE AO VIADUTO) + link "Como chegar" (Google Maps).
 - O endereço da nota fiscal (Frei Jorge, 50) é só fiscal: o Google não acha. Não usar em post.
 - Pendente: trocar o endereço da Página do Facebook para Castelo Branco (o dono faz pelo app).
+
+## Postagem automática no horário (decidido pelo Mateus em 15/12)
+- Peça já aprovada (vídeo, carrossel, story) + horário já combinado no cronograma = **postar sozinho no horário exato**,
+  sem pedir de novo. Avisar depois, com os IDs.
+- Ao receber a aprovação de uma peça, agendar um lembrete para o horário combinado (send_later) para não perder a hora.
+- Continua precisando de aprovação: peça nova ou alterada depois da aprovação, mudança de horário, e qualquer coisa
+  fora do cronograma.
