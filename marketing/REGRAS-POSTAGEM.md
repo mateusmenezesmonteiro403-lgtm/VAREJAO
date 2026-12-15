@@ -75,3 +75,8 @@
 
 ## Chamada para o WhatsApp (pedido do Mateus, 14/12)
 - Em vídeo do Claudenir, a chamada principal é: "CHAMA NO WHATSAPP: O LINK TÁ AQUI NA BIO!" (falada devagar, apontando para cima).
+
+## Endereço oficial para cliente (definido pelo Mateus, 15/12)
+- Sempre: AV. CASTELO BRANCO - DE LOURDES, UNAÍ-MG (EM FRENTE AO VIADUTO) + link "Como chegar" (Google Maps).
+- O endereço da nota fiscal (Frei Jorge, 50) é só fiscal: o Google não acha. Não usar em post.
+- Pendente: trocar o endereço da Página do Facebook para Castelo Branco (o dono faz pelo app).
