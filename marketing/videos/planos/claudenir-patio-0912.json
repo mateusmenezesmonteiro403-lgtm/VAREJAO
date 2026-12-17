@@ -1,0 +1,205 @@
+{
+ "_obs": "Claudenir no pátio (gravado 09/12): 30% estendida até segunda. Fala 4 do roteiro não gravada: vai no cartão final. Renderizador render_institucional_v3.py.",
+ "saida": "claudenir-patio-0912.mp4",
+ "clipes": [
+  {
+   "id": "IMG_3966",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive3/IMG_3966.mov",
+   "ini": 0.9,
+   "fim": 6.1
+  },
+  {
+   "id": "IMG_3967",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive3/IMG_3967.mov",
+   "ini": 1.35,
+   "fim": 10.4
+  },
+  {
+   "id": "IMG_3969",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/drive3/IMG_3969.mov",
+   "ini": 0.7,
+   "fim": 7.95
+  }
+ ],
+ "enq": {
+  "IMG_3966": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  },
+  "IMG_3967": {
+   "z": [
+    1.15,
+    1.25
+   ],
+   "topo": 0.22
+  },
+  "IMG_3969": {
+   "z": [
+    1.2,
+    1.3
+   ],
+   "topo": 0.22
+  }
+ },
+ "eventos": {
+  "IMG_3966": [
+   {
+    "tipo": "frente",
+    "ini": 1.0,
+    "fim": 2.65,
+    "txt": "30%",
+    "topo": "DESCONTO DE",
+    "som": "carimbo",
+    "carimbo": true,
+    "cor": "vermelho"
+   },
+   {
+    "tipo": "atras",
+    "ini": 3.65,
+    "fim": 6.1,
+    "txt": "SEGUNDA",
+    "topo": "ESTENDIDA ATÉ",
+    "pal": [
+     "promoção",
+     "estendida",
+     "até",
+     "segunda",
+     "segunda."
+    ],
+    "som": "boom"
+   }
+  ],
+  "IMG_3967": [
+   {
+    "tipo": "objeto",
+    "ini": 1.45,
+    "fim": 2.95,
+    "objs": [
+     "farol",
+     "lanterna"
+    ],
+    "rotulo": "FARÓIS E LANTERNAS",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 3.25,
+    "fim": 4.75,
+    "objs": [
+     "retrovisor"
+    ],
+    "rotulo": "PORTAS, LATARIAS E ACESSÓRIOS",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "frente",
+    "ini": 5.85,
+    "fim": 7.1,
+    "txt": "30%",
+    "topo": "TUDO COM",
+    "rodape": "DE DESCONTO",
+    "som": "carimbo",
+    "carimbo": true,
+    "cor": "vermelho"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 8.0,
+    "fim": 9.1,
+    "objs": [
+     "motor",
+     "cambio"
+    ],
+    "rotulo": "CÂMBIOS E MOTORES",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "frente",
+    "ini": 9.5,
+    "fim": 10.4,
+    "txt": "15%",
+    "topo": "COM",
+    "rodape": "DE DESCONTO",
+    "som": "carimbo",
+    "carimbo": true,
+    "cor": "vermelho"
+   }
+  ],
+  "IMG_3969": [
+   {
+    "tipo": "atras",
+    "ini": 0.8,
+    "fim": 2.3,
+    "txt": "FÁCIL",
+    "topo": "PRA GANHAR É",
+    "pal": [
+     "para",
+     "ganhar",
+     "é",
+     "fácil,"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "celular",
+    "ini": 2.35,
+    "fim": 4.65,
+    "troca": 3.2,
+    "topo": "SIGA O PERFIL",
+    "baixo": "TIRA O PRINT",
+    "baixo_ini": 3.9,
+    "som": "pop"
+   },
+   {
+    "tipo": "frente",
+    "ini": 5.45,
+    "fim": 6.7,
+    "txt": "PRINT",
+    "topo": "MANDA O",
+    "rodape": "NO WHATSAPP",
+    "som": "clique"
+   },
+   {
+    "tipo": "atras",
+    "ini": 6.8,
+    "fim": 7.95,
+    "txt": "BALCÃO",
+    "topo": "OU MOSTRA NO",
+    "pal": [
+     "ou",
+     "mostra",
+     "no",
+     "balcão."
+    ],
+    "som": "boom"
+   }
+  ]
+ },
+ "destaque": [
+  "VAREJÃO",
+  "DESCONTO",
+  "SEGUNDA",
+  "FÁCIL",
+  "PERFIL",
+  "PRINT",
+  "WHATSAPP",
+  "BALCÃO",
+  "30%",
+  "15%"
+ ],
+ "troca_texto": {
+  "30": "30%",
+  "15": "15%",
+  "%": "",
+  "15%.": "15%",
+  "FAROES,": "FARÓIS,"
+ },
+ "cartao_linhas": [
+  "30% EM TODA A LOJA",
+  "MOTOR E CÂMBIO 15%"
+ ],
+ "cartao_rodape": "VENDEU, ACABOU! ATÉ SEGUNDA (14/12)"
+}

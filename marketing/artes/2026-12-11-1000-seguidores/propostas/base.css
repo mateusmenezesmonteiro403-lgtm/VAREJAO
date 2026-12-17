@@ -1,0 +1,4 @@
+@import url("../../../design-kit/marca.css");
+:root{--w:1080px;--h:1920px}
+.c{position:absolute;left:0;right:0;text-align:center}
+.confete{position:absolute;width:26px;height:12px;border-radius:2px}

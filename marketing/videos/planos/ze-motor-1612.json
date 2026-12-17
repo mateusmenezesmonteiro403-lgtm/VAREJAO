@@ -1,0 +1,27 @@
+{
+  "fonte": "marketing/videos/fontes/ze-motor-1612-canva.mp4",
+  "saida": "marketing/videos/prontos/ze-motor-1612.mp4",
+  "manter": [{"a": 0, "b": 14.0}],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.0, "fim": 2.5, "texto": "MOTOR ESQUENTOU NA ESTRADA?", "destaque": true, "tam": 90, "y": 1010},
+    {"ini": 2.8, "fim": 3.9, "texto": "1. ENCOSTA", "destaque": true},
+    {"ini": 3.9, "fim": 4.7, "texto": "2. DESLIGA", "destaque": true},
+    {"ini": 4.7, "fim": 7.7, "texto": "3. ESPERA ESFRIAR", "destaque": true},
+    {"ini": 7.85, "fim": 10.9, "texto": "⚠️ NUNCA ABRA O RADIADOR QUENTE!", "destaque": true, "tam": 80},
+    {"ini": 11.0, "fim": 14.0, "texto": "PEÇA? TEM NO VAREJÃO!", "destaque": true, "tam": 80, "y": 60}
+  ],
+  "chamada": {"ini": 11.0, "fim": 14.0},
+  "sfx": [
+    {"t": 0.0, "som": "impacto", "vol": 0.45},
+    {"t": 2.8, "som": "pop", "vol": 0.3},
+    {"t": 3.9, "som": "pop", "vol": 0.3},
+    {"t": 4.7, "som": "pop", "vol": 0.3},
+    {"t": 7.85, "som": "tique", "vol": 0.3},
+    {"t": 11.0, "som": "whoosh", "vol": 0.3},
+    {"t": 12.6, "som": "brilho", "vol": 0.35},
+    {"t": 13.95, "som": "whoosh", "vol": 0.45},
+    {"t": 14.15, "som": "impacto", "vol": 0.4}
+  ]
+}
