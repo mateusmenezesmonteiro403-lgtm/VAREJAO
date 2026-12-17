@@ -1,0 +1,27 @@
+{
+  "fonte": "marketing/videos/fontes/ze-farol-1712-canva.mp4",
+  "saida": "marketing/videos/prontos/ze-farol-1712.mp4",
+  "manter": [{"a": 0, "b": 14.0}],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.0, "fim": 3.2, "texto": "FAROL FRACO NA ESTRADA?", "destaque": true, "tam": 90, "y": 1010},
+    {"ini": 3.3, "fim": 4.8, "texto": "ANTES DE VIAJAR:", "destaque": true},
+    {"ini": 4.8, "fim": 6.1, "texto": "1. LIMPA A LENTE", "destaque": true},
+    {"ini": 6.1, "fim": 7.8, "texto": "2. CONFERE AS LÂMPADAS", "destaque": true},
+    {"ini": 7.9, "fim": 10.4, "texto": "⚠️ FAROL FRACO É PERIGO!", "destaque": true, "tam": 80},
+    {"ini": 10.5, "fim": 14.0, "texto": "PEÇA? TEM NO VAREJÃO!", "destaque": true, "tam": 80, "y": 60}
+  ],
+  "chamada": {"ini": 10.5, "fim": 14.0},
+  "sfx": [
+    {"t": 0.0, "som": "impacto", "vol": 0.45},
+    {"t": 3.3, "som": "pop", "vol": 0.3},
+    {"t": 4.8, "som": "pop", "vol": 0.3},
+    {"t": 6.1, "som": "pop", "vol": 0.3},
+    {"t": 7.9, "som": "tique", "vol": 0.3},
+    {"t": 10.5, "som": "whoosh", "vol": 0.3},
+    {"t": 12.6, "som": "brilho", "vol": 0.35},
+    {"t": 13.95, "som": "whoosh", "vol": 0.45},
+    {"t": 14.15, "som": "impacto", "vol": 0.4}
+  ]
+}
