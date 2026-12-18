@@ -40,3 +40,7 @@ Pedido do dono: responder quem comenta perguntando de peça/preço e avisar a lo
 Postar, apagar posts/comentários, ocultar comentários, dar preço ou confirmar estoque.
 
 - (15/12) Se a busca devolver cache antigo mesmo mudando as datas, troque o conjunto de campos (ex.: tirar comment_parent_id/reply_count/like_count e incluir media_caption): isso força dados novos.
+- (18/12) ERRO A EVITAR: o filtro de datas do get_data vale para a DATA DO POST, não do comentário. Com date_from
+  recente, comentários novos em posts antigos somem (perdemos 5 comentários de 15/12 a 17/12 em Reels de 10 a 12/12).
+  Sempre use date_from = 29 dias atrás e date_to = amanhã (o teste grátis só libera 30 dias) e compare com
+  marketing/relatorios/comentarios-respondidos.txt.
