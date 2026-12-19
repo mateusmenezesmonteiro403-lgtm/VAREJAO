@@ -45,7 +45,7 @@ Dom 13/12: postagem das caixas e motores CANCELADA (vídeos eram de produto; pas
 | Qua 16/12 | Bom dia ✅ postado (IG 17954255334356683, FB 1435486315084895) | Zé: motor esquentando na estrada ✅ POSTADO 9h: IG Reel 18109713698457991, IG Story 18404528260165071, FB Reel 1385141564691869_122115631509563365, FB Story 1206956111987905 | 12h: carrossel Peugeot 206 não saiu (fotos não chegaram) | 18h: vídeo dos motores Monza/Corsa ✅ POSTADO 18h (IG Reel 18122560406095367 · FB Reel 1385141564691869_122115932865563365) · vídeo novo das caixas passa para sex 18/12 |
 | Qui 17/12 | Bom dia ✅ (IG 17880702234696888 · FB 3323998901129418) | Zé: farol fraco na estrada ✅ 9h (IG Reel 18438804772147234 + Story 17959795953038147 · FB Reel 1385141564691869_122116228857563365 + Story 1463097529227291) | 12h: carrossel NOVO das caixas (fotos limpas, uma por carro, com nome/ano/câmbio) | 18h: a definir (CARRO 2 "Chegou no pátio" ou motores) |
 | Sex 18/12 | Bom dia ✅ (auto) | Zé pneu/estepe: não saiu (família viajando, sexta mais parada) | Carrossel motores: não saiu | Vídeo novo das caixas: não saiu, fica para quando o Claudenir gravar · comentários checados de hora em hora, nada novo |
-| Sáb 19/12 | SABADOU (auto) | Zé: feliz fim de semana + pergunta | — | Vídeo de fim de semana do Claudenir (12h) |
+| Sáb 19/12 | Bom dia ✅ (IG 18121318670110834 · FB 2321774445270887) | Zé: feliz fim de semana + pergunta | — | Vídeo de fim de semana do Claudenir (12h) |
 
 Material que a loja precisa mandar: seg = vídeo do CARRO 1 + fotos das peças; qua = vídeo do CARRO 2 + fotos;
 qui = mais 2 ou 3 fotos de motores; sex/sáb cedo = vídeo de fim de semana. Peças do Palio: carrossel quando vierem fotos.
