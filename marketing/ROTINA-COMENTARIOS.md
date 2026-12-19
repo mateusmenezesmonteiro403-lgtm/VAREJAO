@@ -44,3 +44,6 @@ Postar, apagar posts/comentários, ocultar comentários, dar preço ou confirmar
   recente, comentários novos em posts antigos somem (perdemos 5 comentários de 15/12 a 17/12 em Reels de 10 a 12/12).
   Sempre use date_from = 29 dias atrás e date_to = amanhã (o teste grátis só libera 30 dias) e compare com
   marketing/relatorios/comentarios-respondidos.txt.
+- (19/12) LIMITE: no plano grátis da Windsor só aparecem posts dos últimos 30 dias, e comentários do Facebook
+  não vêm na leitura. Comentário em post antigo ou no Facebook: o filho do dono avisa (nome + pedido) e a gente
+  devolve a resposta pronta para ele colar no app.
