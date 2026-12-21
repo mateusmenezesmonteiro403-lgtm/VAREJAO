@@ -46,7 +46,15 @@ Dom 13/12: postagem das caixas e motores CANCELADA (vídeos eram de produto; pas
 | Qui 17/12 | Bom dia ✅ (IG 17880702234696888 · FB 3323998901129418) | Zé: farol fraco na estrada ✅ 9h (IG Reel 18438804772147234 + Story 17959795953038147 · FB Reel 1385141564691869_122116228857563365 + Story 1463097529227291) | 12h: carrossel NOVO das caixas (fotos limpas, uma por carro, com nome/ano/câmbio) | 18h: a definir (CARRO 2 "Chegou no pátio" ou motores) |
 | Sex 18/12 | Bom dia ✅ (auto) | Zé pneu/estepe: não saiu (família viajando, sexta mais parada) | Carrossel motores: não saiu | Vídeo novo das caixas: não saiu, fica para quando o Claudenir gravar · comentários checados de hora em hora, nada novo |
 | Sáb 19/12 | Bom dia ✅ (IG 18121318670110834 · FB 2321774445270887) | Zé: feliz fim de semana + pergunta | — | Vídeo de fim de semana do Claudenir (12h) |
-| Seg 21/12 | Bom dia (auto) | — | Carrossel do Corsa (12h, fotos até 10h) | Reel "Chegou um Corsa" do Claudenir (18h, vídeo até 15h) · roteiro: videos/roteiros/corsa-2112.pdf |
+## Semana 21/12 a 26/12/2026 — semana de Natal (proposta, aguardando OK do dono)
+| Dia | Story 7h30 | Zé 9h | 12h | 18h |
+|---|---|---|---|---|
+| Seg 21/12 | Bom dia (auto) | Zé: barulho ao frear (a produzir, precisa de OK) | Carrossel do Corsa (fotos até 10h) | Reel "Chegou um Corsa" do Claudenir (vídeo até 15h) · roteiro: videos/roteiros/corsa-2112.pdf |
+| Ter 22/12 | Bom dia (auto) | Zé: carro puxando pro lado | — | Reel do Claudenir: peça do Corsa em destaque (motor ou câmbio) |
+| Qua 23/12 | Bom dia (auto) | Zé: luz da bateria acesa | Carrossel de peças (motores ou caixas) | Reel de peças (o que tiver gravado) |
+| Qui 24/12 | Story horário de Natal | Zé: Feliz Natal + pergunta | — | — (véspera de Natal) |
+| Sex 25/12 | Story "Feliz Natal, loja fechada" | — | — | — |
+| Sáb 26/12 | Bom dia (auto) | Zé: feliz fim de semana + pergunta | — | — |
 
 Material que a loja precisa mandar: seg = vídeo do CARRO 1 + fotos das peças; qua = vídeo do CARRO 2 + fotos;
 qui = mais 2 ou 3 fotos de motores; sex/sáb cedo = vídeo de fim de semana. Peças do Palio: carrossel quando vierem fotos.
