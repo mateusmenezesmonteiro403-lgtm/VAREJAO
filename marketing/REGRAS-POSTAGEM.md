@@ -87,3 +87,19 @@
 - Ao receber a aprovação de uma peça, agendar um lembrete para o horário combinado (send_later) para não perder a hora.
 - Continua precisando de aprovação: peça nova ou alterada depois da aprovação, mudança de horário, e qualquer coisa
   fora do cronograma.
+
+## Modelo fixo de legenda (pedido do Mateus, 21/12)
+Blocos curtos, uma ideia por linha, com linha em branco entre os blocos. Nunca textão corrido.
+Toda legenda de post/Reel leva, sempre, nesta ordem:
+1. Gancho (1 linha, com emoji).
+2. Destaque principal (ex.: ✅ MOTOR TESTADO E FUNCIONANDO).
+3. Lista de peças (curta).
+4. Pergunta para comentar (💬 ...).
+5. Bloco do WhatsApp em destaque:
+   📲 CHAMA NO WHATSAPP:
+   👉 (38) 99956-9604 👈
+   (O LINK TÁ NA BIO!)        ← só no Instagram; no Facebook sai esta linha
+6. 📦 ENVIAMOS PARA TODO O BRASIL! · 🛡️ GARANTIA DE 90 DIAS! · 🧾 TUDO COM NOTA FISCAL (uma por linha).
+7. 📍 Endereço oficial.
+8. Hashtags em minúsculas.
+Ao pedir aprovação, mostrar a legenda INTEIRA ao dono, nunca resumida.
