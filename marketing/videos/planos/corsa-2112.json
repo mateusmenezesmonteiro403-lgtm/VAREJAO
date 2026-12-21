@@ -1,0 +1,323 @@
+{
+ "_obs": "Chegou no pátio: Corsa 2010 1.0 (gravado 21/12 pelo Claudenir, roteiro corsa-2112).",
+ "saida": "corsa-2112.mp4",
+ "clipes": [
+  {
+   "id": "C1",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v4/corsa-2112/0684.mov",
+   "ini": 0.0,
+   "fim": 3.62
+  },
+  {
+   "id": "C2",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v4/corsa-2112/0684.mov",
+   "ini": 3.62,
+   "fim": 9.32
+  },
+  {
+   "id": "C3",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v4/corsa-2112/0684.mov",
+   "ini": 9.32,
+   "fim": 11.3
+  },
+  {
+   "id": "C4",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v4/corsa-2112/0684.mov",
+   "ini": 11.5,
+   "fim": 13.75
+  },
+  {
+   "id": "C5",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v4/corsa-2112/0684.mov",
+   "ini": 14.0,
+   "fim": 17.1
+  },
+  {
+   "id": "C6",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v4/corsa-2112/0684.mov",
+   "ini": 21.9,
+   "fim": 26.25
+  },
+  {
+   "id": "C7",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v4/corsa-2112/0688.mov",
+   "ini": 1.75,
+   "fim": 9.98
+  }
+ ],
+ "enq": {
+  "C1": {
+   "z": [
+    1.12,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "C2": {
+   "z": [
+    1.05,
+    1.12
+   ],
+   "topo": 0.22,
+   "apoio": true
+  },
+  "C3": {
+   "z": [
+    1.05,
+    1.12
+   ],
+   "topo": 0.22,
+   "apoio": true
+  },
+  "C4": {
+   "z": [
+    1.12,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "C5": {
+   "z": [
+    1.12,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "C6": {
+   "z": [
+    1.05,
+    1.12
+   ],
+   "topo": 0.22,
+   "apoio": true
+  },
+  "C7": {
+   "z": [
+    1.12,
+    1.2
+   ],
+   "topo": 0.22
+  }
+ },
+ "eventos": {
+  "C1": [
+   {
+    "tipo": "atras",
+    "ini": 0.0,
+    "fim": 1.95,
+    "txt": "INTEIRO",
+    "topo": "CHEGOU",
+    "pal": [
+     "esse",
+     "daqui",
+     "chegou",
+     "inteiro,"
+    ],
+    "som": "boom"
+   },
+   {
+    "tipo": "frente",
+    "ini": 2.2,
+    "fim": 3.62,
+    "txt": "ASSIM",
+    "topo": "NÃO VAI SAIR",
+    "som": "carimbo"
+   }
+  ],
+  "C2": [
+   {
+    "tipo": "objeto",
+    "ini": 3.66,
+    "fim": 8.3,
+    "objs": [
+     "motor"
+    ],
+    "rotulo": "MOTOR 1.0 TESTADO",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 8.4,
+    "fim": 9.32,
+    "objs": [
+     "cambio"
+    ],
+    "rotulo": "CAIXA DE MARCHA",
+    "som": "whoosh"
+   }
+  ],
+  "C3": [
+   {
+    "tipo": "objeto",
+    "ini": 9.36,
+    "fim": 11.3,
+    "objs": [
+     "escudo"
+    ],
+    "rotulo": "90 DIAS DE GARANTIA",
+    "som": "carimbo"
+   }
+  ],
+  "C4": [
+   {
+    "tipo": "objeto",
+    "ini": 11.55,
+    "fim": 12.3,
+    "objs": [
+     "farol"
+    ],
+    "rotulo": "FAROL",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 12.32,
+    "fim": 13.0,
+    "objs": [
+     "lanterna"
+    ],
+    "rotulo": "LANTERNA",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "atras",
+    "ini": 13.0,
+    "fim": 13.75,
+    "txt": "CAPÔ",
+    "pal": [
+     "capu,"
+    ],
+    "som": "whoosh"
+   }
+  ],
+  "C5": [
+   {
+    "tipo": "atras",
+    "ini": 14.05,
+    "fim": 16.3,
+    "txt": "PORTA",
+    "pal": [
+     "porta,"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "atras",
+    "ini": 16.35,
+    "fim": 17.1,
+    "txt": "PARA-LAMA",
+    "pal": [
+     "para-lama"
+    ],
+    "som": "swoosh_reverso",
+    "lado": -1
+   }
+  ],
+  "C6": [
+   {
+    "tipo": "frente",
+    "ini": 21.9,
+    "fim": 22.65,
+    "txt": "INTERIOR",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "frente",
+    "ini": 22.68,
+    "fim": 24.15,
+    "txt": "BANCOS",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "frente",
+    "ini": 24.18,
+    "fim": 26.25,
+    "txt": "PAINEL",
+    "som": "whoosh"
+   }
+  ],
+  "C7": [
+   {
+    "tipo": "atras",
+    "ini": 1.8,
+    "fim": 3.3,
+    "txt": "CORSA",
+    "topo": "PEÇA DE",
+    "pal": [
+     "preciso",
+     "de",
+     "peça"
+    ],
+    "som": "boom"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 3.4,
+    "fim": 5.7,
+    "objs": [
+     "whatsapp"
+    ],
+    "rotulo": "LINK DO WHATSAPP NA BIO",
+    "som": "pop"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 5.85,
+    "fim": 7.6,
+    "objs": [
+     "caixa"
+    ],
+    "rotulo": "ENVIAMOS PARA TODO O BRASIL",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 7.65,
+    "fim": 9.98,
+    "objs": [
+     "escudo"
+    ],
+    "rotulo": "NOTA FISCAL E 90 DIAS DE GARANTIA",
+    "som": "carimbo"
+   }
+  ]
+ },
+ "destaque": [
+  "VAREJÃO",
+  "CORSA",
+  "INTEIRO",
+  "ASSIM",
+  "MOTOR",
+  "1.0",
+  "CAIXA",
+  "MARCHA",
+  "GARANTIA",
+  "FAROL",
+  "LANTERNA",
+  "CAPÔ",
+  "PORTA",
+  "PARA-LAMA",
+  "BANCO",
+  "PAINEL",
+  "WHATSAPP",
+  "BIO",
+  "BRASIL",
+  "NOTA",
+  "FISCAL",
+  "3",
+  "TRÊS",
+  "MESES"
+ ],
+ "troca_texto": {
+  "PRECISO": "PRECISA",
+  "ESTÁ": "TÁ",
+  "CAPU": "CAPÔ",
+  "GARANTIDO": "GARANTIA",
+  "MANDAMOS": "ENVIAMOS"
+ },
+ "cartao_linhas": [
+  "CORSA 2010 · 1.0",
+  "90 DIAS DE GARANTIA"
+ ],
+ "cartao_rodape": "LINK DO WHATSAPP NA BIO"
+}
