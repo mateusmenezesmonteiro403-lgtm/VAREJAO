@@ -49,7 +49,7 @@ Dom 13/12: postagem das caixas e motores CANCELADA (vídeos eram de produto; pas
 ## Semana 21/12 a 26/12/2026 — semana de Natal (proposta, aguardando OK do dono)
 | Dia | Story 7h30 | Zé 9h | 12h | 18h |
 |---|---|---|---|---|
-| Seg 21/12 | Bom dia ✅ (IG 18422686333094032 · FB 1478227360521712) | Zé: freio chiando ✅ 9h (IG Reel 18025755644731023 + Story 18137518585665760 · FB Reel 1385141564691869_122118012939563365 + Story 1187126893808905) | Carrossel do Corsa ✅ POSTADO 15h31 (IG 18128765597083454 · FB 1385141564691869_122118180717563365) | Reel "Chegou um Corsa" do Claudenir (vídeo até 15h) · roteiro: videos/roteiros/corsa-2112.pdf |
+| Seg 21/12 | Bom dia ✅ (IG 18422686333094032 · FB 1478227360521712) | Zé: freio chiando ✅ 9h (IG Reel 18025755644731023 + Story 18137518585665760 · FB Reel 1385141564691869_122118012939563365 + Story 1187126893808905) | Carrossel do Corsa ✅ POSTADO 15h31 (IG 18128765597083454 · FB 1385141564691869_122118180717563365) · Story aviso sem internet ✅ (IG 18086574359355484 · FB 2269570113768691) | Reel "Chegou um Corsa" do Claudenir (vídeo até 15h) · roteiro: videos/roteiros/corsa-2112.pdf |
 | Ter 22/12 | Bom dia (auto) | Zé: carro puxando pro lado | — | Reel do Claudenir: peça do Corsa em destaque (motor ou câmbio) |
 | Qua 23/12 | Bom dia (auto) | Zé: luz da bateria acesa | Carrossel de peças (motores ou caixas) | Reel de peças (o que tiver gravado) |
 | Qui 24/12 | Story horário de Natal | Zé: Feliz Natal + pergunta | — | — (véspera de Natal) |
