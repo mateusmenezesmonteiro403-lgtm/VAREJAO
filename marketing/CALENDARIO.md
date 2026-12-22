@@ -50,8 +50,8 @@ Dom 13/12: postagem das caixas e motores CANCELADA (vídeos eram de produto; pas
 | Dia | Story 7h30 | Zé 9h | 12h | 18h |
 |---|---|---|---|---|
 | Seg 21/12 | Bom dia ✅ (IG 18422686333094032 · FB 1478227360521712) | Zé: freio chiando ✅ 9h (IG Reel 18025755644731023 + Story 18137518585665760 · FB Reel 1385141564691869_122118012939563365 + Story 1187126893808905) | Carrossel do Corsa ✅ POSTADO 15h31 (IG 18128765597083454 · FB 1385141564691869_122118180717563365) · Story aviso sem internet ✅ (IG 18086574359355484 · FB 2269570113768691) | Reel "Chegou um Corsa" ✅ POSTADO 18h (IG Reel 17907284901674059 · FB Reel 1385141564691869_122118214275563365) |
-| Ter 22/12 | Bom dia ✅ (IG 18186037588429372 · FB 2620285171828177) | Zé: carro puxando pro lado ✅ 9h (IG Reel 18103625084389229 + Story 18111613775366208 · FB Reel 1385141564691869_122118573279563365 + Story 2241105059777927) | 12h: — | 18h Reel "Ouve esse motor!" (Corsa 1.0 ligando) · roteiro: videos/roteiros/corsa-motor-2212.pdf · vídeo até 15h |
-| Qua 23/12 | Bom dia (auto) | Zé: luz da bateria acesa | Carrossel de peças (motores ou caixas) | Reel de peças (o que tiver gravado) |
+| Ter 22/12 | Bom dia ✅ (IG 18186037588429372 · FB 2620285171828177) | Zé: carro puxando pro lado ✅ 9h (IG Reel 18103625084389229 + Story 18111613775366208 · FB Reel 1385141564691869_122118573279563365 + Story 2241105059777927) | 12h Carrossel "É farol que não acaba" (agendado) | 18h Reel "Ouve esse motor!" (Corsa 1.0 ligando) · roteiro: videos/roteiros/corsa-motor-2212.pdf · vídeo até 15h |
+| Qua 23/12 | Bom dia (auto) | Zé: luz da bateria acesa | 12h Carrossel mecânica e lataria (amortecedor, motor, porta, paralama, pátio) | 18h Reel "o pátio de cima" (vídeo da loja toda) |
 | Qui 24/12 | Story horário de Natal | Zé: Feliz Natal + pergunta | — | — (véspera de Natal) |
 | Sex 25/12 | Story "Feliz Natal, loja fechada" | — | — | — |
 | Sáb 26/12 | Bom dia (auto) | Zé: feliz fim de semana + pergunta | — | — |
