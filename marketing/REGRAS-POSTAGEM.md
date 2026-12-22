@@ -103,3 +103,10 @@ Toda legenda de post/Reel leva, sempre, nesta ordem:
 7. 📍 Endereço oficial.
 8. Hashtags em minúsculas.
 Ao pedir aprovação, mostrar a legenda INTEIRA ao dono, nunca resumida.
+
+## Trend da semana (pedido do Mateus, 22/12)
+- 1 Reel de trend por semana, com gente da loja na câmera e humor de balcão/peça (a piada puxa para o serviço).
+- Segunda: o Claude pesquisa trends em alta (áudio + formato) e manda 2–3 opções já adaptadas para a loja, com o texto da tela.
+- Gravação até terça; o Claude corta no início do áudio, deixa mudo e coloca só o texto da referência (letra amarela). O Mateus posta pelo app com o áudio da trend.
+- Legenda no modelo fixo, com charada/pergunta que puxa comentário e "marca aquele amigo".
+- Referência: trend "desabafo / crédito ou débito" (22/12) e trend IA/bateria (15/12: 9.117 views, 29 compartilhamentos).
