@@ -1,0 +1,25 @@
+{
+  "fonte": "marketing/videos/fontes/ze-puxando-2212-canva.mp4",
+  "saida": "marketing/videos/prontos/ze-puxando-2212.mp4",
+  "manter": [{"a": 0, "b": 14.0}],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.0, "fim": 2.5, "texto": "CARRO PUXANDO PRO LADO?", "destaque": true, "tam": 90, "y": 1010},
+    {"ini": 2.6, "fim": 5.5, "texto": "CONFERE A CALIBRAGEM DOS PNEUS", "destaque": true},
+    {"ini": 5.6, "fim": 7.4, "texto": "E O ALINHAMENTO", "destaque": true},
+    {"ini": 7.5, "fim": 10.8, "texto": "⚠️ SE CONTINUAR, PODE SER SUSPENSÃO", "destaque": true, "tam": 72},
+    {"ini": 10.9, "fim": 14.0, "texto": "PEÇA? TEM NO VAREJÃO!", "destaque": true, "tam": 80, "y": 60}
+  ],
+  "chamada": {"ini": 10.9, "fim": 14.0},
+  "sfx": [
+    {"t": 0.0, "som": "impacto", "vol": 0.45},
+    {"t": 2.6, "som": "pop", "vol": 0.3},
+    {"t": 5.6, "som": "pop", "vol": 0.3},
+    {"t": 7.5, "som": "tique", "vol": 0.3},
+    {"t": 10.9, "som": "whoosh", "vol": 0.3},
+    {"t": 12.6, "som": "brilho", "vol": 0.35},
+    {"t": 13.95, "som": "whoosh", "vol": 0.45},
+    {"t": 14.15, "som": "impacto", "vol": 0.4}
+  ]
+}
