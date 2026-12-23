@@ -21,4 +21,3 @@ def pag(W,H,h,pt,pb,logo):
 <div style="font-family:Anton;font-size:40px;color:#111;margin-top:14px">BOAS FESTAS! WHATSAPP (38) 99956-9604</div></div>
 </div><div class="xadrez" style="position:absolute;left:0;right:0;bottom:0;height:24px"></div></div></body></html>'''
 open('feed.html','w').write(pag(1080,1350,84,30,60,120))
-open('story.html','w').write(pag(1080,1920,118,250,360,150))
