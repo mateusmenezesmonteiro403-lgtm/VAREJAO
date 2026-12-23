@@ -4,4 +4,6 @@ Sex 25/12 (Natal): FECHADO
 Sáb 26/12: FECHADO (recesso)
 Qui 31/12 (véspera de Ano Novo): ABERTO NORMAL
 Sex 01/01 (Ano Novo): FECHADO
+Volta normal: segunda 04/01.
 Regra: feriado = fechado.
+Sáb 02/01: FECHADO (pós-virada)
