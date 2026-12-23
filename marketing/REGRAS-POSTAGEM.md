@@ -110,3 +110,9 @@ Ao pedir aprovação, mostrar a legenda INTEIRA ao dono, nunca resumida.
 - Gravação até terça; o Claude corta no início do áudio, deixa mudo e coloca só o texto da referência (letra amarela). O Mateus posta pelo app com o áudio da trend.
 - Legenda no modelo fixo, com charada/pergunta que puxa comentário e "marca aquele amigo".
 - Referência: trend "desabafo / crédito ou débito" (22/12) e trend IA/bateria (15/12: 9.117 views, 29 compartilhamentos).
+
+## Registro DETRAN-MG (23/12)
+- A loja é desmanche credenciado no DETRAN-MG, **registro nº 7083** (informação pública; o estado lista as empresas credenciadas).
+- Usar de vez em quando nas legendas, no bloco de confiança, logo abaixo de "🧾 TUDO COM NOTA FISCAL":
+  `✅ DESMANCHE CREDENCIADO NO DETRAN-MG Nº 7083`
+- Sempre nos posts de motor, câmbio e carro novo no pátio (procedência). Não precisa em humor/trend.
