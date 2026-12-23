@@ -51,5 +51,6 @@
     "dms": "16°22'17.7\"S 46°54'09.8\"W",
     "google_maps": "https://www.google.com/maps/dir/?api=1&destination=-16.371583,-46.902722",
     "waze": "https://waze.com/ul?ll=-16.371583,-46.902722&navigate=yes"
-  }
+  },
+  "registro_detran_mg": "7083"
 }
