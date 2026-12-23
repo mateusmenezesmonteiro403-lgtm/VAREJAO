@@ -1,0 +1,7 @@
+HORÁRIOS DE FIM DE ANO 2026 (informado pelo Mateus em 23/12)
+Qui 24/12 (véspera de Natal): ABERTO O DIA TODO (normal)
+Sex 25/12 (Natal): FECHADO
+Sáb 26/12: FECHADO (recesso)
+Qui 31/12 (véspera de Ano Novo): ABERTO NORMAL
+Sex 01/01 (Ano Novo): FECHADO
+Regra: feriado = fechado.
