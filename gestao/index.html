@@ -558,7 +558,7 @@ T.pagar = () => {
 T.loja = () => `<div class="topo"><div><h1>Dados da loja</h1><div class="aviso-ex">Saem no cabeçalho de toda nota impressa. Confira no Cartão CNPJ.</div></div></div>
   <form class="card f" id="fLoja">
     <label>Razão social (nome empresarial)<input name="razao" value="${esc(LOJA.razao)}"></label><label>Nome fantasia<input name="fantasia" value="${esc(LOJA.fantasia)}"></label>
-    <label>CNPJ<input name="cnpj" value="${esc(LOJA.cnpj)}"></label><label>Nº de registro<input name="registro" value="${esc(LOJA.registro || '')}"></label><label>Inscrição estadual<input name="ie" value="${esc(LOJA.ie)}"></label>
+    <label>CNPJ<input name="cnpj" value="${esc(LOJA.cnpj)}"></label><label>Nº de registro no DETRAN-MG<input name="registro" value="${esc(LOJA.registro || '')}"></label><label>Inscrição estadual<input name="ie" value="${esc(LOJA.ie)}"></label>
     <label>Endereço<input name="endereco" value="${esc(LOJA.endereco)}"></label><label>Cidade<input name="cidade" value="${esc(LOJA.cidade)}"></label><label>CEP<input name="cep" value="${esc(LOJA.cep)}"></label>
     <label>Telefone / WhatsApp<input name="tel" value="${esc(LOJA.tel)}"></label><label>Instagram<input name="insta" value="${esc(LOJA.insta)}"></label><label>Garantia (dias)<input name="garantia" inputmode="numeric" value="${LOJA.garantia}"></label>
     <button class="btn p" type="submit">Salvar dados</button></form>
@@ -795,7 +795,7 @@ function viaNota(v, p, cli, via) {
   const ve = vendedores.find((x) => x.id === v.vend), carro = carros.find((x) => x.placa === v.placa), fimGar = new Date(v.data); fimGar.setDate(fimGar.getDate() + LOJA.garantia);
   const L = LOJA;
   return `<div class="nota"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="font-size:16px">${esc(L.fantasia)}</b><span style="font-size:11px;font-weight:700">${via}</span></div>
-  <span style="font-size:12px">${esc(L.razao)}<br>CNPJ ${esc(L.cnpj)}${L.registro ? ` · Registro nº ${esc(L.registro)}` : ''} · ${esc(L.ie)}<br>${esc(L.endereco)} · ${esc(L.cidade)} · ${esc(L.cep)}<br>Tel./WhatsApp ${esc(L.tel)} · ${esc(L.insta)}</span><hr>
+  <span style="font-size:12px">${esc(L.razao)}<br>CNPJ ${esc(L.cnpj)}${L.registro ? ` · Registro DETRAN-MG nº ${esc(L.registro)}` : ''} · ${esc(L.ie)}<br>${esc(L.endereco)} · ${esc(L.cidade)} · ${esc(L.cep)}<br>Tel./WhatsApp ${esc(L.tel)} · ${esc(L.insta)}</span><hr>
   <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>PEDIDO DE VENDA Nº ${String(v.num ?? v.id).padStart(6, '0')}</b><span>${fmtD(v.data)}</span></div>
   <span style="font-size:11px;font-weight:700">DOCUMENTO SEM VALOR FISCAL</span>
   <span><b>Cliente:</b> ${esc(v.cliente)}${cli ? `<br>${cli.tipo === 'PJ' ? 'CNPJ' : 'CPF'} ${esc(cli.doc)} · Tel. ${esc(cli.tel)}<br>${esc(cli.endereco)} · ${esc(cli.cidade)}` : ''}</span>
@@ -806,7 +806,7 @@ function viaNota(v, p, cli, via) {
   <span><b>Pagamento:</b> ${esc(v.forma)}${p ? ` · vencimento ${fmtD(p.venc)}` : ''}</span>
   <span style="font-size:11px"><b>Garantia:</b> ${L.garantia} dias, de ${fmtD(v.data)} até ${fmtD(fimGar)}, contra defeito de funcionamento. Não cobre mau uso, instalação incorreta ou peça violada. Para acionar, apresente este pedido. Peça usada, vendida no estado.</span>
   ${p ? `<hr><b style="text-align:center">NOTA PROMISSÓRIA Nº ${String(p.id).padStart(4, '0')} · Vencimento: ${fmtD(p.venc)} · ${R(p.valor)}</b>
-  <span style="font-size:12px">No dia ${fmtD(p.venc)}, pagarei por esta única via de NOTA PROMISSÓRIA a ${esc(L.razao)}, CNPJ ${esc(L.cnpj)}${L.registro ? `, registro nº ${esc(L.registro)}` : ''}, ou à sua ordem, a quantia de ${R(p.valor)} (${extenso(p.valor)}), em moeda corrente, pagável em ${esc(L.cidade)}.</span>
+  <span style="font-size:12px">No dia ${fmtD(p.venc)}, pagarei por esta única via de NOTA PROMISSÓRIA a ${esc(L.razao)}, CNPJ ${esc(L.cnpj)}${L.registro ? `, registro DETRAN-MG nº ${esc(L.registro)}` : ''}, ou à sua ordem, a quantia de ${R(p.valor)} (${extenso(p.valor)}), em moeda corrente, pagável em ${esc(L.cidade)}.</span>
   <span style="font-size:12px"><b>Emitente:</b> ${esc(cli?.nome || v.cliente)} · ${cli ? `${cli.tipo === 'PJ' ? 'CNPJ' : 'CPF'} ${esc(cli.doc)}` : ''}<br>Endereço: ${esc(cli?.endereco || '')} · ${esc(cli?.cidade || '')}<br>Emitida em ${esc(L.cidade)}, ${fmtD(v.data)}.</span>
   <div class="ass">Assinatura do emitente (cliente)</div>` : '<div class="ass">Assinatura do cliente</div>'}</div>`;
 }
