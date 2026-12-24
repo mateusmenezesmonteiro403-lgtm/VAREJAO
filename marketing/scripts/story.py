@@ -185,7 +185,7 @@ def main():
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(BASE, 'config.json'), encoding='utf-8'))
     data = dt.date.fromisoformat(a.data) if a.data else dt.datetime.now(ZoneInfo(cfg['fuso_horario'])).date()
-    if DIAS[data.weekday()] not in cfg['dias_abertos']:
+    if DIAS[data.weekday()] not in cfg['dias_abertos'] or data.isoformat() in cfg.get('dias_fechados', []):
         print('modo: fechado (nenhum story gerado)')
         return
     promos = json.load(open(os.path.join(BASE, 'promocoes.json'), encoding='utf-8'))['promocoes']
