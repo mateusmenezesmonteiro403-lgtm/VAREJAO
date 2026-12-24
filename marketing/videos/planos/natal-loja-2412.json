@@ -8,7 +8,7 @@
     {"ini": 0.0, "fim": 2.6, "texto": "UM TOUR RÁPIDO PELO VAREJÃO", "destaque": true, "tam": 84, "y": 330},
     {"ini": 2.6, "fim": 6.3, "texto": "FAROL, LANTERNA, GRADE, RETROVISOR", "destaque": false, "tam": 70, "y": 330},
     {"ini": 7.8, "fim": 11.0, "texto": "MOTOR, CÂMBIO E SUSPENSÃO", "destaque": false, "tam": 70, "y": 330},
-    {"ini": 13.0, "fim": 16.38, "texto": "FELIZ NATAL PRA VOCÊ E SUA FAMÍLIA!", "destaque": true, "tam": 84, "y": 330}
+    {"ini": 13.0, "fim": 16.38, "texto": "FELIZ NATAL PARA VOCÊ E SUA FAMÍLIA!", "destaque": true, "tam": 84, "y": 330}
   ],
   "chamada": {"ini": 13.0, "fim": 16.38},
   "sfx": [
