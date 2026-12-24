@@ -1,0 +1,76 @@
+{
+  "fonte": "marketing/videos/fontes/tem-no-varejao-base.mp4",
+  "saida": "marketing/videos/prontos/tem-no-varejao-2412.mp4",
+  "manter": [
+    {
+      "a": 0,
+      "b": 17.6
+    }
+  ],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 560,
+  "legendas": [
+    {
+      "ini": 0.0,
+      "fim": 2.2,
+      "texto": "PRECISANDO DE LANTERNA?",
+      "destaque": true,
+      "tam": 86
+    },
+    {
+      "ini": 2.2,
+      "fim": 4.4,
+      "texto": "FAROL? TEM!",
+      "destaque": true,
+      "tam": 96
+    },
+    {
+      "ini": 4.4,
+      "fim": 6.6,
+      "texto": "GRADE E PARA-CHOQUE? TEM!",
+      "destaque": true,
+      "tam": 80
+    },
+    {
+      "ini": 6.6,
+      "fim": 8.8,
+      "texto": "RETROVISOR? TEM!",
+      "destaque": true,
+      "tam": 92
+    },
+    {
+      "ini": 8.8,
+      "fim": 11.0,
+      "texto": "SUSPENSÃO? TEM!",
+      "destaque": true,
+      "tam": 92
+    },
+    {
+      "ini": 11.0,
+      "fim": 13.2,
+      "texto": "CABEÇOTE E MOTOR? TEM!",
+      "destaque": true,
+      "tam": 84
+    },
+    {
+      "ini": 13.2,
+      "fim": 15.4,
+      "texto": "PEÇA DE ACABAMENTO? TEM!",
+      "destaque": true,
+      "tam": 80
+    },
+    {
+      "ini": 15.4,
+      "fim": 17.6,
+      "texto": "PRECISOU? TEM NO VAREJÃO!",
+      "destaque": true,
+      "tam": 84,
+      "y": 260
+    }
+  ],
+  "chamada": {
+    "ini": 15.4,
+    "fim": 17.6
+  },
+  "sfx": []
+}

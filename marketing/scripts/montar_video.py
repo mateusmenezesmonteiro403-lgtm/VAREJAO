@@ -67,13 +67,13 @@ def legenda_png(texto, destaque, caminho, tam=96):
 
 
 def chamada_png(cfg, caminho):
-    """Faixa da chamada final sobre o vídeo: VEM PRO VAREJÃO + WhatsApp."""
+    """Faixa da chamada final sobre o vídeo: VEM PARA O VAREJÃO + WhatsApp."""
     img = Image.new('RGBA', (W, 380), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((60, 0, W - 60, 380), radius=40, fill=PRETO + (235,))
     d.rounded_rectangle((60, 0, W - 60, 380), radius=40, outline=AMARELO, width=8)
-    f1 = fonte('InterDisplay-BlackItalic.otf', 86)
-    t = 'VEM PRO VAREJÃO!'
+    f1 = fonte('InterDisplay-BlackItalic.otf', 72)
+    t = 'VEM PARA O VAREJÃO!'
     d.text(((W - d.textlength(t, font=f1)) / 2, 40), t, font=f1, fill=AMARELO)
     f2 = fonte('InterDisplay-Black.otf', 64)
     t = 'WHATSAPP ' + cfg['whatsapp']
@@ -103,7 +103,7 @@ def plaquinha_png(titulo, subtitulo, caminho):
 def cartao_final(cfg, pasta, dur):
     """Cartão final animado (logo entra com 'pulo'), gerado quadro a quadro."""
     logo = Image.open(os.path.join(BASE, 'marca', 'logo.png')).convert('RGBA')
-    f1 = fonte('InterDisplay-BlackItalic.otf', 100)
+    f1 = fonte('InterDisplay-BlackItalic.otf', 84)
     f2 = fonte('InterDisplay-Black.otf', 70)
     f3 = fonte('Inter-Bold.otf', 50)
     os.makedirs(os.path.join(pasta, 'cartao'), exist_ok=True)
@@ -125,7 +125,7 @@ def cartao_final(cfg, pasta, dur):
         lg = logo.resize((tam, tam), Image.LANCZOS)
         img.alpha_composite(lg, ((W - tam) // 2, 330 + (620 - tam) // 2))
         if t > 0.3:
-            for y, txt, f, cor in [(1050, 'VEM PRO VAREJÃO!', f1, AMARELO),
+            for y, txt, f, cor in [(1050, 'VEM PARA O VAREJÃO!', f1, AMARELO),
                                    (1230, 'WHATSAPP ' + cfg['whatsapp'], f2, (255, 255, 255)),
                                    (1340, cfg['endereco'].upper(), f3, (210, 210, 210)),
                                    (1420, cfg['especialidades'].upper(), f3, AMARELO)]:

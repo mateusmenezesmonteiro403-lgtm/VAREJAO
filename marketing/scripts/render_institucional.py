@@ -446,8 +446,8 @@ def main():
         d = ImageDraw.Draw(img)
         fc = fonte('InterDisplay-BlackItalic.otf', 88)
         for prof in range(12, 0, -2):
-            d.text((500, 100 + prof), 'VEM PRO VAREJÃO!', font=fc, fill=(120, 95, 0, 255), anchor='mm')
-        d.text((500, 100), 'VEM PRO VAREJÃO!', font=fc, fill=AMARELO, anchor='mm', stroke_width=6,
+            d.text((500, 100 + prof), 'VEM PARA O VAREJÃO!', font=fc, fill=(120, 95, 0, 255), anchor='mm')
+        d.text((500, 100), 'VEM PARA O VAREJÃO!', font=fc, fill=AMARELO, anchor='mm', stroke_width=6,
                stroke_fill=PRETO)
         colar(fr, img, W / 2, 400, a, 1)
     add(T['s23']['ini'], dur_fala, cta2)
@@ -519,7 +519,7 @@ def cartao_final(cfg, logo, dt):
     e = ease_back(dt / 0.4)
     tam = max(1, int(560 * e))
     fr.alpha_composite(logo.resize((tam, tam), Image.LANCZOS), ((W - tam) // 2, 260 + (560 - tam) // 2))
-    linhas = [(950, 'VEM PRO VAREJÃO!', F_TIT, AMARELO), (1100, 'WhatsApp ' + cfg['whatsapp'], F_MED, BRANCO),
+    linhas = [(950, 'VEM PARA O VAREJÃO!', F_TIT, AMARELO), (1100, 'WhatsApp ' + cfg['whatsapp'], F_MED, BRANCO),
               (1200, cfg['endereco'], F_PEQ, (210, 210, 210)), (1270, cfg['especialidades'].upper(), F_PEQ, AMARELO),
               (1360, '📦 ' * 0 + 'ENVIAMOS PARA TODO O BRASIL', fonte('InterDisplay-Black.otf', 52), BRANCO),
               (1460, 'Siga @' + cfg['instagram'], F_PEQ, (210, 210, 210))]
