@@ -12,55 +12,62 @@
   "legendas": [
     {
       "ini": 0.0,
-      "fim": 2.2,
+      "fim": 2.19,
       "texto": "PRECISANDO DE LANTERNA?",
       "destaque": true,
-      "tam": 86
+      "tam": 88,
+      "y": 470
     },
     {
-      "ini": 2.2,
+      "ini": 2.21,
       "fim": 4.4,
-      "texto": "FAROL? TEM!",
+      "texto": "E FAROL?",
       "destaque": true,
-      "tam": 96
+      "tam": 88,
+      "y": 470
     },
     {
-      "ini": 4.4,
-      "fim": 6.6,
-      "texto": "GRADE E PARA-CHOQUE? TEM!",
+      "ini": 4.42,
+      "fim": 6.61,
+      "texto": "GRADE E PARA-CHOQUE?",
       "destaque": true,
-      "tam": 80
+      "tam": 88,
+      "y": 470
     },
     {
-      "ini": 6.6,
-      "fim": 8.8,
-      "texto": "RETROVISOR? TEM!",
+      "ini": 6.63,
+      "fim": 8.81,
+      "texto": "RETROVISOR?",
       "destaque": true,
-      "tam": 92
+      "tam": 88,
+      "y": 470
     },
     {
-      "ini": 8.8,
-      "fim": 11.0,
-      "texto": "SUSPENSÃO? TEM!",
+      "ini": 8.83,
+      "fim": 11.02,
+      "texto": "SUSPENSÃO?",
       "destaque": true,
-      "tam": 92
+      "tam": 88,
+      "y": 470
     },
     {
-      "ini": 11.0,
-      "fim": 13.2,
-      "texto": "CABEÇOTE E MOTOR? TEM!",
+      "ini": 11.04,
+      "fim": 13.23,
+      "texto": "CABEÇOTE E MOTOR?",
       "destaque": true,
-      "tam": 84
+      "tam": 88,
+      "y": 470
     },
     {
-      "ini": 13.2,
-      "fim": 15.4,
-      "texto": "PEÇA DE ACABAMENTO? TEM!",
+      "ini": 13.25,
+      "fim": 15.44,
+      "texto": "PEÇA DE ACABAMENTO?",
       "destaque": true,
-      "tam": 80
+      "tam": 88,
+      "y": 470
     },
     {
-      "ini": 15.4,
+      "ini": 15.46,
       "fim": 17.6,
       "texto": "PRECISOU? TEM NO VAREJÃO!",
       "destaque": true,
@@ -69,8 +76,89 @@
     }
   ],
   "chamada": {
-    "ini": 15.4,
+    "ini": 15.46,
     "fim": 17.6
   },
-  "sfx": []
+  "sfx": [
+    {
+      "t": 0.0,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 0.85,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 2.21,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 3.06,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 4.42,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 5.27,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 6.63,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 7.48,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 8.83,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 9.68,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 11.04,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 11.89,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 13.25,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 14.1,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 15.46,
+      "som": "whoosh",
+      "vol": 0.3
+    },
+    {
+      "t": 17.6,
+      "som": "impacto",
+      "vol": 0.4
+    }
+  ]
 }
