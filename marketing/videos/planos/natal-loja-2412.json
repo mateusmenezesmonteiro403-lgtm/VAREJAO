@@ -1,0 +1,22 @@
+{
+  "fonte": "marketing/videos/fontes/natal-takes-2412.mp4",
+  "saida": "marketing/videos/prontos/natal-loja-2412.mp4",
+  "manter": [{"a": 0, "b": 16.38}],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1180,
+  "legendas": [
+    {"ini": 0.0, "fim": 2.6, "texto": "UM TOUR RÁPIDO PELO VAREJÃO", "destaque": true, "tam": 84, "y": 330},
+    {"ini": 2.6, "fim": 6.3, "texto": "FAROL, LANTERNA, GRADE, RETROVISOR", "destaque": false, "tam": 70, "y": 330},
+    {"ini": 7.8, "fim": 11.0, "texto": "MOTOR, CÂMBIO E SUSPENSÃO", "destaque": false, "tam": 70, "y": 330},
+    {"ini": 13.0, "fim": 16.38, "texto": "FELIZ NATAL PRA VOCÊ E SUA FAMÍLIA!", "destaque": true, "tam": 84, "y": 330}
+  ],
+  "chamada": {"ini": 13.0, "fim": 16.38},
+  "sfx": [
+    {"t": 0.0, "som": "whoosh", "vol": 0.35},
+    {"t": 2.6, "som": "pop", "vol": 0.25},
+    {"t": 7.8, "som": "pop", "vol": 0.25},
+    {"t": 13.0, "som": "brilho", "vol": 0.4},
+    {"t": 16.3, "som": "whoosh", "vol": 0.45},
+    {"t": 16.5, "som": "impacto", "vol": 0.4}
+  ]
+}
