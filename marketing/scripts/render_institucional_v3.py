@@ -484,6 +484,8 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
     y0 = min(max(y0, 0), PH - ch)
     box = (x0, y0, x0 + cw, y0 + ch)
     fr = src.resize((W, H), Image.LANCZOS, box=box)
+    if c.get('desfoque'):  # take inteiro desfocado (fundo para texto)
+        fr = Image.eval(fr.filter(ImageFilter.GaussianBlur(20)), lambda v: int(v * 0.72))
     if c.get('pb'):  # preto e branco triste (gancho)
         g = fr.convert('L').point(lambda v: max(0, min(255, int((v - 128) * 1.3 + 118))))
         fr = g.convert('RGB')

@@ -43,7 +43,7 @@
    "id": "C3",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0870.mov",
    "ini": 5.2,
-   "fim": 9.2
+   "fim": 10.43
   },
   {
    "id": "D1",
@@ -74,7 +74,8 @@
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0876.mov",
    "ini": 0.0,
    "fim": 6.0,
-   "mudo": true
+   "mudo": true,
+   "desfoque": true
   }
  ],
  "enq": {
@@ -122,7 +123,7 @@
   },
   "C3": {
    "z": [
-    1.04,
+    1.0,
     1.0
    ],
    "topo": 0.24
@@ -317,17 +318,7 @@
     "som": "boom"
    }
   ],
-  "E": [
-   {
-    "tipo": "frente",
-    "ini": 0.3,
-    "fim": 2.6,
-    "txt": "OBRIGADO",
-    "topo": "",
-    "rodape": "UNAÍ E REGIÃO!",
-    "som": "boom"
-   }
-  ]
+  "E": []
  },
  "destaque": [
   "VAREJÃO",
