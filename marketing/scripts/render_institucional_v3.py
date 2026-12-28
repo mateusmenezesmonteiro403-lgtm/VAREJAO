@@ -484,7 +484,11 @@ def quadro_clipe(c, q, t, cfg, logo_chip, m_prev):
     y0 = min(max(y0, 0), PH - ch)
     box = (x0, y0, x0 + cw, y0 + ch)
     fr = src.resize((W, H), Image.LANCZOS, box=box)
+    if c.get('pb'):  # preto e branco triste (gancho)
+        g = fr.convert('L').point(lambda v: max(0, min(255, int((v - 128) * 1.3 + 118))))
+        fr = g.convert('RGB')
     m = msrc.resize((W, H), Image.BILINEAR, box=tuple(v * 576 / PW for v in box))
+    m = m.point(lambda v: 0 if v < 40 else min(255, int((v - 40) * 2.2)))  # rosto sempre sólido na frente
     m = m.filter(ImageFilter.GaussianBlur(1.5))
     if m_prev is not None:
         m = Image.blend(m_prev, m, 0.65)
