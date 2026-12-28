@@ -58,7 +58,7 @@ def legenda_png(texto, destaque, caminho, tam=96):
     y = 20
     for l in linhas:
         x = (W - d.textlength(l, font=f)) / 2
-        d.text((x, y), l, font=f, fill=AMARELO if destaque else (255, 255, 255),
+        d.text((x, y), l, font=f, fill=(225, 28, 28) if destaque == 'vermelho' else (AMARELO if destaque else (255, 255, 255)),
                stroke_width=12, stroke_fill=PRETO)
         y += int(tam * 1.12)
     img = img.crop((0, 0, W, y + 30))
