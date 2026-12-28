@@ -47,3 +47,8 @@ Postar, apagar posts/comentários, ocultar comentários, dar preço ou confirmar
 - (19/12) LIMITE: no plano grátis da Windsor só aparecem posts dos últimos 30 dias, e comentários do Facebook
   não vêm na leitura. Comentário em post antigo ou no Facebook: o filho do dono avisa (nome + pedido) e a gente
   devolve a resposta pronta para ele colar no app.
+
+## Conferência extra (28/12): a busca geral pode vir vazia por cache
+Além da busca por `comment_timestamp`, puxe `media_id, timestamp, media_comments_count` (last_3dT). Se algum post
+tiver `media_comments_count` maior que os comentários já registrados, busque os comentários dele com o filtro
+`media_id eq <id>` — essa busca não vem do cache. (Em 28/12 a busca geral veio vazia 4 vezes com 2 comentários no Reel.)
