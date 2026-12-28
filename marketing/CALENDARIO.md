@@ -55,7 +55,7 @@ Dom 13/12: postagem das caixas e motores CANCELADA (vídeos eram de produto; pas
 | Qui 24/12 | Bom dia ✅ (IG 18139699555676367 · FB 2065936353995557) | Zé luz da bateria ✅ 10h50 (IG Reel 18117140738186274 + Story 18425245276086075 · FB Reel 1385141564691869_122119411731563365 + Story 1855344719044603) | Story 1.700 seguidores (cupom) ✅ ~16h30 (IG 18146360626781315 · FB 1219169603774621) · Palio: fotos não chegaram, passa para segunda 28/12 (palio-chegou-2412.pdf) | — |
 | Sex 25/12 | Story "Feliz Natal, loja fechada" · 8h CARROSSEL NATAL (chaminé/velas/partida) POSTADO IG 18186705382440217 · FB 1385141564691869_122119723983563365 | 10h Reel Claudenir agradece o ano + takes da loja (claudenir-fim-de-ano-2412.pdf) | — | — |
 | Sáb 26/12 | Bom dia (auto) | Zé: feliz fim de semana + pergunta | — | — |
-| Seg 28/12 | Bom dia ✅ (IG 17985539079148687 · FB 3065624760444776) | 12h Zé carro esquentando ✅ (IG Reel 17922207888493315 + Story 18048270995836470 · FB Reel 1385141564691869_122121047895563365 + Story 1877354276915115) | Palio: aguardando fotos + ano/motor | — |
+| Seg 28/12 | Bom dia ✅ (IG 17985539079148687 · FB 3065624760444776) | 12h Zé carro esquentando ✅ (IG Reel 17922207888493315 + Story 18048270995836470 · FB Reel 1385141564691869_122121047895563365 + Story 1877354276915115) | CARROSSEL PALIO 99 pronto (artes/2026-12-28-palio), ADIADO pelo filho do dono para a volta do recesso: trocar "chegou no domingo / hoje de manhã" na legenda antes de postar · 18h vídeo agradecimento + recesso (se gravarem hoje) | — |
 
 Material que a loja precisa mandar: seg = vídeo do CARRO 1 + fotos das peças; qua = vídeo do CARRO 2 + fotos;
 qui = mais 2 ou 3 fotos de motores; sex/sáb cedo = vídeo de fim de semana. Peças do Palio: carrossel quando vierem fotos.
