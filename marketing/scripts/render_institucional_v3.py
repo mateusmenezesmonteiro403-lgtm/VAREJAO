@@ -948,7 +948,7 @@ def montar_audio(plano, clipes, dur, total, rnn):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(a0), '-t', f'{d + 0.8:.4f}', '-i', c['fonte'],
                         '-vn', '-ac', '1', '-ar', '48000', '-af',
                         f'highpass=f=80,arnndn=m={rnn}:mix=0.85,atrim={c["ini"] - a0:.4f}:{c["ini"] - a0 + d:.4f},'
-                        f'asetpts=PTS-STARTPTS,afade=t=in:d=0.015,areverse,afade=t=in:d=0.03,areverse,apad,'
+                        f'asetpts=PTS-STARTPTS,afade=t=in:d=0.015,areverse,afade=t=in:d=0.03,areverse,volume={0 if c.get("mudo") else 1},apad,'
                         f'atrim=0:{d:.4f}', p], check=True)
         r = subprocess.run(['ffmpeg', '-i', p, '-af', 'volumedetect', '-f', 'null', '-'],
                            capture_output=True, text=True).stderr

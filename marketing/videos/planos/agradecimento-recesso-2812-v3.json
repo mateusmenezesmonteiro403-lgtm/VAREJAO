@@ -16,28 +16,65 @@
    "fim": 11.4
   },
   {
-   "id": "B",
+   "id": "B1",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0869.mov",
-   "ini": 0.0,
+   "ini": 1.15,
+   "fim": 4.15
+  },
+  {
+   "id": "B2",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0869.mov",
+   "ini": 4.25,
    "fim": 9.3
   },
   {
-   "id": "C",
+   "id": "C1",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0870.mov",
-   "ini": 0.0,
+   "ini": 1.45,
+   "fim": 3.25
+  },
+  {
+   "id": "C2",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0870.mov",
+   "ini": 3.75,
+   "fim": 5.15
+  },
+  {
+   "id": "C3",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0870.mov",
+   "ini": 5.2,
    "fim": 9.2
   },
   {
-   "id": "D",
+   "id": "D1",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0874.mov",
-   "ini": 0.0,
+   "ini": 0.85,
+   "fim": 9.15
+  },
+  {
+   "id": "D2",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0874.mov",
+   "ini": 10.3,
+   "fim": 11.6
+  },
+  {
+   "id": "D3",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0874.mov",
+   "ini": 12.0,
+   "fim": 13.4
+  },
+  {
+   "id": "D4",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0874.mov",
+   "ini": 14.15,
    "fim": 15.4
   },
   {
    "id": "E",
    "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0876.mov",
    "ini": 0.0,
-   "fim": 6.0
+   "fim": 6.0,
+   "mudo": true
   }
  ],
  "enq": {
@@ -55,23 +92,65 @@
    ],
    "topo": 0.22
   },
-  "B": {
+  "B1": {
    "z": [
     1.0,
-    1.32
-   ],
-   "topo": 0.24
-  },
-  "C": {
-   "z": [
-    1.3,
     1.0
    ],
    "topo": 0.24
   },
-  "D": {
+  "B2": {
+   "z": [
+    1.0,
+    1.04
+   ],
+   "topo": 0.24
+  },
+  "C1": {
+   "z": [
+    1.0,
+    1.0
+   ],
+   "topo": 0.24
+  },
+  "C2": {
+   "z": [
+    1.0,
+    1.0
+   ],
+   "topo": 0.24
+  },
+  "C3": {
+   "z": [
+    1.04,
+    1.0
+   ],
+   "topo": 0.24
+  },
+  "D1": {
    "z": [
     1.1,
+    1.18
+   ],
+   "topo": 0.22
+  },
+  "D2": {
+   "z": [
+    1.15,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "D3": {
+   "z": [
+    1.12,
+    1.18
+   ],
+   "topo": 0.22
+  },
+  "D4": {
+   "z": [
+    1.14,
     1.2
    ],
    "topo": 0.22
@@ -119,100 +198,12 @@
     "som": "whoosh"
    }
   ],
-  "B": [
-   {
-    "tipo": "atras",
-    "ini": 1.4,
-    "fim": 2.9,
-    "txt": "CLAUDENIR",
-    "topo": "EU SOU O",
-    "pal": [
-     "claudenir"
-    ],
-    "som": "whoosh"
-   },
-   {
-    "tipo": "atras",
-    "ini": 4.3,
-    "fim": 5.5,
-    "txt": "CLIENTE",
-    "topo": "A CADA",
-    "pal": [
-     "cada",
-     "cliente"
-    ],
-    "som": "whoosh"
-   },
-   {
-    "tipo": "frente",
-    "ini": 6.85,
-    "fim": 8.3,
-    "txt": "2026",
-    "topo": "NO VAREJÃO EM",
-    "som": "carimbo",
-    "carimbo": true
-   },
-   {
-    "tipo": "atras",
-    "ini": 8.35,
-    "fim": 9.28,
-    "txt": "CORAÇÃO",
-    "topo": "DE",
-    "pal": [
-     "de",
-     "coração!"
-    ],
-    "som": "boom"
-   }
-  ],
-  "C": [
-   {
-    "tipo": "atras",
-    "ini": 1.7,
-    "fim": 3.8,
-    "txt": "PEÇA",
-    "topo": "CADA",
-    "pal": [
-     "cada",
-     "peça",
-     "que",
-     "saiu",
-     "daqui,"
-    ],
-    "som": "whoosh"
-   },
-   {
-    "tipo": "atras",
-    "ini": 3.85,
-    "fim": 5.25,
-    "txt": "INDICAÇÃO",
-    "topo": "CADA",
-    "pal": [
-     "cada",
-     "indicação,"
-    ],
-    "som": "whoosh"
-   },
-   {
-    "tipo": "objeto",
-    "ini": 5.3,
-    "fim": 6.85,
-    "objs": [
-     "whatsapp"
-    ],
-    "rotulo": "CADA MENSAGEM",
-    "som": "pop"
-   },
-   {
-    "tipo": "frente",
-    "ini": 7.5,
-    "fim": 9.15,
-    "txt": "CRESCER",
-    "topo": "FEZ A GENTE",
-    "som": "boom"
-   }
-  ],
-  "D": [
+  "B1": [],
+  "B2": [],
+  "C1": [],
+  "C2": [],
+  "C3": [],
+  "D1": [
    {
     "tipo": "frente",
     "ini": 0.9,
@@ -274,27 +265,31 @@
    {
     "tipo": "objeto",
     "ini": 8.55,
-    "fim": 10.3,
+    "fim": 9.1,
     "objs": [
      "escudo"
     ],
     "rotulo": "COM GARANTIA",
     "som": "carimbo"
-   },
+   }
+  ],
+  "D2": [
    {
     "tipo": "frente",
-    "ini": 10.4,
-    "fim": 12.0,
+    "ini": 10.35,
+    "fim": 11.55,
     "txt": "FELIZ",
     "topo": "",
     "rodape": "ANO NOVO!",
     "flash": true,
     "som": "boom"
-   },
+   }
+  ],
+  "D3": [
    {
     "tipo": "atras",
-    "ini": 12.1,
-    "fim": 14.15,
+    "ini": 12.05,
+    "fim": 13.35,
     "txt": "04/01",
     "topo": "VOLTAMOS DIA",
     "pal": [
@@ -304,7 +299,9 @@
      "4,"
     ],
     "som": "whoosh"
-   },
+   }
+  ],
+  "D4": [
    {
     "tipo": "atras",
     "ini": 14.2,
