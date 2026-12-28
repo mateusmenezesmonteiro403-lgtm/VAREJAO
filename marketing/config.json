@@ -56,8 +56,11 @@
   "dias_fechados": [
     "2026-12-25",
     "2026-12-26",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31",
     "2027-01-01",
     "2027-01-02"
   ],
-  "_obs_dias_fechados": "Feriados/recesso de fim de ano (Mateus, 23/12): o Story automático não posta nesses dias."
+  "_obs_dias_fechados": "Feriados/recesso de fim de ano (Mateus, 23/12 e 28/12: recesso de 29/12 até sábado 02/01, volta segunda 04/01, a confirmar): o Story automático não posta nesses dias."
 }
