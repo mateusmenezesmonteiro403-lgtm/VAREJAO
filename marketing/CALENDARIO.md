@@ -56,7 +56,9 @@ Dom 13/12: postagem das caixas e motores CANCELADA (vídeos eram de produto; pas
 | Sex 25/12 | Story "Feliz Natal, loja fechada" · 8h CARROSSEL NATAL (chaminé/velas/partida) POSTADO IG 18186705382440217 · FB 1385141564691869_122119723983563365 | 10h Reel Claudenir agradece o ano + takes da loja (claudenir-fim-de-ano-2412.pdf) | — | — |
 | Sáb 26/12 | Bom dia (auto) | Zé: feliz fim de semana + pergunta | — | — |
 | Seg 28/12 | Bom dia ✅ (IG 17985539079148687 · FB 3065624760444776) | 12h Zé carro esquentando ✅ (IG Reel 17922207888493315 + Story 18048270995836470 · FB Reel 1385141564691869_122121047895563365 + Story 1877354276915115) | CARROSSEL PALIO 99 pronto (artes/2026-12-28-palio), ADIADO pelo filho do dono para a volta do recesso: trocar "chegou no domingo / hoje de manhã" na legenda antes de postar · 18h40 VÍDEO AGRADECIMENTO + RECESSO ✅ (IG Reel 18222416950362951 · FB Reel 1385141564691869_122121225939563365) | — |
-| Ter 29/12 | RECESSO (Story: o dono posta a arte da bateria) · 12h CARROSSEL ANO NOVO (hodômetro + champanhe) AUTORIZADO — artes/2026-12-28-ano-novo-criativo/carrossel | — | — | — |
+| Ter 29/12 | RECESSO · 8h Story arte bateria (IG+FB) · 9h Zé pescando (Reel+Story IG/FB) · 12h CARROSSEL ANO NOVO (hodômetro + champanhe) AUTORIZADO — artes/2026-12-28-ano-novo-criativo/carrossel | — | — | — |
+| Qua 30/12 | RECESSO · 8h Story arte bateria (IG+FB) · 9h Zé praia/caipirinha "bebeu, não dirige" (Reel+Story IG/FB) | — | — | — |
+| Qui 31/12 | RECESSO · 8h Story arte bateria (IG+FB) · 9h Zé rede/Ano Novo "bocejo no volante" (Reel+Story IG/FB) | — | — | — |
 
 Material que a loja precisa mandar: seg = vídeo do CARRO 1 + fotos das peças; qua = vídeo do CARRO 2 + fotos;
 qui = mais 2 ou 3 fotos de motores; sex/sáb cedo = vídeo de fim de semana. Peças do Palio: carrossel quando vierem fotos.
