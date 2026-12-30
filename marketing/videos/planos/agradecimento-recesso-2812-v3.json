@@ -1,0 +1,355 @@
+{
+ "_obs": "Agradecimento + recesso (gravado 28/12), versão completa v3. Gancho P&B com palavra vermelha; cor volta no 'só até segunda'.",
+ "saida": "agradecimento-recesso-2812-v3.mp4",
+ "clipes": [
+  {
+   "id": "A1",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0867.mov",
+   "ini": 0.9,
+   "fim": 6.64,
+   "pb": true
+  },
+  {
+   "id": "A2",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0867.mov",
+   "ini": 6.64,
+   "fim": 11.4
+  },
+  {
+   "id": "B1",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0869.mov",
+   "ini": 1.15,
+   "fim": 4.15
+  },
+  {
+   "id": "B2",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0869.mov",
+   "ini": 4.25,
+   "fim": 9.3
+  },
+  {
+   "id": "C1",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0870.mov",
+   "ini": 1.45,
+   "fim": 3.25
+  },
+  {
+   "id": "C2",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0870.mov",
+   "ini": 3.75,
+   "fim": 5.15
+  },
+  {
+   "id": "C3",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0870.mov",
+   "ini": 5.2,
+   "fim": 10.43
+  },
+  {
+   "id": "D1",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0874.mov",
+   "ini": 0.85,
+   "fim": 9.15
+  },
+  {
+   "id": "D2",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0874.mov",
+   "ini": 10.3,
+   "fim": 11.6
+  },
+  {
+   "id": "D3",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0874.mov",
+   "ini": 12.0,
+   "fim": 13.4
+  },
+  {
+   "id": "D4",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0874.mov",
+   "ini": 14.15,
+   "fim": 15.4
+  },
+  {
+   "id": "E",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/0876.mov",
+   "ini": 0.0,
+   "fim": 6.0,
+   "mudo": true,
+   "desfoque": true
+  }
+ ],
+ "enq": {
+  "A1": {
+   "z": [
+    1.02,
+    1.14
+   ],
+   "topo": 0.22
+  },
+  "A2": {
+   "z": [
+    1.08,
+    1.16
+   ],
+   "topo": 0.22
+  },
+  "B1": {
+   "z": [
+    1.0,
+    1.0
+   ],
+   "topo": 0.24
+  },
+  "B2": {
+   "z": [
+    1.0,
+    1.04
+   ],
+   "topo": 0.24
+  },
+  "C1": {
+   "z": [
+    1.0,
+    1.0
+   ],
+   "topo": 0.24
+  },
+  "C2": {
+   "z": [
+    1.0,
+    1.0
+   ],
+   "topo": 0.24
+  },
+  "C3": {
+   "z": [
+    1.0,
+    1.0
+   ],
+   "topo": 0.24
+  },
+  "D1": {
+   "z": [
+    1.1,
+    1.18
+   ],
+   "topo": 0.22
+  },
+  "D2": {
+   "z": [
+    1.15,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "D3": {
+   "z": [
+    1.12,
+    1.18
+   ],
+   "topo": 0.22
+  },
+  "D4": {
+   "z": [
+    1.14,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "E": {
+   "z": [
+    1.0,
+    1.06
+   ],
+   "topo": 0.22
+  }
+ },
+ "eventos": {
+  "A1": [
+   {
+    "tipo": "frente",
+    "ini": 1.25,
+    "fim": 3.4,
+    "txt": "FECHAR",
+    "topo": "A GENTE VAI",
+    "cor": "vermelho",
+    "som": "boom"
+   }
+  ],
+  "A2": [
+   {
+    "tipo": "frente",
+    "ini": 7.05,
+    "fim": 8.7,
+    "txt": "SEGUNDA",
+    "topo": "SÓ ATÉ",
+    "flash": true,
+    "som": "boom"
+   },
+   {
+    "tipo": "atras",
+    "ini": 9.5,
+    "fim": 11.35,
+    "txt": "RECESSO",
+    "topo": "É O NOSSO",
+    "pal": [
+     "nosso",
+     "receso"
+    ],
+    "som": "whoosh"
+   }
+  ],
+  "B1": [],
+  "B2": [],
+  "C1": [],
+  "C2": [],
+  "C3": [],
+  "D1": [
+   {
+    "tipo": "frente",
+    "ini": 0.9,
+    "fim": 2.2,
+    "txt": "2027",
+    "topo": "EM",
+    "flash": true,
+    "som": "boom"
+   },
+   {
+    "tipo": "atras",
+    "ini": 2.25,
+    "fim": 3.6,
+    "txt": "COM TUDO",
+    "topo": "A GENTE VOLTA",
+    "pal": [
+     "a",
+     "gente",
+     "volta",
+     "com",
+     "tudo,"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 3.7,
+    "fim": 5.15,
+    "objs": [
+     "motor",
+     "cambio"
+    ],
+    "rotulo": "MAIS PEÇA",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "atras",
+    "ini": 5.25,
+    "fim": 7.1,
+    "txt": "RÁPIDO",
+    "topo": "ATENDIMENTO",
+    "pal": [
+     "atendimento",
+     "mais",
+     "rápido,"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 7.2,
+    "fim": 8.5,
+    "objs": [
+     "caixa"
+    ],
+    "rotulo": "ENVIAMOS PARA TODO O BRASIL",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 8.55,
+    "fim": 9.1,
+    "objs": [
+     "escudo"
+    ],
+    "rotulo": "COM GARANTIA",
+    "som": "carimbo"
+   }
+  ],
+  "D2": [
+   {
+    "tipo": "frente",
+    "ini": 10.35,
+    "fim": 11.55,
+    "txt": "FELIZ",
+    "topo": "",
+    "rodape": "ANO NOVO!",
+    "flash": true,
+    "som": "boom"
+   }
+  ],
+  "D3": [
+   {
+    "tipo": "atras",
+    "ini": 12.05,
+    "fim": 13.35,
+    "txt": "04/01",
+    "topo": "VOLTAMOS DIA",
+    "pal": [
+     "segunda",
+     "-feira,",
+     "dia",
+     "4,"
+    ],
+    "som": "whoosh"
+   }
+  ],
+  "D4": [
+   {
+    "tipo": "atras",
+    "ini": 14.2,
+    "fim": 15.35,
+    "txt": "JUNTOS",
+    "topo": "ESTAMOS",
+    "pal": [
+     "estamos",
+     "juntos",
+     "de",
+     "volta."
+    ],
+    "som": "boom"
+   }
+  ],
+  "E": []
+ },
+ "destaque": [
+  "VAREJÃO",
+  "FECHAR",
+  "SEGUNDA",
+  "RECESSO",
+  "CLAUDENIR",
+  "CLIENTE",
+  "2026",
+  "CORAÇÃO",
+  "PEÇA",
+  "INDICAÇÃO",
+  "WHATSAPP",
+  "2027",
+  "TUDO",
+  "RÁPIDO",
+  "BRASIL",
+  "GARANTIA",
+  "FELIZ",
+  "NOVO",
+  "JUNTOS"
+ ],
+ "troca_texto": {
+  "RECESO": "RECESSO",
+  "-FEIRA": "FEIRA",
+  "-FEIRA,": "FEIRA,",
+  "NÓS": "A GENTE"
+ },
+ "cartao_linhas": [
+  "VOLTAMOS SEGUNDA 04/01",
+  "FELIZ ANO NOVO!"
+ ],
+ "cartao_rodape": "OBRIGADO PELA CONFIANÇA EM 2026"
+}

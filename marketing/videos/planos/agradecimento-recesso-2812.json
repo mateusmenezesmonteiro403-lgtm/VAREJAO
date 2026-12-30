@@ -1,0 +1,260 @@
+{
+ "_obs": "Agradecimento + recesso (gravado 28/12). Gancho P&B com letra vermelha; cor volta no 'mas é só até segunda'. Cortes com punch-in a cada frase; pátio aberto (0.5x) para mostrar o tamanho da loja.",
+ "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/agr28/fonte.mp4",
+ "saida": "marketing/videos/prontos/agradecimento-recesso-2812.mp4",
+ "manter": [
+  {
+   "a": 0,
+   "b": 50.92
+  }
+ ],
+ "cartao_final_seg": 2.6,
+ "legenda_y": 1300,
+ "legendas": [
+  {
+   "ini": 0.3,
+   "fim": 5.72,
+   "texto": "A GENTE VAI FECHAR!",
+   "destaque": "vermelho",
+   "tam": 112,
+   "y": 1180
+  },
+  {
+   "ini": 5.81,
+   "fim": 8.14,
+   "texto": "MAS É SÓ ATÉ SEGUNDA!",
+   "destaque": true,
+   "tam": 94
+  },
+  {
+   "ini": 8.21,
+   "fim": 10.57,
+   "texto": "É O NOSSO RECESSO DE FIM DE ANO",
+   "destaque": false,
+   "tam": 80
+  },
+  {
+   "ini": 11.9,
+   "fim": 13.44,
+   "texto": "EU SOU O CLAUDENIR",
+   "destaque": true,
+   "tam": 86
+  },
+  {
+   "ini": 13.51,
+   "fim": 15.84,
+   "texto": "E QUERO AGRADECER A CADA CLIENTE",
+   "destaque": false,
+   "tam": 78
+  },
+  {
+   "ini": 15.91,
+   "fim": 18.97,
+   "texto": "QUE CONFIOU NO VAREJÃO EM 2026",
+   "destaque": true,
+   "tam": 78
+  },
+  {
+   "ini": 19.04,
+   "fim": 20.0,
+   "texto": "DE CORAÇÃO!",
+   "destaque": true,
+   "tam": 104
+  },
+  {
+   "ini": 20.07,
+   "fim": 23.8,
+   "texto": "CADA PEÇA QUE SAIU DAQUI",
+   "destaque": false,
+   "tam": 82
+  },
+  {
+   "ini": 23.87,
+   "fim": 25.3,
+   "texto": "CADA INDICAÇÃO",
+   "destaque": true,
+   "tam": 92
+  },
+  {
+   "ini": 25.37,
+   "fim": 26.87,
+   "texto": "CADA MENSAGEM NO WHATSAPP",
+   "destaque": false,
+   "tam": 80
+  },
+  {
+   "ini": 26.94,
+   "fim": 29.24,
+   "texto": "FOI ISSO QUE FEZ A GENTE CRESCER",
+   "destaque": true,
+   "tam": 80
+  },
+  {
+   "ini": 29.31,
+   "fim": 31.44,
+   "texto": "EM 2027…",
+   "destaque": true,
+   "tam": 110
+  },
+  {
+   "ini": 31.51,
+   "fim": 32.9,
+   "texto": "A GENTE VOLTA COM TUDO!",
+   "destaque": false,
+   "tam": 88
+  },
+  {
+   "ini": 32.97,
+   "fim": 34.5,
+   "texto": "MAIS PEÇA",
+   "destaque": true,
+   "tam": 104
+  },
+  {
+   "ini": 34.57,
+   "fim": 36.5,
+   "texto": "ATENDIMENTO MAIS RÁPIDO",
+   "destaque": false,
+   "tam": 84
+  },
+  {
+   "ini": 36.57,
+   "fim": 37.84,
+   "texto": "ENVIAMOS PARA TODO O BRASIL",
+   "destaque": true,
+   "tam": 80
+  },
+  {
+   "ini": 37.91,
+   "fim": 39.67,
+   "texto": "COM GARANTIA!",
+   "destaque": false,
+   "tam": 96
+  },
+  {
+   "ini": 39.74,
+   "fim": 41.4,
+   "texto": "FELIZ ANO NOVO!",
+   "destaque": true,
+   "tam": 108
+  },
+  {
+   "ini": 41.47,
+   "fim": 43.54,
+   "texto": "VOLTAMOS SEGUNDA, DIA 04/01",
+   "destaque": false,
+   "tam": 82
+  },
+  {
+   "ini": 43.61,
+   "fim": 44.87,
+   "texto": "ESTAMOS JUNTOS!",
+   "destaque": true,
+   "tam": 98
+  },
+  {
+   "ini": 44.95,
+   "fim": 47.4,
+   "texto": "OBRIGADO, UNAÍ!",
+   "destaque": true,
+   "tam": 100,
+   "y": 300
+  }
+ ],
+ "chamada": {
+  "ini": 47.5,
+  "fim": 50.92
+ },
+ "sfx": [
+  {
+   "t": 0.3,
+   "som": "impacto",
+   "vol": 0.5
+  },
+  {
+   "t": 5.77,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 5.8,
+   "som": "brilho",
+   "vol": 0.4
+  },
+  {
+   "t": 10.6,
+   "som": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 20.033,
+   "som": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 29.267,
+   "som": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 44.9,
+   "som": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 13.467,
+   "som": "pop",
+   "vol": 0.2
+  },
+  {
+   "t": 19.0,
+   "som": "pop",
+   "vol": 0.2
+  },
+  {
+   "t": 23.833,
+   "som": "pop",
+   "vol": 0.2
+  },
+  {
+   "t": 26.9,
+   "som": "pop",
+   "vol": 0.2
+  },
+  {
+   "t": 31.467,
+   "som": "pop",
+   "vol": 0.2
+  },
+  {
+   "t": 32.933,
+   "som": "pop",
+   "vol": 0.2
+  },
+  {
+   "t": 36.533,
+   "som": "pop",
+   "vol": 0.2
+  },
+  {
+   "t": 37.867,
+   "som": "pop",
+   "vol": 0.2
+  },
+  {
+   "t": 41.433,
+   "som": "pop",
+   "vol": 0.2
+  },
+  {
+   "t": 39.7,
+   "som": "brilho",
+   "vol": 0.35
+  },
+  {
+   "t": 50.85,
+   "som": "impacto",
+   "vol": 0.4
+  }
+ ]
+}

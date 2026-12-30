@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../marketing/videos/roteiros/modelos/estilo.css">
+<style>
+.passo{border:3px solid #111;border-radius:14px;padding:10px 16px;margin:12px 0;page-break-inside:avoid}
+.passo h3{margin:0 0 6px;font-size:17px}
+.num{display:inline-block;background:#FCD106;border:2px solid #111;border-radius:50%;width:30px;height:30px;text-align:center;line-height:28px;font-weight:900;margin-right:8px}
+.alerta{background:#ffe3e3;border:3px solid #c00;border-radius:12px;padding:10px 14px;margin:12px 0;font-weight:700}
+.dica{background:#fff6c7;border-left:6px solid #FCD106;padding:6px 12px;margin:8px 0}
+ol li,ul li{margin:4px 0}
+code{background:#eee;padding:1px 5px;border-radius:4px}
+</style></head><body>
+<div class="topo"><img src="../../marketing/marca/logo-original.jpg"><div><h1>Atendente no WhatsApp: passo a passo</h1><div class="sub">Fácil, um passo de cada vez. Faça no computador, com calma. Leva mais ou menos 1 hora.</div></div></div>
+
+<div class="alerta">🔒 REGRA DE OURO: as chaves e senhas que aparecerem aqui são como a chave da loja.<br>
+NÃO mande para ninguém: nem para o Claude, nem no WhatsApp, nem por e-mail. Você mesmo cola no lugar certo.<br>
+A Meta e a Anthropic nunca pedem senha ou código por mensagem. Se alguém pedir, é golpe.</div>
+
+<h2>O que você vai precisar</h2>
+<ul>
+<li>💻 Um computador com internet.</li>
+<li>👤 O login do Facebook que administra a Página do Varejão.</li>
+<li>📱 O celular do Claudenir por perto (para receber códigos).</li>
+<li>💳 Um cartão de crédito da loja (para a IA, cobrança só pelo uso, centavos).</li>
+<li>📝 Um papel para anotar quais passos já fez (só os passos, não as chaves!).</li>
+</ul>
+
+<h2>Parte 1 · A casa do robô (Meta para desenvolvedores)</h2>
+
+<div class="passo"><h3><span class="num">1</span>Entrar no site da Meta para desenvolvedores</h3>
+<ol><li>Abra o navegador e entre em <code>developers.facebook.com</code>.</li>
+<li>Clique em <b>Entrar</b> (ou "Log in") com o Facebook que cuida da Página do Varejão.</li>
+<li>Se pedir para "se registrar como desenvolvedor", aceite. Vai pedir o número do celular: coloque e digite o código que chegar.</li></ol></div>
+
+<div class="passo"><h3><span class="num">2</span>Criar o aplicativo</h3>
+<ol><li>Clique em <b>Meus aplicativos</b> (My Apps) e depois em <b>Criar aplicativo</b> (Create App).</li>
+<li>Nome: <code>Varejao Atendente</code>. E-mail: o da loja.</li>
+<li>Quando perguntar o que o app vai fazer, escolha a opção do <b>WhatsApp</b> ("Conectar-se com clientes pelo WhatsApp").</li>
+<li>Quando pedir o "portfólio empresarial", escolha o do <b>Varejão</b> (o mesmo dos anúncios).</li>
+<li>Clique em <b>Criar</b>. Pode pedir a senha do Facebook de novo: é normal, é o site da Meta.</li></ol>
+<div class="dica">💡 Os nomes dos botões podem mudar um pouquinho. Procure sempre a palavra <b>WhatsApp</b>.</div></div>
+
+<div class="passo"><h3><span class="num">3</span>Pegar o número de teste</h3>
+<ol><li>No menu da esquerda, clique em <b>WhatsApp → Configuração da API</b> (API Setup).</li>
+<li>A Meta dá um <b>número de teste grátis</b>. Vamos testar com ele primeiro, sem mexer no número da loja.</li>
+<li>Em "Para" (To), clique em <b>Gerenciar lista de números</b> e adicione o <b>seu</b> celular e o do <b>Claudenir</b>. Cada um recebe um código no WhatsApp: digite o código.</li>
+<li>Clique em <b>Enviar mensagem</b>. Se chegar um "Hello World" no seu WhatsApp, deu certo! 🎉</li>
+<li>📝 Anote no papel (isso não é segredo): o <b>ID do número de telefone</b> (Phone number ID) que aparece nessa tela.</li></ol></div>
+
+<div class="passo"><h3><span class="num">4</span>Criar a chave que não vence (token permanente)</h3>
+<ol><li>Entre em <code>business.facebook.com</code> → <b>Configurações</b> → <b>Usuários → Usuários do sistema</b>.</li>
+<li>Clique em <b>Adicionar</b>. Nome: <code>robo-atendente</code>. Função: <b>Administrador</b>.</li>
+<li>Clique em <b>Atribuir ativos</b> → escolha o app <code>Varejao Atendente</code> → marque <b>controle total</b>.</li>
+<li>Clique em <b>Gerar token</b> → escolha o app → marque <code>whatsapp_business_messaging</code> e <code>whatsapp_business_management</code> → validade <b>Nunca</b>.</li>
+<li>Vai aparecer um código enorme. <b>Copie e guarde num lugar seguro do computador</b> (por exemplo, um arquivo no pen drive da loja). Ele só aparece uma vez.</li></ol>
+<div class="alerta">🔒 Esse token é a chave do WhatsApp da loja. Não mande para ninguém.</div></div>
+
+<h2>Parte 2 · O cérebro do robô (Anthropic)</h2>
+
+<div class="passo"><h3><span class="num">5</span>Criar a chave da IA</h3>
+<ol><li>Entre em <code>console.anthropic.com</code> e crie a conta com o e-mail da loja.</li>
+<li>Vá em <b>Billing</b> (cobrança), coloque o cartão e adicione um crédito pequeno (por exemplo, US$ 10). Ative o aviso de limite para não ter susto.</li>
+<li>Vá em <b>API Keys</b> → <b>Create Key</b>. Nome: <code>varejao-whatsapp</code>.</li>
+<li>Copie a chave (começa com <code>sk-ant-</code>) e guarde junto com o token do passo 4.</li></ol>
+<div class="alerta">🔒 Essa chave gasta o cartão da loja. Não mande para ninguém.</div></div>
+
+<h2>Parte 3 · Guardar as chaves no cofre (Supabase)</h2>
+
+<div class="passo"><h3><span class="num">6</span>Colocar as chaves no cofre do sistema da loja</h3>
+<ol><li>Entre em <code>supabase.com</code> e abra o projeto <b>varejao-gestao</b> (o mesmo do sistema da loja).</li>
+<li>No menu, vá em <b>Edge Functions</b> → <b>Secrets</b> (segredos).</li>
+<li>Crie um segredo de cada vez, clicando em <b>Add new secret</b>:
+<table><tr><th>Nome (escreve igualzinho)</th><th>Valor</th></tr>
+<tr><td><code>WHATSAPP_TOKEN</code></td><td>o token do passo 4</td></tr>
+<tr><td><code>WHATSAPP_PHONE_ID</code></td><td>o ID do número do passo 3</td></tr>
+<tr><td><code>ANTHROPIC_API_KEY</code></td><td>a chave do passo 5</td></tr>
+<tr><td><code>VERIFY_TOKEN</code></td><td>uma palavra secreta que você inventar (ex.: nome de um bicho + 4 números)</td></tr>
+<tr><td><code>NUMERO_DONO</code></td><td>o WhatsApp do Claudenir só com números, com 55 e DDD (ex.: 5538999999999)</td></tr>
+</table></li>
+<li>Clique em <b>Save</b>. Pronto: as chaves ficam guardadas no cofre, e nem o Claude vê.</li></ol></div>
+
+<div class="passo"><h3><span class="num">7</span>Avisar o Claude</h3>
+<p>Mande para o Claude só isto: <b>"Fiz até o passo 7."</b> (sem chave nenhuma!)<br>
+O Claude entrega o programa do atendente pronto e o resto do passo a passo: colocar o programa no ar, ligar a Meta ao programa (webhook) e fazer o primeiro teste com o número de teste.</p></div>
+
+<h2>Depois do teste</h2>
+<ul>
+<li>Quando o atendente estiver funcionando bem no número de teste, a gente liga o <b>número da loja</b>. O Claude faz um passo a passo só dessa parte, porque precisa de cuidado para não perder as conversas.</li>
+<li>Quanto mais peça cadastrada no sistema da loja (com valor), menos o atendente precisa perguntar para o Claudenir.</li>
+</ul>
+<p class="sub">Varejão Peças Usadas · documento sem senhas e sem chaves.</p>
+</body></html>

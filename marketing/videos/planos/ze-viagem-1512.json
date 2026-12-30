@@ -1,0 +1,30 @@
+{
+  "fonte": "marketing/videos/fontes/ze-viagem-1512-canva.mp4",
+  "saida": "marketing/videos/prontos/ze-viagem-1512.mp4",
+  "manter": [{"a": 0, "b": 14.0}],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.0, "fim": 2.4, "texto": "VAI PEGAR ESTRADA NO FIM DE ANO?", "destaque": true, "tam": 90, "y": 1010},
+    {"ini": 3.1, "fim": 4.5, "texto": "CONFERE O PNEU", "destaque": true},
+    {"ini": 4.5, "fim": 5.5, "texto": "O ESTEPE", "destaque": true},
+    {"ini": 5.5, "fim": 6.4, "texto": "O ÓLEO", "destaque": true},
+    {"ini": 6.4, "fim": 7.6, "texto": "E A ÁGUA DO RADIADOR", "destaque": true},
+    {"ini": 7.7, "fim": 9.6, "texto": "FALTOU PEÇA?"},
+    {"ini": 9.7, "fim": 12.2, "texto": "PASSA NO VAREJÃO ANTES DE VIAJAR!", "destaque": true, "tam": 80, "y": 60},
+    {"ini": 12.2, "fim": 14.0, "texto": "BOA VIAGEM!", "destaque": true, "tam": 80, "y": 60}
+  ],
+  "chamada": {"ini": 9.7, "fim": 14.0},
+  "sfx": [
+    {"t": 0.0, "som": "impacto", "vol": 0.45},
+    {"t": 3.1, "som": "pop", "vol": 0.3},
+    {"t": 4.5, "som": "pop", "vol": 0.3},
+    {"t": 5.5, "som": "pop", "vol": 0.3},
+    {"t": 6.4, "som": "pop", "vol": 0.3},
+    {"t": 7.7, "som": "tique", "vol": 0.3},
+    {"t": 9.7, "som": "whoosh", "vol": 0.3},
+    {"t": 12.2, "som": "brilho", "vol": 0.35},
+    {"t": 13.95, "som": "whoosh", "vol": 0.45},
+    {"t": 14.15, "som": "impacto", "vol": 0.4}
+  ]
+}

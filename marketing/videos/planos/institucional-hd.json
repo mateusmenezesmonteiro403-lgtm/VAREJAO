@@ -1,0 +1,10 @@
+{
+  "_obs": "Vídeo institucional do Claudenir (gravação HD 4K de 02/12). fonte = caminho local do .mov (não versionado). Tempos em segundos do arquivo original.",
+  "clipes": [
+    {"id": "IMG_3815", "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/hd/src/IMG_3815.mov", "ini": 0.15, "fim": 3.55},
+    {"id": "IMG_3812", "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/hd/src/IMG_3812.mov", "ini": 0.95, "fim": 8.05},
+    {"id": "IMG_3817", "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/hd/src/IMG_3817.mov", "ini": 1.0, "fim": 7.45},
+    {"id": "IMG_3824", "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/hd/src/IMG_3824.mov", "ini": 0.85, "fim": 9.45},
+    {"id": "IMG_3826", "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/hd/src/IMG_3826.mov", "ini": 1.45, "fim": 5.05}
+  ]
+}

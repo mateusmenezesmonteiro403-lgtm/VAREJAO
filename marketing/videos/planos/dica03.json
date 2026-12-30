@@ -1,0 +1,32 @@
+{
+  "fonte": "marketing/videos/fontes/dica03-cambio-canva.mp4",
+  "saida": "marketing/videos/prontos/dica03-cambio.mp4",
+  "manter": [[0, 15.083]],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.00, "fim": 1.75, "texto": "3 SINAIS QUE SEU CÂMBIO VAI QUEBRAR", "destaque": true, "tam": 96, "y": 1100},
+    {"ini": 1.80, "fim": 3.30, "texto": "TÁ PEDINDO SOCORRO?"},
+    {"ini": 3.52, "fim": 4.70, "texto": "1. MARCHA ARRANHANDO", "destaque": true},
+    {"ini": 4.82, "fim": 5.95, "texto": "2. BARULHO ESTRANHO", "destaque": true},
+    {"ini": 6.04, "fim": 7.80, "texto": "3. ÓLEO VAZANDO EMBAIXO DO CARRO", "destaque": true},
+    {"ini": 8.06, "fim": 9.55, "texto": "NÃO ESPERA QUEBRAR DE VEZ!"},
+    {"ini": 9.70, "fim": 11.10, "texto": "CÂMBIO USADO COM NOTA"},
+    {"ini": 11.10, "fim": 13.36, "texto": "E PROCEDÊNCIA É NO VAREJÃO!", "destaque": true},
+    {"ini": 13.40, "fim": 15.08, "texto": "SALVA E MANDA PRA QUEM PRECISA!", "tam": 78, "y": 250}
+  ],
+  "chamada": {"ini": 13.40, "fim": 15.08},
+  "sfx": [
+    {"t": 0.00, "som": "impacto", "vol": 0.6},
+    {"t": 0.00, "som": "whoosh", "vol": 0.4},
+    {"t": 1.80, "som": "alerta", "vol": 0.2},
+    {"t": 3.52, "som": "pop", "vol": 0.3},
+    {"t": 4.82, "som": "pop", "vol": 0.3},
+    {"t": 6.04, "som": "pop", "vol": 0.3},
+    {"t": 7.85, "som": "whoosh", "vol": 0.4},
+    {"t": 9.65, "som": "whoosh", "vol": 0.35},
+    {"t": 13.40, "som": "ding", "vol": 0.4},
+    {"t": 15.00, "som": "whoosh", "vol": 0.45},
+    {"t": 15.20, "som": "impacto", "vol": 0.4}
+  ]
+}

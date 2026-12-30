@@ -1,0 +1,25 @@
+{
+  "fonte": "marketing/videos/fontes/ze-freio-2112-canva.mp4",
+  "saida": "marketing/videos/prontos/ze-freio-2112.mp4",
+  "manter": [{"a": 0, "b": 14.0}],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.0, "fim": 3.2, "texto": "FREIO CHIANDO?", "destaque": true, "tam": 96, "y": 1010},
+    {"ini": 3.3, "fim": 5.9, "texto": "PODE SER A PASTILHA GASTA", "destaque": true},
+    {"ini": 6.0, "fim": 8.0, "texto": "NÃO DEIXA PRA DEPOIS!", "destaque": true},
+    {"ini": 8.1, "fim": 10.1, "texto": "⚠️ FREIO É SEGURANÇA!", "destaque": true, "tam": 80},
+    {"ini": 10.2, "fim": 14.0, "texto": "PEÇA? TEM NO VAREJÃO!", "destaque": true, "tam": 80, "y": 60}
+  ],
+  "chamada": {"ini": 10.2, "fim": 14.0},
+  "sfx": [
+    {"t": 0.0, "som": "impacto", "vol": 0.45},
+    {"t": 3.3, "som": "pop", "vol": 0.3},
+    {"t": 6.0, "som": "pop", "vol": 0.3},
+    {"t": 8.1, "som": "tique", "vol": 0.3},
+    {"t": 10.2, "som": "whoosh", "vol": 0.3},
+    {"t": 12.6, "som": "brilho", "vol": 0.35},
+    {"t": 13.95, "som": "whoosh", "vol": 0.45},
+    {"t": 14.15, "som": "impacto", "vol": 0.4}
+  ]
+}

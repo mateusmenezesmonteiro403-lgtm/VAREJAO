@@ -1,0 +1,289 @@
+{
+ "_obs": "Chegou no pátio: Peugeot 206 (gravado 15/12 pelo Claudenir, roteiro carro1-1512).",
+ "saida": "carro-206-1512.mp4",
+ "clipes": [
+  {
+   "id": "IMG_4126",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4126.mov",
+   "ini": 1.1,
+   "fim": 4.45
+  },
+  {
+   "id": "IMG_4127",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4127.mov",
+   "ini": 1.6,
+   "fim": 3.75
+  },
+  {
+   "id": "IMG_4135",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4135.mov",
+   "ini": 1.1,
+   "fim": 8.1
+  },
+  {
+   "id": "IMG_4141",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4141.mov",
+   "ini": 1.1,
+   "fim": 4.2
+  },
+  {
+   "id": "IMG_4144",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4144.mov",
+   "ini": 1.1,
+   "fim": 6.6
+  },
+  {
+   "id": "IMG_4146",
+   "fonte": "/tmp/claude-0/-home-user-VAREJAO/12f42fd8-54e5-5a30-a390-f1c35ad079d8/scratchpad/v1512/4146.mov",
+   "ini": 1.0,
+   "fim": 3.0
+  }
+ ],
+ "enq": {
+  "IMG_4126": {
+   "z": [
+    1.12,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "IMG_4127": {
+   "z": [
+    1.12,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "IMG_4135": {
+   "z": [
+    1.12,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "IMG_4141": {
+   "z": [
+    1.12,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "IMG_4144": {
+   "z": [
+    1.12,
+    1.2
+   ],
+   "topo": 0.22
+  },
+  "IMG_4146": {
+   "z": [
+    1.12,
+    1.2
+   ],
+   "topo": 0.22
+  }
+ },
+ "eventos": {
+  "IMG_4126": [
+   {
+    "tipo": "atras",
+    "ini": 1.1,
+    "fim": 2.4,
+    "txt": "206",
+    "topo": "CHEGOU NO PÁTIO",
+    "pal": [
+     "esse",
+     "chegou",
+     "longe"
+    ],
+    "som": "boom"
+   },
+   {
+    "tipo": "atras",
+    "ini": 2.66,
+    "fim": 4.45,
+    "txt": "INTEIRO",
+    "topo": "NÃO SAI",
+    "pal": [
+     "não",
+     "sai",
+     "inteiro",
+     "mais",
+     "daqui."
+    ],
+    "som": "whoosh"
+   }
+  ],
+  "IMG_4127": [
+   {
+    "tipo": "atras",
+    "ini": 1.6,
+    "fim": 2.75,
+    "txt": "PEUGEOT",
+    "topo": "QUEM TEM",
+    "pal": [
+     "quem",
+     "tem",
+     "peugeot,"
+    ],
+    "som": "boom"
+   },
+   {
+    "tipo": "frente",
+    "ini": 2.8,
+    "fim": 3.75,
+    "txt": "ATENÇÃO",
+    "topo": "PRESTA",
+    "som": "carimbo"
+   }
+  ],
+  "IMG_4135": [
+   {
+    "tipo": "objeto",
+    "ini": 1.1,
+    "fim": 1.8,
+    "objs": [
+     "motor"
+    ],
+    "rotulo": "MOTOR",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 1.86,
+    "fim": 3.28,
+    "objs": [
+     "cambio"
+    ],
+    "rotulo": "CAIXA DE MARCHA",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 3.32,
+    "fim": 4.7,
+    "objs": [
+     "farol"
+    ],
+    "rotulo": "FAROL",
+    "som": "whoosh"
+   },
+   {
+    "tipo": "atras",
+    "ini": 4.78,
+    "fim": 5.95,
+    "txt": "CAPÔ",
+    "pal": [
+     "capô,"
+    ],
+    "som": "whoosh"
+   },
+   {
+    "tipo": "atras",
+    "ini": 6.0,
+    "fim": 7.2,
+    "txt": "PARA-CHOQUE",
+    "pal": [
+     "para-choque,"
+    ],
+    "som": "swoosh_reverso",
+    "lado": -1
+   },
+   {
+    "tipo": "atras",
+    "ini": 7.28,
+    "fim": 8.1,
+    "txt": "PORTAS",
+    "pal": [
+     "portas."
+    ],
+    "som": "whoosh"
+   }
+  ],
+  "IMG_4141": [
+   {
+    "tipo": "objeto",
+    "ini": 1.4,
+    "fim": 4.2,
+    "objs": [
+     "escudo"
+    ],
+    "rotulo": "NOTA FISCAL E 90 DIAS DE GARANTIA",
+    "som": "carimbo"
+   }
+  ],
+  "IMG_4144": [
+   {
+    "tipo": "atras",
+    "ini": 1.1,
+    "fim": 3.85,
+    "txt": "206",
+    "topo": "PEÇA DE PEUGEOT",
+    "pal": [
+     "está",
+     "precisando",
+     "de",
+     "peças",
+     "do",
+     "peugeot",
+     "206?"
+    ],
+    "som": "boom"
+   },
+   {
+    "tipo": "objeto",
+    "ini": 3.95,
+    "fim": 6.6,
+    "objs": [
+     "whatsapp"
+    ],
+    "rotulo": "LINK DO WHATSAPP NA BIO",
+    "som": "pop"
+   }
+  ],
+  "IMG_4146": [
+   {
+    "tipo": "objeto",
+    "ini": 1.0,
+    "fim": 3.0,
+    "objs": [
+     "caixa"
+    ],
+    "rotulo": "ENVIAMOS PARA TODO O BRASIL",
+    "som": "whoosh"
+   }
+  ]
+ },
+ "destaque": [
+  "VAREJÃO",
+  "PEUGEOT",
+  "206",
+  "HOJE",
+  "INTEIRO",
+  "ATENÇÃO",
+  "MOTOR",
+  "CAIXA",
+  "FAROL",
+  "CAPÔ",
+  "PARA-CHOQUE",
+  "PORTAS",
+  "NOTA",
+  "FISCAL",
+  "90",
+  "GARANTIA",
+  "WHATSAPP",
+  "BIO",
+  "BRASIL"
+ ],
+ "troca_texto": {
+  "LONGE": "HOJE",
+  "ESTÁ": "TÁ",
+  "CHAME": "CHAMA",
+  "PARA": "PRO"
+ },
+ "cartao_linhas": [
+  "PEUGEOT 206",
+  "90 DIAS DE GARANTIA"
+ ],
+ "cartao_rodape": "LINK DO WHATSAPP NA BIO"
+}

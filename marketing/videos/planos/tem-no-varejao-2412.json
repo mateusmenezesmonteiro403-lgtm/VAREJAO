@@ -1,0 +1,169 @@
+{
+  "fonte": "marketing/videos/fontes/tem-no-varejao-base.mp4",
+  "saida": "marketing/videos/prontos/tem-no-varejao-2412.mp4",
+  "manter": [
+    {
+      "a": 0,
+      "b": 20.9
+    }
+  ],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 560,
+  "legendas": [
+    {
+      "ini": 0.0,
+      "fim": 2.18,
+      "texto": "PRECISANDO DE LANTERNA?",
+      "destaque": true,
+      "tam": 88,
+      "y": 470
+    },
+    {
+      "ini": 2.2,
+      "fim": 4.38,
+      "texto": "E FAROL?",
+      "destaque": true,
+      "tam": 88,
+      "y": 470
+    },
+    {
+      "ini": 4.4,
+      "fim": 6.58,
+      "texto": "GRADE E PARA-CHOQUE?",
+      "destaque": true,
+      "tam": 88,
+      "y": 470
+    },
+    {
+      "ini": 6.6,
+      "fim": 8.78,
+      "texto": "MANIVELA DE VIDRO?",
+      "destaque": true,
+      "tam": 88,
+      "y": 470
+    },
+    {
+      "ini": 8.8,
+      "fim": 10.98,
+      "texto": "SUSPENSÃO?",
+      "destaque": true,
+      "tam": 88,
+      "y": 470
+    },
+    {
+      "ini": 11.0,
+      "fim": 13.18,
+      "texto": "CABEÇOTE E MOTOR?",
+      "destaque": true,
+      "tam": 88,
+      "y": 470
+    },
+    {
+      "ini": 13.2,
+      "fim": 15.38,
+      "texto": "PEÇA DE ACABAMENTO?",
+      "destaque": true,
+      "tam": 88,
+      "y": 470
+    },
+    {
+      "ini": 15.45,
+      "fim": 17.6,
+      "texto": "PRECISOU? TEM NO VAREJÃO!",
+      "destaque": true,
+      "tam": 84,
+      "y": 260
+    }
+  ],
+  "chamada": {
+    "ini": 17.6,
+    "fim": 20.9
+  },
+  "sfx": [
+    {
+      "t": 0.0,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 0.85,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 2.2,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 3.05,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 4.4,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 5.25,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 6.6,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 7.45,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 8.8,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 9.65,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 11.0,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 11.85,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 13.2,
+      "som": "whoosh",
+      "vol": 0.25
+    },
+    {
+      "t": 14.05,
+      "som": "impacto",
+      "vol": 0.5
+    },
+    {
+      "t": 15.4,
+      "som": "whoosh",
+      "vol": 0.3
+    },
+    {
+      "t": 17.6,
+      "som": "pop",
+      "vol": 0.3
+    },
+    {
+      "t": 20.9,
+      "som": "impacto",
+      "vol": 0.4
+    }
+  ]
+}

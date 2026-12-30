@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "segmentos": [
+    {"id": "s01", "src": "v2", "a": 0.35, "b": 3.40, "fala": "Hoje somos o maior desmanche do noroeste mineiro"},
+    {"id": "s02", "src": "v1", "a": 0.00, "b": 0.95, "fala": "Bom dia, tudo bem?"},
+    {"id": "s03", "src": "v1", "a": 1.30, "b": 5.72, "fala": "Sou Claudelir, proprietário do Varejão Peças Usadas"},
+    {"id": "s04", "src": "v1", "a": 5.76, "b": 8.05, "fala": "estamos aí no mercado já há 5 anos"},
+    {"id": "s05", "src": "v1", "a": 9.76, "b": 12.72, "fala": "Para oferecer o de melhor para o cliente"},
+    {"id": "s06", "src": "v1", "a": 12.90, "b": 14.98, "fala": "trabalhando aí com peças automotivas"},
+    {"id": "s07", "src": "v1", "a": 15.56, "b": 16.92, "fala": "peças usadas"},
+    {"id": "s08", "src": "v1", "a": 17.40, "b": 18.53, "fala": "com qualidade"},
+    {"id": "s09", "src": "v1", "a": 19.22, "b": 20.30, "fala": "com eficiência"},
+    {"id": "s10", "src": "v1", "a": 20.86, "b": 22.30, "fala": "e com preço justo"},
+    {"id": "s11", "src": "v2", "a": 4.28, "b": 7.10, "fala": "atendendo aí os clientes que estão procurando confiança"},
+    {"id": "s12", "src": "v2", "a": 8.00, "b": 8.86, "fala": "qualidade"},
+    {"id": "s13", "src": "v2", "a": 10.14, "b": 11.12, "fala": "e eficiência"},
+    {"id": "s14", "src": "v2", "a": 12.32, "b": 14.06, "fala": "na hora de encontrar a peça certa"},
+    {"id": "s15", "src": "v3", "a": 0.69, "b": 1.99, "fala": "Somos uma empresa"},
+    {"id": "s16", "src": "v3", "a": 2.40, "b": 3.52, "fala": "credenciada"},
+    {"id": "s17", "src": "v3", "a": 4.45, "b": 5.62, "fala": "no Detran"},
+    {"id": "s18", "src": "v3", "a": 6.31, "b": 9.89, "fala": "trabalhando aí com parceria dentro da norma do Detran"},
+    {"id": "s19", "src": "v3", "a": 10.35, "b": 12.24, "fala": "com nota fiscal dos motores"},
+    {"id": "s20", "src": "v3", "a": 12.75, "b": 15.80, "fala": "para melhor atender o cliente com transparência"},
+    {"id": "s21", "src": "v3", "a": 16.41, "b": 18.72, "fala": "e peças legalizadas"},
+    {"id": "s22", "src": "v2", "a": 14.12, "b": 15.02, "fala": "Quer economizar?"},
+    {"id": "s23", "src": "v2", "a": 15.60, "b": 16.30, "fala": "Vem pra cá!"}
+  ]
+}

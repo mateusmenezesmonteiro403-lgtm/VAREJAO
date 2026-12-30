@@ -1,0 +1,25 @@
+{
+  "fonte": "marketing/videos/fontes/ze-pescando-2912-canva.mp4",
+  "saida": "marketing/videos/prontos/ze-pescando-2912.mp4",
+  "manter": [{"a": 0, "b": 15.0}],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.0, "fim": 2.9, "texto": "PEGOU! Ó EU DE FÉRIAS!", "destaque": true, "tam": 90, "y": 1010},
+    {"ini": 3.0, "fim": 6.9, "texto": "VAREJÃO EM RECESSO ATÉ 02/01", "destaque": true, "tam": 76},
+    {"ini": 7.0, "fim": 9.2, "texto": "VAI PEGAR ESTRADA?", "destaque": true, "tam": 84},
+    {"ini": 9.3, "fim": 11.9, "texto": "CALIBRA OS PNEUS E CONFERE O ESTEPE!", "destaque": true, "tam": 72},
+    {"ini": 12.0, "fim": 15.0, "texto": "SEGUNDA, 04/01, A GENTE VOLTA!", "destaque": true, "tam": 78, "y": 60}
+  ],
+  "chamada": {"ini": 12.0, "fim": 15.0},
+  "sfx": [
+    {"t": 0.0, "som": "impacto", "vol": 0.45},
+    {"t": 3.0, "som": "pop", "vol": 0.3},
+    {"t": 7.0, "som": "tique", "vol": 0.3},
+    {"t": 9.3, "som": "pop", "vol": 0.3},
+    {"t": 12.0, "som": "whoosh", "vol": 0.3},
+    {"t": 13.6, "som": "brilho", "vol": 0.35},
+    {"t": 14.95, "som": "whoosh", "vol": 0.45},
+    {"t": 15.15, "som": "impacto", "vol": 0.4}
+  ]
+}

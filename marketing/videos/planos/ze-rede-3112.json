@@ -1,0 +1,26 @@
+{
+  "fonte": "marketing/videos/fontes/ze-rede-3112-canva.mp4",
+  "saida": "marketing/videos/prontos/ze-rede-3112.mp4",
+  "manter": [{"a": 0, "b": 15.0}],
+  "cartao_final_seg": 2.2,
+  "legenda_y": 1150,
+  "legendas": [
+    {"ini": 0.0, "fim": 2.9, "texto": "FÉRIAS BOAS DEMAIS!", "destaque": true, "tam": 88, "y": 1010},
+    {"ini": 3.0, "fim": 5.7, "texto": "⚠️ BOCEJO NO VOLANTE É PERIGO!", "destaque": "vermelho", "tam": 80},
+    {"ini": 5.8, "fim": 8.6, "texto": "VIAGEM LONGA? PARA A CADA 2 HORAS", "destaque": true, "tam": 72},
+    {"ini": 8.7, "fim": 11.5, "texto": "DESCANSA E TOMA UMA ÁGUA", "destaque": true, "tam": 78},
+    {"ini": 11.6, "fim": 13.2, "texto": "FELIZ ANO NOVO!", "destaque": true, "tam": 90, "y": 60},
+    {"ini": 13.3, "fim": 15.0, "texto": "SEGUNDA, 04/01, TAMO DE VOLTA!", "destaque": true, "tam": 76, "y": 60}
+  ],
+  "chamada": {"ini": 13.3, "fim": 15.0},
+  "sfx": [
+    {"t": 0.0, "som": "impacto", "vol": 0.4},
+    {"t": 3.0, "som": "tique", "vol": 0.35},
+    {"t": 5.8, "som": "pop", "vol": 0.3},
+    {"t": 8.7, "som": "pop", "vol": 0.3},
+    {"t": 11.6, "som": "brilho", "vol": 0.35},
+    {"t": 13.3, "som": "whoosh", "vol": 0.3},
+    {"t": 14.95, "som": "whoosh", "vol": 0.45},
+    {"t": 15.15, "som": "impacto", "vol": 0.4}
+  ]
+}
