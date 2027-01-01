@@ -1,0 +1,105 @@
+{
+ "fonte": "marketing/videos/fontes/ze-churrasco-0101-canva.mp4",
+ "saida": "marketing/videos/prontos/ze-churrasco-0101.mp4",
+ "manter": [
+  {
+   "a": 0,
+   "b": 15.0
+  }
+ ],
+ "cartao_final_seg": 2.2,
+ "legenda_y": 1150,
+ "legendas": [
+  {
+   "ini": 0.0,
+   "fim": 2.9,
+   "texto": "PRIMEIRO DIA DO ANO!",
+   "destaque": true,
+   "tam": 86,
+   "y": 1010
+  },
+  {
+   "ini": 3.0,
+   "fim": 5.7,
+   "texto": "⚠️ VIROU A NOITE?",
+   "destaque": "vermelho",
+   "tam": 84
+  },
+  {
+   "ini": 5.8,
+   "fim": 8.4,
+   "texto": "DORME ANTES DE PEGAR A ESTRADA",
+   "destaque": true,
+   "tam": 70
+  },
+  {
+   "ini": 8.5,
+   "fim": 11.4,
+   "texto": "CANSAÇO NO VOLANTE É PERIGO",
+   "destaque": true,
+   "tam": 72
+  },
+  {
+   "ini": 11.5,
+   "fim": 13.2,
+   "texto": "FELIZ 2027!",
+   "destaque": true,
+   "tam": 90,
+   "y": 60
+  },
+  {
+   "ini": 13.3,
+   "fim": 15.0,
+   "texto": "SEGUNDA, 04/01, TAMO DE VOLTA!",
+   "destaque": true,
+   "tam": 76,
+   "y": 60
+  }
+ ],
+ "chamada": {
+  "ini": 13.3,
+  "fim": 15.0
+ },
+ "sfx": [
+  {
+   "t": 0.0,
+   "som": "impacto",
+   "vol": 0.4
+  },
+  {
+   "t": 3.0,
+   "som": "tique",
+   "vol": 0.35
+  },
+  {
+   "t": 5.8,
+   "som": "pop",
+   "vol": 0.3
+  },
+  {
+   "t": 8.7,
+   "som": "pop",
+   "vol": 0.3
+  },
+  {
+   "t": 11.6,
+   "som": "brilho",
+   "vol": 0.35
+  },
+  {
+   "t": 13.3,
+   "som": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 14.95,
+   "som": "whoosh",
+   "vol": 0.45
+  },
+  {
+   "t": 15.15,
+   "som": "impacto",
+   "vol": 0.4
+  }
+ ]
+}
