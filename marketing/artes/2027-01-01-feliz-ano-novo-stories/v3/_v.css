@@ -1,0 +1,5 @@
+body{margin:0}.p{position:relative;width:1080px;height:1920px;overflow:hidden;background-size:cover}
+.ab{position:absolute}.c{left:0;right:0;text-align:center}.if{font-family:"InterDisplay";font-weight:900;text-transform:uppercase}
+.feliz{font-family:"InterDisplay";font-weight:900;font-style:italic;color:#E3171B;-webkit-text-stroke:5px #fff;paint-order:stroke fill;text-shadow:0 10px 0 #5a0000,0 18px 40px rgba(0,0,0,.8);line-height:1}
+.logo{background:#FCD106;border-radius:22px;padding:12px 26px;display:inline-block;box-shadow:0 10px 28px rgba(0,0,0,.5)}.logo img{height:120px;display:block}
+.sub{font-size:60px;color:#fff;letter-spacing:3px;text-shadow:0 4px 14px #000}
