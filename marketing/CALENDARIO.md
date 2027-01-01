@@ -59,7 +59,7 @@ Dom 13/12: postagem das caixas e motores CANCELADA (vídeos eram de produto; pas
 | Ter 29/12 | RECESSO · 8h Story arte bateria ✅ (IG 18661084360050935 · FB 1040082529158643) · 9h Zé pescando ✅ (IG Reel 18197409046405205 + Story 18347856442257616 · FB Reel 1385141564691869_122121493005563365 + Story 1192636686472208) · 12h CARROSSEL ANO NOVO (hodômetro + champanhe) ✅ (IG 18122928266602377 · FB 1385141564691869_122121539511563365) — artes/2026-12-28-ano-novo-criativo/carrossel | — | — | — |
 | Qua 30/12 | RECESSO · ❌ NÃO SAIU: Story 8h e Zé praia 9h (agendamentos expiraram com a sessão fora do ar) — Zé praia proposto para 31/12 15h, aguardando OK | — | — | — |
 | Qui 31/12 | RECESSO · Story arte bateria ✅ 10h17 (IG 17941980045410976 · FB 30594443883492205) · Zé rede/Ano Novo ✅ 10h18 (IG Reel 17894302503621648 + Story 17899317003653665 · FB Reel 1385141564691869_122122382481563365 + Story 2272208896690267) | — | — | — |
-| Sex 01/01 | RECESSO · 01h Story "2026 VIROU SUCATA. FELIZ 2027!" ✅ (IG 17989031339904632 · FB 1204558728791059) · 8h Story recesso (agendado) · 9h Zé churrasco (agendado) | — | — | — |
+| Sex 01/01 | RECESSO · 01h Story "2026 VIROU SUCATA. FELIZ 2027!" ✅ (IG 17989031339904632 · FB 1204558728791059) · 01h FEED "2026 VIROU SUCATA" ✅ (IG 18226477996346585 · FB 1385141564691869_122122618641563365) · 8h Story recesso (agendado) · 9h Zé churrasco (agendado) | — | — | — |
 | Sáb 02/01 | RECESSO · 8h Story recesso · 9h Zé cachoeira (agendados) | — | — | — |
 | Dom 03/01 | 9h Zé praia "bebeu, não dirige" (agendado) | — | — | — |
 
