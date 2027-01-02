@@ -52,3 +52,5 @@ Postar, apagar posts/comentários, ocultar comentários, dar preço ou confirmar
 Além da busca por `comment_timestamp`, puxe `media_id, timestamp, media_comments_count` (last_3dT). Se algum post
 tiver `media_comments_count` maior que os comentários já registrados, busque os comentários dele com o filtro
 `media_id eq <id>` — essa busca não vem do cache. (Em 28/12 a busca geral veio vazia 4 vezes com 2 comentários no Reel.)
+
+- (02/01/2027) A busca de comentários usa a data do POST, não do comentário. Use sempre `last_30dT` (limite do plano grátis) para pegar comentários novos em posts antigos, como o do @mdauto.oficial no carrossel dos faróis, que a busca de 7 dias não mostrou.
