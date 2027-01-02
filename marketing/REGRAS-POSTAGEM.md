@@ -116,3 +116,8 @@ Ao pedir aprovação, mostrar a legenda INTEIRA ao dono, nunca resumida.
 - Usar de vez em quando nas legendas, no bloco de confiança, logo abaixo de "🧾 TUDO COM NOTA FISCAL":
   `✅ DESMANCHE CREDENCIADO NO DETRAN-MG Nº 7083`
 - Sempre nos posts de motor, câmbio e carro novo no pátio (procedência). Não precisa em humor/trend.
+
+## Facebook fora do Windsor (desde 02/01/2027)
+- A pedido do filho do dono, a Página do Facebook foi desmarcada no Windsor (plano grátis aceita 1 conta). Assim a leitura de comentários e métricas do Instagram voltou.
+- NÃO postar mais no Facebook pelo Windsor. A Página recebe os posts pelo compartilhamento automático do Instagram (Central de Contas › Compartilhamento entre perfis), que o filho do dono liga no app.
+- Para voltar a postar no FB por aqui: assinar o plano Basic do Windsor e selecionar a Página de novo.
